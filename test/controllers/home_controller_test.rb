@@ -13,16 +13,16 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select ".homepage-section__title", count: 3
   end
 
-  test "lists the first five listed events and links to all of them" do
+  test "lists the five newest listed events and links to all of them" do
     7.times { |i| Event.create!(title: "Event #{i + 1}", location: "Fitzroy, VIC", listed: true) }
     Event.create!(title: "Unlisted Event")
 
     get root_path
 
     assert_select ".event-list__item", count: Event::HOMEPAGE_LIMIT
-    assert_select ".event-list__title", text: "Event 1"
-    assert_select ".event-list__title", text: "Event 5"
-    assert_select ".event-list__title", text: "Event 6", count: 0
+    assert_select ".event-list__item:first-child .event-list__title", text: "Event 7"
+    assert_select ".event-list__title", text: "Event 3"
+    assert_select ".event-list__title", text: "Event 2", count: 0
     assert_select ".event-list__title", text: "Unlisted Event", count: 0
     assert_select "a.event-list__more[href=?]", events_path, text: /See more Events/
   end
