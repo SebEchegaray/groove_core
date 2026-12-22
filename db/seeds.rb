@@ -8,14 +8,25 @@ VIDEO_EXTENSIONS = %w[.mp4].freeze
   User.find_or_create_by!(username: username) { |user| user.password = password }
 end
 
-Event.find_or_create_by!(title: "Future Event 1") do |event|
-  event.description = "Description for Future Event 1"
-  event.dj_lineup = "DJ 1, DJ 2"
-  event.event_date = Date.new(2023, 12, 31)
-  event.location = "Location 1"
-  event.ticket_price = 25.0
+# Events shown on the homepage and the Events page, in display order (the
+# homepage shows the first Event::HOMEPAGE_LIMIT). Dates can be added later.
+LISTED_EVENTS = [
+  ["GrooveCore In The Bush", "Melbourne, VIC"],
+  ["GrooveCore @ The Belfry Bar", "Fitzroy, VIC"],
+  ["GrooveCore @ The Bergy Seltzer", "Brunswick, VIC"],
+  ["GrooveCore Sundays @ The Belfry Bar", "Fitzroy, VIC"],
+  ["GrooveCore @ Kalyx Culture", "Randwick, NSW"],
+  ["GrooveCore Presents Break The Monotony @ Kalyx Culture", "Randwick, NSW"],
+  ["GrooveCore @ Grooves Del Sol - Kevin Di Serna", "Albury, VIC"],
+  ["GrooveCore Showcase @ The Globe", "Albury, VIC"],
+  ["GrooveCore Sundays @ The Lucky Cat", "Darlinghurst, NSW"]
+].freeze
+
+LISTED_EVENTS.each do |title, location|
+  Event.find_or_initialize_by(title: title).update!(location: location, listed: true)
 end
 
+# Events created below only hold past event photos, so they stay unlisted.
 if PAST_EVENTS_MEDIA_DIR.directory?
   PAST_EVENTS_MEDIA_DIR.glob("**/*").select(&:file?).group_by(&:dirname).each do |directory, files|
     event = Event.find_or_create_by!(title: directory.basename.to_s)

@@ -1,3 +1,27 @@
-<% %w[Events Sessions Showcases].each do |title| %>
-  <%= render 'shared/homepage_section', title: title %>
+<% content_for :head do %>
+  <script type="application/ld+json"><%= raw json_escape({
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: ApplicationHelper::SITE_NAME,
+    url: root_url,
+    logo: image_url("logos/GrooveCore_Logo.png"),
+    sameAs: ["https://soundcloud.com/groove-core"]
+  }.to_json) %></script>
+<% end %>
+
+<h1 class="visually-hidden">GrooveCore: underground electronic music events in Melbourne, Albury and Sydney</h1>
+
+<%= render layout: 'shared/homepage_section', locals: { title: 'Events' } do %>
+  <%= render 'events/list', events: @events %>
+
+  <%= link_to events_path, class: 'event-list__more' do %>
+    See more Events
+    <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
+  <% end %>
+<% end %>
+
+<% %w[Sessions Showcases].each do |title| %>
+  <%= render layout: 'shared/homepage_section', locals: { title: title } do %>
+    <%= render 'shared/placeholder_copy' %>
+  <% end %>
 <% end %>

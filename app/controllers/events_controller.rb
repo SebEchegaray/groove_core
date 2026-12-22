@@ -1,4 +1,8 @@
 class EventsController < ApplicationController
+  def index
+    @events = Event.listed
+  end
+
   def new
     @event = Event.new
   end
@@ -7,7 +11,7 @@ class EventsController < ApplicationController
     @event = Event.new(event_params)
 
     if @event.save
-      redirect_to root_path, notice: "Event was successfully created."
+      redirect_to events_path, notice: "Event was successfully created."
     else
       render :new, status: :unprocessable_entity
     end

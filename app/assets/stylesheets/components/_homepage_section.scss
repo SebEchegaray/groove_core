@@ -2,24 +2,52 @@
   margin-bottom: 3rem;
   padding: 1rem 1.5rem;
   border-top: 2px solid $gc-text-muted;
-  cursor: pointer;
+
+  &__heading {
+    margin: 0;
+  }
+
+  &__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid $white;
+      outline-offset: 4px;
+    }
+  }
 
   &__title {
+    margin: 0;
     color: $gc-text-muted;
   }
 
   &__icon {
-    top: 0;
-    right: 0;
+    flex-shrink: 0;
+    font-size: 1.5rem;
     color: $white;
     transition: transform .2s ease-in-out;
   }
 
+  // Collapsed content is also hidden from keyboards and screen readers.
   &__content {
+    visibility: hidden;
     max-height: 0;
     overflow: hidden;
     color: $gc-text-soft;
-    transition: max-height .3s ease-in-out;
+    transition: max-height .3s ease-in-out, visibility 0s linear .3s;
+  }
+
+  &__body {
+    padding-top: .5rem;
   }
 
   &:hover,
@@ -37,6 +65,8 @@
   }
 
   &--expanded &__content {
-    max-height: 500px;
+    visibility: visible;
+    max-height: 600px;
+    transition: max-height .3s ease-in-out, visibility 0s;
   }
 }
