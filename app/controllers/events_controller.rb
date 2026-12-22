@@ -4,10 +4,15 @@ class EventsController < ApplicationController
   end
 
   def show
-    @event = Event.listed.with_attached_hero_image.find(params[:id])
+    events = Event.listed.with_attached_hero_image
+    @event = events.find_by(slug: params[:id])
+    return if @event
 
-    # One URL per event: /events/12 and old slugs redirect to the current one.
-    redirect_to @event, status: :moved_permanently if params[:id] != @event.to_param
+    # Old-style URLs (/events/9 or /events/9-groovecore-...) redirect to the slug.
+    legacy = Event.find_by_legacy_param(params[:id])
+    raise ActiveRecord::RecordNotFound unless legacy&.listed?
+
+    redirect_to legacy, status: :moved_permanently
   end
 
   def new

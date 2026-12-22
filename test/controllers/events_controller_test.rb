@@ -75,7 +75,7 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
   test "event pages have no rotating logo and span the full width" do
     get event_path(events(:one))
 
-    assert_select ".site-logo", count: 0
+    assert_select ".site-logo.rotating", count: 0
     assert_select "main.main--full-bleed"
     assert_select "main.container", count: 0
     assert_select ".event-page .event-page__content h1.page-title"
@@ -118,15 +118,60 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
     assert_select "script[type='application/ld+json']", text: /"@type":"BreadcrumbList"/
   end
 
-  test "redirects bare or outdated event URLs to the current one" do
+  test "event URLs use the title only, with no ID" do
     event = events(:one)
 
-    get event_path(id: event.id)
-    assert_redirected_to event_path(event)
+    assert_equal "/events/fixture-listed-event", event_path(event)
+    get "/events/fixture-listed-event"
+    assert_response :success
+  end
+
+  test "old URLs with the ID redirect permanently to the clean one" do
+    event = events(:one)
+
+    get "/events/#{event.id}"
+    assert_redirected_to "/events/fixture-listed-event"
     assert_response :moved_permanently
 
-    get event_path(id: "#{event.id}-old-name")
-    assert_redirected_to event_path(event)
+    get "/events/#{event.id}-old-title"
+    assert_redirected_to "/events/fixture-listed-event"
+    assert_response :moved_permanently
+  end
+
+  test "old URLs of unlisted events are not public either" do
+    assert_raises(ActiveRecord::RecordNotFound) { get "/events/#{events(:two).id}" }
+  end
+
+  test "unknown event URLs are not found" do
+    assert_raises(ActiveRecord::RecordNotFound) { get "/events/does-not-exist" }
+  end
+
+  test "Events is highlighted in the navbar on the index and on an event page" do
+    get events_path
+    assert_select "nav a[href=?][aria-current=page]", events_path
+
+    get event_path(events(:one))
+    assert_select "nav a[href=?][aria-current=true]", events_path
+    assert_select "nav a[aria-current]", count: 1
+  end
+
+  test "Events is not highlighted on other pages" do
+    get root_path
+
+    assert_select "nav a[href=?][aria-current]", events_path, count: 0
+    assert_select "nav a[href=?][aria-current=page]", root_path
+  end
+
+  test "the image has a static logo at the top linking home" do
+    event = events(:one)
+    event.hero_image.attach(io: file_fixture("hero.jpg").open, filename: "hero.jpg")
+
+    get event_path(event)
+
+    assert_select ".event-hero a.event-hero__logo.site-logo--compact[href=?][aria-label=?]", root_path, "GrooveCore home" do
+      assert_select "img.site-logo__image"
+    end
+    assert_select ".rotating", count: 0
   end
 
   test "unlisted events are not public" do

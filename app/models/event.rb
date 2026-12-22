@@ -33,14 +33,24 @@ class Event < ApplicationRecord
   # position, so the most recently added one appears at the top.
   scope :listed, -> { where(listed: true).order(position: :desc, id: :desc) }
 
+  before_validation :generate_slug, on: :create
   before_create { self.position ||= (Event.maximum(:position) || 0) + 1 }
+
+  validates :slug, presence: true, uniqueness: true
 
   def self.hero_variant_names
     HERO_WIDTHS.map { |width| :"hero_#{width}" } + SIDE_WIDTHS.map { |width| :"side_#{width}" } + [:social]
   end
 
+  # URLs use the slug (/events/groovecore-angel-bar). It is set once when the
+  # event is created and kept if the title changes later, so links don't break.
   def to_param
-    [id, title.to_s.parameterize.presence].compact.join("-")
+    slug
+  end
+
+  # Finds an event from an old-style URL such as "9" or "9-groovecore-angel-bar".
+  def self.find_by_legacy_param(param)
+    find_by(id: Regexp.last_match(1)) if param.to_s =~ /\A(\d+)(?:-.*)?\z/
   end
 
   # Copies an image from the bucket's Images/ folder into the hero image and
@@ -55,5 +65,20 @@ class Event < ApplicationRecord
 
   def process_hero_variants
     self.class.hero_variant_names.each { |name| hero_image.variant(name).processed }
+  end
+
+  private
+
+  def generate_slug
+    return if slug.present?
+
+    base = title.to_s.parameterize.presence || "event"
+    candidate = base
+    suffix = 2
+    while Event.exists?(slug: candidate)
+      candidate = "#{base}-#{suffix}"
+      suffix += 1
+    end
+    self.slug = candidate
   end
 end

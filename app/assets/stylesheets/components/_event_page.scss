@@ -86,6 +86,7 @@ $gc-event-page-height-dynamic: calc(100svh - #{$gc-nav-height});
 }
 
 .event-hero {
+  position: relative;
   margin: 0;
   background-color: $gc-divider;
 
@@ -106,6 +107,28 @@ $gc-event-page-height-dynamic: calc(100svh - #{$gc-nav-height});
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  // Darkens the photo, a little more at the top so the logo stands out.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba($black, .6), rgba($black, .35) 45%, rgba($black, .35));
+    pointer-events: none;
+  }
+
+  // Top centre of the image.
+  &__logo {
+    position: absolute;
+    top: 1rem;
+    left: 50%;
+    z-index: 1;
+    transform: translateX(-50%);
+
+    @include media-breakpoint-up(lg) {
+      top: 2rem;
+    }
   }
 
   // Desktop: fills the right half, left edge fades into the page.

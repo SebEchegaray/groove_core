@@ -2,12 +2,14 @@
 
 one:
   title: Fixture Listed Event
+  slug: fixture-listed-event
   location: Fitzroy, VIC
   listed: true
   position: 1
 
 two:
   title: Fixture Unlisted Event
+  slug: fixture-unlisted-event
   location: Brunswick, VIC
   listed: false
   position: 2

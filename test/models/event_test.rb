@@ -24,10 +24,34 @@ class EventTest < ActiveSupport::TestCase
     assert_equal [second, slotted_in, first], Event.listed.to_a
   end
 
-  test "URLs include the event title" do
+  test "URLs use a slug made from the title, without the ID" do
     event = Event.create!(title: "GrooveCore @ Angel Bar")
 
-    assert_equal "#{event.id}-groovecore-angel-bar", event.to_param
+    assert_equal "groovecore-angel-bar", event.slug
+    assert_equal "groovecore-angel-bar", event.to_param
+  end
+
+  test "duplicate titles get a numbered slug" do
+    first = Event.create!(title: "Warehouse Night")
+    second = Event.create!(title: "Warehouse Night")
+
+    assert_equal "warehouse-night", first.slug
+    assert_equal "warehouse-night-2", second.slug
+  end
+
+  test "the slug stays the same when the title changes" do
+    event = Event.create!(title: "Old Name")
+    event.update!(title: "New Name")
+
+    assert_equal "old-name", event.reload.slug
+  end
+
+  test "finds events from old ID-based URLs" do
+    event = Event.create!(title: "Some Night")
+
+    assert_equal event, Event.find_by_legacy_param(event.id.to_s)
+    assert_equal event, Event.find_by_legacy_param("#{event.id}-some-night")
+    assert_nil Event.find_by_legacy_param("some-night")
   end
 
   test "hero image has 16:9 WebP variants and a social image" do

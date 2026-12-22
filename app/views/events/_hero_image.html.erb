@@ -16,4 +16,10 @@
           fetchpriority: "high", decoding: "async",
           class: "event-hero__image" %>
   </picture>
+
+  <%# Static (not rotating) logo at the top centre of the image; links home. %>
+  <%= link_to root_path, class: "event-hero__logo | site-logo site-logo--compact | d-flex align-items-center justify-content-center",
+                         aria: { label: "GrooveCore home" } do %>
+    <%= image_tag "logos/GrooveCore_Logo.webp", alt: "", class: "site-logo__image" %>
+  <% end %>
 </figure>

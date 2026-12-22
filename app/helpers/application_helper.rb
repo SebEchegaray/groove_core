@@ -14,6 +14,16 @@ module ApplicationHelper
     content_for(:meta_description).presence || DEFAULT_DESCRIPTION
   end
 
+  # Value for a nav link's aria-current: "page" on the link's own page, "true"
+  # on other pages in the same section (e.g. an event page for Events).
+  def nav_current(path, section: false)
+    if current_page?(path)
+      "page"
+    elsif section
+      "true"
+    end
+  end
+
   # Pages can override it with `content_for :canonical`.
   def canonical_url
     content_for(:canonical).presence || request.base_url + request.path
