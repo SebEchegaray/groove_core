@@ -24,7 +24,25 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select ".event-list__title", text: "Event 3"
     assert_select ".event-list__title", text: "Event 2", count: 0
     assert_select ".event-list__title", text: "Unlisted Event", count: 0
-    assert_select "a.event-list__more[href=?]", events_path, text: /See more Events/
+    assert_select "a.more-link[href=?]", events_path, text: /See more Events/
+  end
+
+  test "lists the three newest sessions and links to all of them" do
+    Session.delete_all
+    4.times do |i|
+      Session.create!(title: "Session #{i + 1}", soundcloud_url: "https://soundcloud.com/groove_core/s#{i + 1}",
+                      published_at: (4 - i).days.ago)
+    end
+    Session.create!(title: "No link")
+
+    get root_path
+
+    assert_select ".session-list__item", count: Session::HOMEPAGE_LIMIT
+    assert_select ".session-list__item:first-child .session-list__title", text: "Session 4"
+    assert_select ".session-list__title", text: "Session 1", count: 0
+    assert_select ".session-list__title", text: "No link", count: 0
+    assert_select ".session-scroll[tabindex='0'][role=region]"
+    assert_select "a.more-link[href=?]", sessions_path, text: /See more Sessions/
   end
 
   test "section toggles are accessible buttons" do

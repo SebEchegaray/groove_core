@@ -1,17 +1,18 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
+# Sessions imported from SoundCloud. Tests that count sessions clear the table first.
 one:
-  title: MyString
-  description: MyText
-  genre: MyString
-  duration: MyString
-  artist: MyString
-  soundcloud_embed_code: MyText
+  title: First Session
+  genre: House
+  duration: "1:28:22"
+  artist: GROOVE CORE
+  soundcloud_id: 1001
+  soundcloud_url: https://soundcloud.com/groove_core/first-session
+  published_at: 2023-09-17 03:49:14
 
 two:
-  title: MyString
-  description: MyText
-  genre: MyString
-  duration: MyString
-  artist: MyString
-  soundcloud_embed_code: MyText
+  title: Second Session
+  genre: Techno
+  duration: "58:10"
+  artist: GROOVE CORE
+  soundcloud_id: 1002
+  soundcloud_url: https://soundcloud.com/groove_core/second-session
+  published_at: 2024-01-05 10:00:00

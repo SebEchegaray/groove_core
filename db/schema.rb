@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2026_12_22_143516) do
+ActiveRecord::Schema[7.0].define(version: 2026_12_22_150729) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -72,9 +72,15 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_22_143516) do
     t.string "genre"
     t.string "duration"
     t.string "artist"
-    t.text "soundcloud_embed_code"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "soundcloud_id"
+    t.string "soundcloud_url"
+    t.datetime "published_at"
+    t.boolean "reposted", default: false, null: false
+    t.index ["published_at"], name: "index_sessions_on_published_at"
+    t.index ["soundcloud_id"], name: "index_sessions_on_soundcloud_id", unique: true
+    t.index ["soundcloud_url"], name: "index_sessions_on_soundcloud_url", unique: true
   end
 
   create_table "showcases", force: :cascade do |t|

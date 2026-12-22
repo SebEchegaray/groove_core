@@ -70,40 +70,6 @@
     }
   }
 
-  &__more {
-    display: inline-block;
-    margin-top: .75rem;
-    font-size: .875rem;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: $white;
-    text-decoration: none;
-
-    .fa-arrow-right-long {
-      margin-left: .25rem;
-      transition: transform .2s ease-in-out;
-    }
-
-    &:hover,
-    &:focus-visible {
-      color: $white;
-    }
-
-    @include gc-hover {
-      text-decoration: underline;
-      text-underline-offset: .35em;
-
-      .fa-arrow-right-long {
-        transform: translateX(.25rem);
-      }
-    }
-
-    &:focus-visible {
-      text-decoration: underline;
-      text-underline-offset: .35em;
-    }
-  }
-
   &__empty {
     margin: 0;
     color: $gc-text-muted;

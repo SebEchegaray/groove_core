@@ -4,6 +4,33 @@ module ApplicationHelper
   DEFAULT_DESCRIPTION = "GrooveCore is an underground electronic music label. " \
                         "Find our events, sessions and showcases across Melbourne, Albury and Sydney.".freeze
 
+  SOUNDCLOUD_URL = "https://soundcloud.com/groove_core".freeze
+
+  # SoundCloud player for a session. Loaded lazily (see lazy_embed_controller),
+  # so the address goes in data-src instead of src.
+  def soundcloud_player_src(session)
+    query = {
+      url: session.soundcloud_url,
+      color: "#ffffff",
+      auto_play: false,
+      hide_related: true,
+      show_comments: false,
+      show_user: true,
+      show_reposts: false,
+      show_teaser: false,
+      visual: false
+    }
+    "https://w.soundcloud.com/player/?#{query.to_query}"
+  end
+
+  # "17 Sep 2023 · House · 1:28:22" for the line under a session title. Tracks
+  # GrooveCore reposted from other artists end with "Reposted from Tomas".
+  def session_details(session)
+    date = session.published_at&.strftime("%-d %b %Y")
+    repost = ["Reposted", session.artist.presence && "from #{session.artist}"].compact.join(" ") if session.reposted?
+    [date, session.genre.presence, session.duration.presence, repost].compact
+  end
+
   # Pages set their own title with `content_for :title`.
   def page_title
     content_for(:title).presence || DEFAULT_TITLE

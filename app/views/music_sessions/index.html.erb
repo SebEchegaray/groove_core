@@ -1,0 +1,36 @@
+<% content_for :title, "Sessions: Underground Electronic DJ Sets | GrooveCore" %>
+<% content_for :meta_description, "Listen to GrooveCore sessions: underground electronic DJ sets from Melbourne, Albury and Sydney, streaming on SoundCloud." %>
+<% content_for :head do %>
+  <script type="application/ld+json"><%= raw json_escape({
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "GrooveCore Sessions",
+    itemListElement: @sessions.each_with_index.map do |track, index|
+      {
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "MusicRecording",
+          name: track.title,
+          url: track.soundcloud_url,
+          genre: track.genre,
+          datePublished: track.published_at&.to_date&.iso8601,
+          byArtist: {
+            "@type": "MusicGroup",
+            name: track.artist.presence || ApplicationHelper::SITE_NAME,
+            url: (ApplicationHelper::SOUNDCLOUD_URL unless track.reposted?)
+          }.compact
+        }.compact
+      }
+    end
+  }.to_json) %></script>
+<% end %>
+
+<h1 class="page-title">Sessions</h1>
+
+<%= render 'music_sessions/list', sessions: @sessions, tall: true, heading: "h2" %>
+
+<%= link_to ApplicationHelper::SOUNDCLOUD_URL, class: "more-link", target: "_blank", rel: "noopener" do %>
+  All sessions on SoundCloud
+  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+<% end %>
