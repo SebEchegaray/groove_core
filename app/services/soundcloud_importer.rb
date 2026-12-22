@@ -1,9 +1,10 @@
 require "net/http"
 require "json"
 
-# Copies the public tracks of the GrooveCore SoundCloud profile into Session
-# records (title, genre, duration, date, link). The player itself is embedded
-# from the track link, so nothing else needs to be stored.
+# Copies the public tracks of the GrooveCore SoundCloud profile, and the tracks
+# it reposted, into Session records (title, genre, duration, date, link). The
+# player itself is embedded from the track link, so nothing else needs to be
+# stored.
 #
 #   SoundcloudImporter.new.call  # => { created: 1, updated: 0, removed: 0 }
 #
@@ -27,14 +28,16 @@ class SoundcloudImporter
 
   def call
     client_id, user_id = discover_credentials
-    tracks = fetch_tracks(user_id, client_id)
+    own = fetch_tracks(user_id, client_id)
+    reposts = fetch_reposts(user_id, client_id).reject { |track| own.any? { |mine| mine["id"] == track["id"] } }
+    tracks = own + reposts
 
     result = { created: 0, updated: 0, removed: 0 }
     Session.transaction do
       tracks.each do |track|
         session = Session.find_or_initialize_by(soundcloud_id: track.fetch("id"))
         session.new_record? ? result[:created] += 1 : result[:updated] += 1
-        session.update!(attributes_for(track))
+        session.update!(attributes_for(track).merge(reposted: reposts.include?(track)))
       end
 
       # Tracks deleted or made private on SoundCloud disappear here too. An
@@ -89,6 +92,27 @@ class SoundcloudImporter
     end
 
     tracks.select { |track| playable?(track) }.uniq { |track| track["id"] }
+  rescue JSON::ParserError, KeyError => e
+    raise Error, "Unexpected answer from SoundCloud: #{e.message}"
+  end
+
+  # Tracks by other artists that the profile reposted. They are in the profile's
+  # stream next to its own uploads, as "track-repost" items. Reposted playlists
+  # are not imported.
+  def fetch_reposts(user_id, client_id)
+    url = "#{API_URL}/stream/users/#{user_id}?limit=#{PAGE_SIZE}"
+    tracks = []
+
+    MAX_PAGES.times do
+      page = JSON.parse(@fetcher.call(with_client_id(url, client_id)))
+      page.fetch("collection").each do |item|
+        tracks << item["track"] if item["type"] == "track-repost" && item["track"].is_a?(Hash)
+      end
+      url = page["next_href"]
+      break if url.blank? || page["collection"].empty?
+    end
+
+    tracks.select { |track| playable?(track) && track["embeddable_by"] != "nobody" }.uniq { |track| track["id"] }
   rescue JSON::ParserError, KeyError => e
     raise Error, "Unexpected answer from SoundCloud: #{e.message}"
   end

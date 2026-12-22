@@ -15,7 +15,11 @@
           url: track.soundcloud_url,
           genre: track.genre,
           datePublished: track.published_at&.to_date&.iso8601,
-          byArtist: { "@type": "MusicGroup", name: ApplicationHelper::SITE_NAME, url: ApplicationHelper::SOUNDCLOUD_URL }
+          byArtist: {
+            "@type": "MusicGroup",
+            name: track.artist.presence || ApplicationHelper::SITE_NAME,
+            url: (ApplicationHelper::SOUNDCLOUD_URL unless track.reposted?)
+          }.compact
         }.compact
       }
     end

@@ -12,6 +12,17 @@ class MusicSessionsControllerTest < ActionDispatch::IntegrationTest
     assert_select "iframe[src]", count: 0
   end
 
+  test "reposted sessions say who they are from" do
+    Session.create!(title: "Reposted Set", artist: "Tomas", reposted: true, published_at: 1.day.from_now,
+                    soundcloud_url: "https://soundcloud.com/tomasrdc/reposted-set")
+
+    get sessions_path
+
+    assert_select ".session-list__item:first-child .session-list__meta", text: /Reposted from Tomas/
+    assert_select ".session-list__item:last-child .session-list__meta", text: /Reposted/, count: 0
+    assert_select "script[type='application/ld+json']", text: /"name":"Tomas"/
+  end
+
   test "sets SEO tags" do
     get sessions_path
 

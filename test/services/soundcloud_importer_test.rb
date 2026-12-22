@@ -23,12 +23,18 @@ class SoundcloudImporterTest < ActiveSupport::TestCase
     "<html><script>window.__sc_hydration = #{hydration.to_json};</script></html>"
   end
 
-  # A fetcher that serves the profile page and the given pages of tracks.
-  def fetcher(*pages)
+  def repost(id, overrides = {})
+    { "type" => "track-repost", "track" => track(id, overrides.reverse_merge("user" => { "username" => "Tomas" })) }
+  end
+
+  # A fetcher that serves the profile page, the given pages of own tracks, and
+  # the stream (own uploads and reposts) given as `stream:`.
+  def fetcher(*pages, stream: [])
     requested = []
     callable = lambda do |url|
       requested << url
       next profile_html if url == PROFILE
+      next({ "collection" => stream, "next_href" => nil }.to_json) if url.include?("/stream/users/")
 
       index = url.include?("page=2") ? 1 : 0
       pages.fetch(index).to_json
@@ -49,8 +55,8 @@ class SoundcloudImporterTest < ActiveSupport::TestCase
     assert_equal "GROOVE CORE", session.artist
     assert_equal "https://soundcloud.com/groove_core/track-1", session.soundcloud_url
     assert_equal Time.utc(2023, 9, 17, 3, 49, 14), session.published_at
-    assert_match(/client_id=client123/, requested.last)
-    assert_match(%r{/users/42/tracks}, requested.last)
+    assert requested.drop(1).all? { |url| url.include?("client_id=client123") }
+    assert requested.any? { |url| url.include?("/users/42/tracks") }
   end
 
   test "is repeatable: a second run updates instead of duplicating" do
@@ -62,6 +68,44 @@ class SoundcloudImporterTest < ActiveSupport::TestCase
 
     assert_equal({ created: 0, updated: 1, removed: 0 }, result)
     assert_equal ["Renamed"], Session.pluck(:title)
+  end
+
+  test "imports reposted tracks, flagged and credited to the original artist" do
+    callable, requested = fetcher(
+      { "collection" => [track(1)] },
+      stream: [{ "type" => "track", "track" => track(1) }, repost(2), { "type" => "playlist-repost", "playlist" => {} }]
+    )
+
+    result = SoundcloudImporter.new(fetcher: callable).call
+
+    assert_equal 2, result[:created]
+    assert_not Session.find_by!(soundcloud_id: 1).reposted?
+    reposted = Session.find_by!(soundcloud_id: 2)
+    assert reposted.reposted?
+    assert_equal "Tomas", reposted.artist
+    assert requested.any? { |url| url.include?("/stream/users/42") }
+  end
+
+  test "skips reposts that are private, unfinished or not embeddable" do
+    callable, = fetcher(
+      { "collection" => [] },
+      stream: [repost(2, "sharing" => "private"), repost(3, "state" => "processing"),
+               repost(4, "embeddable_by" => "nobody"), { "type" => "track-repost", "track" => nil }, repost(5)]
+    )
+
+    SoundcloudImporter.new(fetcher: callable).call
+
+    assert_equal [5], Session.pluck(:soundcloud_id)
+  end
+
+  test "a track that stops being reposted is removed" do
+    Session.create!(title: "Old repost", soundcloud_id: 99, reposted: true, soundcloud_url: "https://soundcloud.com/tomasrdc/old")
+    callable, = fetcher({ "collection" => [track(1)] })
+
+    result = SoundcloudImporter.new(fetcher: callable).call
+
+    assert_equal 1, result[:removed]
+    assert_not Session.exists?(soundcloud_id: 99)
   end
 
   test "skips private and unfinished tracks" do

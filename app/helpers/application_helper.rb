@@ -23,10 +23,12 @@ module ApplicationHelper
     "https://w.soundcloud.com/player/?#{query.to_query}"
   end
 
-  # "17 Sep 2023 · House · 1:28:22" for the line under a session title.
+  # "17 Sep 2023 · House · 1:28:22" for the line under a session title. Tracks
+  # GrooveCore reposted from other artists end with "Reposted from Tomas".
   def session_details(session)
     date = session.published_at&.strftime("%-d %b %Y")
-    [date, session.genre.presence, session.duration.presence].compact
+    repost = ["Reposted", session.artist.presence && "from #{session.artist}"].compact.join(" ") if session.reposted?
+    [date, session.genre.presence, session.duration.presence, repost].compact
   end
 
   # Pages set their own title with `content_for :title`.
