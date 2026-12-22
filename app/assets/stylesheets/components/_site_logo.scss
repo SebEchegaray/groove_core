@@ -1,3 +1,8 @@
+// Keeps the logo centred between the fixed navbar and the page content.
+.site-header {
+  padding: $gc-logo-space 0;
+}
+
 .site-logo {
   width: $gc-logo-size;
   height: $gc-logo-size;
