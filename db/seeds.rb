@@ -8,8 +8,10 @@ VIDEO_EXTENSIONS = %w[.mp4].freeze
   User.find_or_create_by!(username: username) { |user| user.password = password }
 end
 
-# Events shown on the homepage and the Events page, in display order (the
-# homepage shows the first Event::HOMEPAGE_LIMIT). Dates can be added later.
+# Events shown on the homepage and the Events page. They are listed newest
+# first by creation time, so this array runs oldest to newest: the last entry
+# appears at the top (the homepage shows the first Event::HOMEPAGE_LIMIT).
+# Dates can be added later.
 LISTED_EVENTS = [
   ["GrooveCore In The Bush", "Melbourne, VIC"],
   ["GrooveCore @ The Belfry Bar", "Fitzroy, VIC"],
