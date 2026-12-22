@@ -1,9 +1,14 @@
 // Vendor
 @import "font-awesome";
+// Lenis handles smooth scrolling. Native smooth scrolling would also animate
+// Turbo's scroll restoration when going back to a page.
+$enable-smooth-scroll: false;
 @import "bootstrap";
+@import "vendor/lenis";
 
 // Settings
 @import "variables";
+@import "mixins";
 
 // Base
 @import "base/base";
