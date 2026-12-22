@@ -1,14 +1,28 @@
-<%= tag.section class: 'homepage-section', data: {
+<%# Collapsible homepage section. Render with a block for the content:
+    render layout: 'shared/homepage_section', locals: { title: 'Events' } do ... end
+    Pass `expanded: true` to start open. %>
+<% expanded = local_assigns.fetch(:expanded, false) %>
+<% content_id = "#{title.parameterize}-content" %>
+
+<%= tag.section class: class_names('homepage-section', 'homepage-section--expanded': expanded), data: {
   controller: 'container-expand',
-  action: 'click->container-expand#toggle',
   container_expand_expanded_class: 'homepage-section--expanded'
 } do %>
-  <div class="homepage-section__container | position-relative">
-    <h2 class="homepage-section__title | h1"><%= title %></h2>
+  <h2 class="homepage-section__heading">
+    <button type="button"
+            class="homepage-section__toggle"
+            aria-expanded="<%= expanded %>"
+            aria-controls="<%= content_id %>"
+            data-container-expand-target="trigger"
+            data-action="container-expand#toggle">
+      <span class="homepage-section__title | h1"><%= title %></span>
+      <i class="homepage-section__icon | fa-solid fa-chevron-down" aria-hidden="true"></i>
+    </button>
+  </h2>
 
-    <div class="homepage-section__content">
-      Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quos mollitia temporibus magni minus omnis neque laudantium. Adipisci aspernatur amet vel dolor itaque fuga harum in, veniam architecto, corrupti odio magnam, eos non optio quis. Ab vitae aut neque veniam, tempore aspernatur quibusdam inventore repudiandae? Praesentium officiis minus eum cupiditate magnam distinctio, ipsam dolores expedita provident repellendus veritatis earum consectetur et vel maxime eveniet cum necessitatibus ratione corrupti autem exercitationem aperiam sint molestias. Possimus tenetur tempore aut culpa repellat nihil quaerat quas cumque ea minima. Modi quidem, molestiae quis, eligendi quae odio nesciunt assumenda, voluptatum quibusdam enim corporis cupiditate provident natus facilis? Repudiandae aut minus eveniet sequi, architecto ullam, quo voluptatum enim fuga facilis quibusdam consequuntur aliquid blanditiis perspiciatis. Aliquid, unde quos architecto voluptatibus ullam nihil et itaque tempora cumque debitis suscipit dolorum. Animi praesentium doloremque quisquam molestiae dolorum porro. Voluptas labore distinctio molestiae praesentium facere, illum a provident, ea nostrum sunt eius repellat deleniti iure iste dolor natus. Totam, iste omnis. Aut laborum ullam facere necessitatibus ipsum reprehenderit pariatur eos iure, dolorum ab asperiores dolore quam quisquam, quaerat voluptas! Officiis delectus ipsam vitae. Ea aspernatur, cum hic rerum quaerat dolor ducimus dolorem perspiciatis quam, quisquam tenetur pariatur accusamus eius vitae!
+  <div id="<%= content_id %>" class="homepage-section__content">
+    <div class="homepage-section__body">
+      <%= yield %>
     </div>
-    <i class="homepage-section__icon | fa-solid fa-chevron-down fa-xl position-absolute mt-4" aria-hidden="true"></i>
   </div>
 <% end %>

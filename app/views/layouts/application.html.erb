@@ -1,14 +1,27 @@
 <!DOCTYPE html>
-<html>
+<html lang="en-AU">
   <head>
-    <title>GrooveCore</title>
+    <title><%= page_title %></title>
+    <meta name="description" content="<%= page_description %>">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="canonical" href="<%= canonical_url %>">
+
+    <meta property="og:site_name" content="<%= ApplicationHelper::SITE_NAME %>">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_AU">
+    <meta property="og:title" content="<%= page_title %>">
+    <meta property="og:description" content="<%= page_description %>">
+    <meta property="og:url" content="<%= canonical_url %>">
+    <meta property="og:image" content="<%= image_url('logos/GrooveCore_Logo.png') %>">
+    <meta name="twitter:card" content="summary">
+
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <%= favicon_link_tag 'logos/GrooveCore_favicon.png', sizes: '50x50', type: 'image/png' %>
 
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
+    <%= yield :head %>
   </head>
 
   <body>

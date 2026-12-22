@@ -1,0 +1,10 @@
+<li class="event-list__item">
+  <span class="event-list__title"><%= event.title %></span>
+  <span class="event-list__meta">
+    <% if event.event_date %>
+      <time datetime="<%= event.event_date.iso8601 %>"><%= event.event_date.strftime("%-d %b %Y") %></time>
+      <% if event.location.present? %><span aria-hidden="true">·</span><% end %>
+    <% end %>
+    <%= event.location %>
+  </span>
+</li>

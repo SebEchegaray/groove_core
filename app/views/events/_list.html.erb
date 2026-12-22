@@ -1,0 +1,7 @@
+<% if events.any? %>
+  <ul class="event-list">
+    <%= render partial: 'events/event', collection: events %>
+  </ul>
+<% else %>
+  <p class="event-list__empty">No events listed yet.</p>
+<% end %>
