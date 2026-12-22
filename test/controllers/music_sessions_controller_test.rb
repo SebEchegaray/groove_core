@@ -21,6 +21,20 @@ class MusicSessionsControllerTest < ActionDispatch::IntegrationTest
     assert_select "script[type='application/ld+json']", text: /"@type":"ItemList"/
   end
 
+  test "the Sessions nav link is highlighted on the page" do
+    get sessions_path
+
+    assert_select "nav a[href=?][aria-current=page]", sessions_path, text: "Sessions"
+    assert_select "nav a[aria-current]", count: 1
+  end
+
+  test "the nav links to Sessions from other pages" do
+    get root_path
+
+    assert_select "nav a[href=?]", sessions_path, text: "Sessions"
+    assert_select "nav a[href=?][aria-current]", sessions_path, count: 0
+  end
+
   test "login is still available" do
     get login_path
 
