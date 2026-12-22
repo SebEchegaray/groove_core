@@ -118,16 +118,16 @@ $gc-event-page-height-dynamic: calc(100svh - #{$gc-nav-height});
     pointer-events: none;
   }
 
-  // Top centre of the image.
+  // Top right of the image.
   &__logo {
     position: absolute;
     top: 1rem;
-    left: 50%;
+    right: 1rem;
     z-index: 1;
-    transform: translateX(-50%);
 
     @include media-breakpoint-up(lg) {
       top: 2rem;
+      right: 2rem;
     }
   }
 
