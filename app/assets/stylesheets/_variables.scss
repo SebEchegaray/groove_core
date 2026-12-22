@@ -3,7 +3,15 @@ $gc-text-soft: rgba($white, .8);
 $gc-glow: 0 0 20px rgba($white, .8);
 
 $gc-nav-height: 78px;
-$gc-nav-background: rgba($black, .5);
+$gc-nav-edge: rgba(#808080, .6);
+$gc-nav-center: rgba($black, .8);
+$gc-nav-background: linear-gradient(
+  to right,
+  $gc-nav-edge 0%,
+  $gc-nav-center 35%,
+  $gc-nav-center 65%,
+  $gc-nav-edge 100%
+);
 $gc-nav-blur: 12px;
 $gc-nav-link-width: 194px;
 

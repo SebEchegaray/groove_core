@@ -4,7 +4,7 @@
   &__list {
     position: fixed;
     z-index: 9999;
-    background-color: $gc-nav-background;
+    background-image: $gc-nav-background;
     -webkit-backdrop-filter: blur($gc-nav-blur);
     backdrop-filter: blur($gc-nav-blur);
   }
