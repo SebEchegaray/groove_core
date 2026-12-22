@@ -23,5 +23,10 @@ module GrooveCore
     # permanent public cache headers (browsers and any CDN cache them) instead
     # of redirecting to S3 URLs that expire after 5 minutes.
     config.active_storage.resolve_model_to_route = :rails_storage_proxy
+
+    # Pick up new SoundCloud uploads and reposts while people browse the site
+    # (see SoundcloudSyncJob). On in production; set SOUNDCLOUD_AUTO_SYNC=true
+    # to try it locally, or =false to turn it off.
+    config.x.soundcloud_auto_sync = ENV.fetch("SOUNDCLOUD_AUTO_SYNC", Rails.env.production?.to_s) == "true"
   end
 end
