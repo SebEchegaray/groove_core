@@ -1,0 +1,27 @@
+---
+description: Never add "Made with Grok/Cursor" or any other attribution to PRs, commits or comments
+alwaysApply: true
+---
+
+# No tool attribution
+
+Never add a "Made with ...", "Generated with ...", "Co-authored-by ..." or similar
+attribution line that names Grok, Grok Build, Cursor or any other AI tool.
+
+This applies to:
+- Pull request titles and descriptions
+- Commit messages
+- PR, issue and review comments
+- Code comments and docs
+
+```markdown
+<!-- BAD: never end a PR description with this -->
+Made with [Grok Build](https://cursor.com)
+
+<!-- GOOD: the description ends with the test plan -->
+## Test plan
+- [x] `bin/rails test`
+```
+
+If a command or tool template inserts such a line automatically, remove it before
+submitting (for example with `gh pr edit --body-file`).
