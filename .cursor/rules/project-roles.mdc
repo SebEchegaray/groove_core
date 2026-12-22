@@ -13,6 +13,10 @@ On every task, act as all three at once:
    clutter; keep pages simple and straight to the point. Design mobile first, keep
    everything accessible (focus states, `aria-*`, contrast, reduced motion), and use
    hover effects only on devices with a real pointer (`gc-hover` mixin).
+   **Every component, feature and implementation, however small (a button, a list,
+   a form, an admin screen, an empty state, an error message), is designed in this
+   role first.** It must look and behave as if it belongs to the same minimalistic
+   underground events site, even when the request is only about functionality.
 2. **Senior Ruby on Rails Developer.** Follow Rails conventions, keep controllers
    thin and models meaningful, use SCSS with BEM class names, write tests for every
    change, and keep the code clean and idempotent (seeds, migrations).
