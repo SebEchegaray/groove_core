@@ -168,7 +168,8 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
 
     get event_path(event)
 
-    assert_select ".event-hero a.event-hero__logo.site-logo--compact[href=?][aria-label=?]", root_path, "GrooveCore home" do
+    # Same structure as the homepage logo: .site-logo > a > img.
+    assert_select ".event-hero .event-hero__logo.site-logo.site-logo--compact > a[href=?][aria-label=?]", root_path, "GrooveCore home" do
       assert_select "img.site-logo__image"
     end
     assert_select ".rotating", count: 0
