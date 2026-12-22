@@ -56,12 +56,20 @@
     &:hover,
     &:focus-visible {
       color: $white;
+    }
+
+    @include gc-hover {
       text-decoration: underline;
       text-underline-offset: .35em;
 
       .fa-arrow-right-long {
         transform: translateX(.25rem);
       }
+    }
+
+    &:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: .35em;
     }
   }
 

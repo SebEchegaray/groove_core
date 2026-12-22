@@ -1,0 +1,9 @@
+// Hover styles for devices with a real pointer only. On touch screens a tap
+// triggers :hover and it stays on until the user taps somewhere else.
+@mixin gc-hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+}

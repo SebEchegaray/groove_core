@@ -1,7 +1,23 @@
 .homepage-section {
+  position: relative;
   margin-bottom: 3rem;
   padding: 1rem 1.5rem;
   border-top: 2px solid $gc-text-muted;
+  transition: box-shadow .4s ease;
+
+  // White line that sweeps across the top border.
+  &::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: $white;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .5s $gc-ease-in-out;
+  }
 
   &__heading {
     margin: 0;
@@ -28,13 +44,14 @@
   &__title {
     margin: 0;
     color: $gc-text-muted;
+    transition: color .3s ease, transform .4s $gc-ease-in-out;
   }
 
   &__icon {
     flex-shrink: 0;
     font-size: 1.5rem;
     color: $white;
-    transition: transform .2s ease-in-out;
+    transition: transform .3s ease-in-out;
   }
 
   // Collapsed content is also hidden from keyboards and screen readers.
@@ -50,23 +67,47 @@
     padding-top: .5rem;
   }
 
-  &:hover,
   &--expanded {
-    border-top-color: $white;
     box-shadow: $gc-glow;
+
+    &::before {
+      transform: scaleX(1);
+    }
 
     .homepage-section__title {
       color: $gc-text-soft;
     }
+
+    .homepage-section__icon {
+      transform: rotate(180deg);
+    }
+
+    .homepage-section__content {
+      visibility: visible;
+      max-height: 600px;
+      transition: max-height .3s ease-in-out, visibility 0s;
+    }
   }
 
-  &--expanded &__icon {
-    transform: rotate(180deg);
+  @include gc-hover {
+    box-shadow: $gc-glow;
+
+    &::before {
+      transform: scaleX(1);
+    }
+
+    .homepage-section__title {
+      color: $gc-text-soft;
+      transform: translateX(.5rem);
+    }
   }
 
-  &--expanded &__content {
-    visibility: visible;
-    max-height: 600px;
-    transition: max-height .3s ease-in-out, visibility 0s;
+  // Hint that a collapsed section opens.
+  &:not(.homepage-section--expanded) {
+    @include gc-hover {
+      .homepage-section__icon {
+        animation: gc-nudge-down 1s ease-in-out infinite;
+      }
+    }
   }
 }

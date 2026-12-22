@@ -1,9 +1,13 @@
 // Vendor
 @import "font-awesome";
+// Native smooth scrolling would animate Turbo's scroll restoration, so going
+// back to a page would visibly scroll from the top instead of landing in place.
+$enable-smooth-scroll: false;
 @import "bootstrap";
 
 // Settings
 @import "variables";
+@import "mixins";
 
 // Base
 @import "base/base";

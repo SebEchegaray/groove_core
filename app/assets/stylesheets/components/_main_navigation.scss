@@ -13,7 +13,7 @@
     font-size: 1rem;
     color: $white;
     text-decoration: none;
-    transition: all .1s ease-in-out;
+    transition: background-color .15s ease-in-out, color .15s ease-in-out;
 
     @include media-breakpoint-up(md) {
       width: $gc-nav-link-width;
@@ -25,7 +25,7 @@
       box-shadow: inset 0 -2px 0 $white;
     }
 
-    &:hover {
+    @include gc-hover {
       background-color: $white;
       color: $black;
     }

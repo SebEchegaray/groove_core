@@ -2,6 +2,7 @@ $gc-text-muted: rgba($white, .5);
 $gc-text-soft: rgba($white, .8);
 $gc-glow: 0 0 20px rgba($white, .8);
 $gc-divider: rgba($white, .15);
+$gc-ease-in-out: cubic-bezier(.65, 0, .35, 1);
 
 $gc-nav-height: 78px;
 $gc-nav-edge: rgba(#808080, .6);
