@@ -18,5 +18,10 @@ module GrooveCore
     #
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
+
+    # The bucket is private, so files are streamed through the app with
+    # permanent public cache headers (browsers and any CDN cache them) instead
+    # of redirecting to S3 URLs that expire after 5 minutes.
+    config.active_storage.resolve_model_to_route = :rails_storage_proxy
   end
 end

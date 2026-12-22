@@ -8,24 +8,30 @@ VIDEO_EXTENSIONS = %w[.mp4].freeze
   User.find_or_create_by!(username: username) { |user| user.password = password }
 end
 
-# Events shown on the homepage and the Events page. They are listed newest
-# first by creation time, so this array runs oldest to newest: the last entry
-# appears at the top (the homepage shows the first Event::HOMEPAGE_LIMIT).
-# Dates can be added later.
+# Events shown on the homepage and the Events page, highest position first.
+# This array runs oldest to newest: the last entry appears at the top (the
+# homepage shows the first Event::HOMEPAGE_LIMIT). Dates can be added later.
+# The optional third value is the hero image in the bucket's Images/ folder.
 LISTED_EVENTS = [
-  ["GrooveCore In The Bush", "Melbourne, VIC"],
-  ["GrooveCore @ The Belfry Bar", "Fitzroy, VIC"],
+  ["GrooveCore In The Bush", "Melbourne, VIC", "in_the_bush.JPG"],
+  ["GrooveCore @ Angel Bar", "Melbourne, VIC", "angel_bar.JPG"],
+  ["GrooveCore @ The Belfry Bar", "Fitzroy, VIC", "belfry.JPG"],
   ["GrooveCore @ The Bergy Seltzer", "Brunswick, VIC"],
-  ["GrooveCore Sundays @ The Belfry Bar", "Fitzroy, VIC"],
+  ["GrooveCore Sundays @ The Belfry Bar", "Fitzroy, VIC", "belfry_sundays.JPG"],
   ["GrooveCore @ Kalyx Culture", "Randwick, NSW"],
   ["GrooveCore Presents Break The Monotony @ Kalyx Culture", "Randwick, NSW"],
   ["GrooveCore @ Grooves Del Sol - Kevin Di Serna", "Albury, VIC"],
-  ["GrooveCore Showcase @ The Globe", "Albury, VIC"],
+  ["GrooveCore Showcase @ The Globe", "Albury, VIC", "the_globe.heic"],
   ["GrooveCore Sundays @ The Lucky Cat", "Darlinghurst, NSW"]
 ].freeze
 
-LISTED_EVENTS.each do |title, location|
-  Event.find_or_initialize_by(title: title).update!(location: location, listed: true)
+LISTED_EVENTS.each.with_index(1) do |(title, location, hero_image), position|
+  event = Event.find_or_initialize_by(title: title)
+  event.update!(location: location, listed: true, position: position)
+
+  if hero_image && ActiveStorage::Blob.service.respond_to?(:bucket)
+    event.import_hero_image(hero_image)
+  end
 end
 
 # Events created below only hold past event photos, so they stay unlisted.

@@ -4,8 +4,10 @@ one:
   title: Fixture Listed Event
   location: Fitzroy, VIC
   listed: true
+  position: 1
 
 two:
   title: Fixture Unlisted Event
   location: Brunswick, VIC
   listed: false
+  position: 2

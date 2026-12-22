@@ -42,6 +42,67 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
     assert_select "h1", count: 1
   end
 
+  test "event titles link to their event page" do
+    event = events(:one)
+
+    get events_path
+
+    assert_select "a.event-list__title[href=?]", event_path(event), text: event.title
+  end
+
+  test "shows a listed event with its hero image" do
+    event = events(:one)
+    event.hero_image.attach(io: file_fixture("hero.jpg").open, filename: "hero.jpg")
+
+    get event_path(event)
+
+    assert_response :success
+    assert_select "h1.page-title", event.title
+    assert_select ".event-page__meta", event.location
+    assert_select "img.event-hero__image[fetchpriority=high][width='1920'][height='1080']" do |images|
+      srcset = images.first["srcset"]
+      Event::HERO_WIDTHS.each { |width| assert_includes srcset, " #{width}w" }
+      assert_match %r{/rails/active_storage/representations/proxy/}, srcset
+    end
+    assert_select "meta[property='og:image'][content*='/representations/proxy/']"
+    assert_select "meta[name='twitter:card'][content=summary_large_image]"
+  end
+
+  test "shows an event without a hero image" do
+    get event_path(events(:one))
+
+    assert_response :success
+    assert_select ".event-hero", count: 0
+    assert_select "meta[name='twitter:card'][content=summary]"
+  end
+
+  test "sets SEO tags on the event page" do
+    event = events(:one)
+
+    get event_path(event)
+
+    assert_select "title", "#{event.title} – #{event.location} | GrooveCore"
+    assert_select "meta[name=description][content*=?]", event.title
+    assert_select "link[rel=canonical][href=?]", event_url(event)
+    assert_select "h1", count: 1
+    assert_select "script[type='application/ld+json']", text: /"@type":"BreadcrumbList"/
+  end
+
+  test "redirects bare or outdated event URLs to the current one" do
+    event = events(:one)
+
+    get event_path(id: event.id)
+    assert_redirected_to event_path(event)
+    assert_response :moved_permanently
+
+    get event_path(id: "#{event.id}-old-name")
+    assert_redirected_to event_path(event)
+  end
+
+  test "unlisted events are not public" do
+    assert_raises(ActiveRecord::RecordNotFound) { get event_path(events(:two)) }
+  end
+
   test "renders the new event form" do
     get new_event_path
 

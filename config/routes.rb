@@ -9,6 +9,6 @@ Rails.application.routes.draw do
   end
 
   resources :past_events, only: :index
-  resources :events, only: [:index, :new, :create]
+  resources :events, only: [:index, :show, :new, :create]
   resources :showcases, only: [:new, :create]
 end

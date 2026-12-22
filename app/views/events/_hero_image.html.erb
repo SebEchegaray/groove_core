@@ -1,0 +1,12 @@
+<%# Responsive 16:9 WebP hero. It is the largest thing above the fold, so it
+    loads eagerly with high priority; width/height reserve its space. %>
+<% largest = Event::HERO_WIDTHS.last %>
+<figure class="event-hero">
+  <%= image_tag image.variant(:"hero_#{Event::HERO_WIDTHS.second}"),
+        srcset: Event::HERO_WIDTHS.map { |width| "#{url_for(image.variant(:"hero_#{width}"))} #{width}w" }.join(", "),
+        sizes: "(min-width: 1400px) 1296px, (min-width: 1200px) 1116px, (min-width: 992px) 936px, (min-width: 768px) 696px, (min-width: 576px) 516px, 100vw",
+        width: largest, height: largest * 9 / 16,
+        alt: "#{event.title}, #{event.location}",
+        fetchpriority: "high", decoding: "async",
+        class: "event-hero__image" %>
+</figure>

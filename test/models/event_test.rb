@@ -13,4 +13,29 @@ class EventTest < ActiveSupport::TestCase
 
     assert_equal [third, second], Event.listed.to_a
   end
+
+  test "new events go to the top, and position can move an event down the list" do
+    Event.update_all(listed: false)
+    first = Event.create!(title: "First", listed: true)
+    second = Event.create!(title: "Second", listed: true)
+    slotted_in = Event.create!(title: "Slotted In", listed: true, position: first.position)
+
+    assert_operator second.position, :>, first.position
+    assert_equal [second, slotted_in, first], Event.listed.to_a
+  end
+
+  test "URLs include the event title" do
+    event = Event.create!(title: "GrooveCore @ Angel Bar")
+
+    assert_equal "#{event.id}-groovecore-angel-bar", event.to_param
+  end
+
+  test "hero image has 16:9 WebP variants and a social image" do
+    variants = Event.reflect_on_attachment(:hero_image).variants
+
+    assert_equal Event.hero_variant_names.sort, variants.keys.sort
+    assert_equal [1920, 1080], variants[:hero_1920][:resize_to_fill].first(2)
+    assert_equal :webp, variants[:hero_1920][:format]
+    assert_equal :jpeg, variants[:social][:format]
+  end
 end

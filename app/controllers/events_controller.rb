@@ -3,6 +3,13 @@ class EventsController < ApplicationController
     @events = Event.listed
   end
 
+  def show
+    @event = Event.listed.with_attached_hero_image.find(params[:id])
+
+    # One URL per event: /events/12 and old slugs redirect to the current one.
+    redirect_to @event, status: :moved_permanently if params[:id] != @event.to_param
+  end
+
   def new
     @event = Event.new
   end

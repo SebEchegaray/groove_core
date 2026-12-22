@@ -1,0 +1,60 @@
+.event-hero {
+  margin: 0 0 1.5rem;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: $gc-divider;
+
+  // Fade the bottom of the photo into the page.
+  -webkit-mask-image: linear-gradient(to bottom, $black 70%, transparent);
+  mask-image: linear-gradient(to bottom, $black 70%, transparent);
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.event-page {
+  &__meta {
+    margin-bottom: 2rem;
+    font-size: .875rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: $gc-text-muted;
+  }
+
+  &__back {
+    display: inline-block;
+    font-size: .875rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: $white;
+    text-decoration: none;
+
+    .fa-arrow-left-long {
+      margin-right: .25rem;
+      transition: transform .2s ease-in-out;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: $white;
+    }
+
+    @include gc-hover {
+      text-decoration: underline;
+      text-underline-offset: .35em;
+
+      .fa-arrow-left-long {
+        transform: translateX(-.25rem);
+      }
+    }
+
+    &:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: .35em;
+    }
+  }
+}

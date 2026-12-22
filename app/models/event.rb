@@ -1,9 +1,51 @@
 class Event < ApplicationRecord
   HOMEPAGE_LIMIT = 5
 
+  # Hero images are cropped to 16:9 around the most interesting area, converted
+  # to WebP and stripped of metadata (phone photos carry GPS data). Skipping
+  # the default post-resize sharpening roughly halves file size on grainy
+  # night photos. Widths feed the <img> srcset.
+  HERO_WIDTHS = [640, 1280, 1920].freeze
+  HERO_CROP = { crop: :attention, sharpen: false }.freeze
+  HERO_SAVER = { quality: 65, effort: 6, smart_subsample: true, strip: true }.freeze
+
   has_many :past_events, dependent: :destroy
 
-  # Events shown publicly, newest first. There is no date to sort by yet, so
-  # the most recently added event appears at the top.
-  scope :listed, -> { where(listed: true).order(created_at: :desc, id: :desc) }
+  has_one_attached :hero_image do |attachable|
+    HERO_WIDTHS.each do |width|
+      attachable.variant :"hero_#{width}",
+                         resize_to_fill: [width, width * 9 / 16, HERO_CROP],
+                         format: :webp, saver: HERO_SAVER
+    end
+    attachable.variant :social, resize_to_fill: [1200, 630, HERO_CROP],
+                                format: :jpeg, saver: { quality: 80, interlace: true, strip: true }
+  end
+
+  # Events shown publicly, highest position first. New events get the next
+  # position, so the most recently added one appears at the top.
+  scope :listed, -> { where(listed: true).order(position: :desc, id: :desc) }
+
+  before_create { self.position ||= (Event.maximum(:position) || 0) + 1 }
+
+  def self.hero_variant_names
+    HERO_WIDTHS.map { |width| :"hero_#{width}" } + [:social]
+  end
+
+  def to_param
+    [id, title.to_s.parameterize.presence].compact.join("-")
+  end
+
+  # Copies an image from the bucket's Images/ folder into the hero image and
+  # generates every variant up front, so the first visitor doesn't wait.
+  def import_hero_image(filename)
+    return if hero_image.attached? && hero_image.filename.to_s == filename
+
+    object = ActiveStorage::Blob.service.bucket.object("Images/#{filename}")
+    hero_image.attach(io: StringIO.new(object.get.body.read), filename: filename)
+    process_hero_variants
+  end
+
+  def process_hero_variants
+    self.class.hero_variant_names.each { |name| hero_image.variant(name).processed }
+  end
 end

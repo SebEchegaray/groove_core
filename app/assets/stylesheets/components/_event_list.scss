@@ -4,6 +4,7 @@
   list-style: none;
 
   &__item {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: .125rem;
@@ -20,11 +21,41 @@
       justify-content: space-between;
       gap: 1.5rem;
     }
+
+    @include gc-hover {
+      .event-list__title {
+        color: $white;
+        transform: translateX(.375rem);
+      }
+    }
   }
 
   &__title {
     font-size: 1.125rem;
     color: $gc-text-soft;
+    text-decoration: none;
+    transition: color .2s ease, transform .3s $gc-ease-in-out;
+
+    // The whole row is the tap target.
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    &:hover {
+      color: $gc-text-soft;
+    }
+
+    &:focus-visible {
+      outline: none;
+      color: $white;
+
+      &::after {
+        outline: 2px solid $white;
+        outline-offset: 2px;
+      }
+    }
   }
 
   &__meta {
