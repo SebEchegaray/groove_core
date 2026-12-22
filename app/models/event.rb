@@ -6,6 +6,9 @@ class Event < ApplicationRecord
   # the default post-resize sharpening roughly halves file size on grainy
   # night photos. Widths feed the <img> srcset.
   HERO_WIDTHS = [640, 1280, 1920].freeze
+  # Desktop shows the image in the right half of the screen, which is close to
+  # square, so it gets its own 1:1 crops instead of cropping the 16:9 ones.
+  SIDE_WIDTHS = [640, 960, 1440].freeze
   HERO_CROP = { crop: :attention, sharpen: false }.freeze
   HERO_SAVER = { quality: 65, effort: 6, smart_subsample: true, strip: true }.freeze
 
@@ -15,6 +18,11 @@ class Event < ApplicationRecord
     HERO_WIDTHS.each do |width|
       attachable.variant :"hero_#{width}",
                          resize_to_fill: [width, width * 9 / 16, HERO_CROP],
+                         format: :webp, saver: HERO_SAVER
+    end
+    SIDE_WIDTHS.each do |width|
+      attachable.variant :"side_#{width}",
+                         resize_to_fill: [width, width, HERO_CROP],
                          format: :webp, saver: HERO_SAVER
     end
     attachable.variant :social, resize_to_fill: [1200, 630, HERO_CROP],
@@ -28,7 +36,7 @@ class Event < ApplicationRecord
   before_create { self.position ||= (Event.maximum(:position) || 0) + 1 }
 
   def self.hero_variant_names
-    HERO_WIDTHS.map { |width| :"hero_#{width}" } + [:social]
+    HERO_WIDTHS.map { |width| :"hero_#{width}" } + SIDE_WIDTHS.map { |width| :"side_#{width}" } + [:social]
   end
 
   def to_param

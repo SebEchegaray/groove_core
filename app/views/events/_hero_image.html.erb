@@ -1,12 +1,19 @@
-<%# Responsive 16:9 WebP hero. It is the largest thing above the fold, so it
-    loads eagerly with high priority; width/height reserve its space. %>
-<% largest = Event::HERO_WIDTHS.last %>
+<%# Phones/tablets get a 16:9 crop; from lg up (image in the right half of the
+    screen) a square crop. It is the largest thing above the fold, so it loads
+    eagerly with high priority; width/height reserve its space. %>
+<% srcset = ->(prefix, widths) { widths.map { |width| "#{url_for(image.variant(:"#{prefix}_#{width}"))} #{width}w" }.join(", ") } %>
+<% wide = Event::HERO_WIDTHS %>
 <figure class="event-hero">
-  <%= image_tag image.variant(:"hero_#{Event::HERO_WIDTHS.second}"),
-        srcset: Event::HERO_WIDTHS.map { |width| "#{url_for(image.variant(:"hero_#{width}"))} #{width}w" }.join(", "),
-        sizes: "(min-width: 1400px) 1296px, (min-width: 1200px) 1116px, (min-width: 992px) 936px, (min-width: 768px) 696px, (min-width: 576px) 516px, 100vw",
-        width: largest, height: largest * 9 / 16,
-        alt: "#{event.title}, #{event.location}",
-        fetchpriority: "high", decoding: "async",
-        class: "event-hero__image" %>
+  <picture>
+    <source media="(min-width: 992px)"
+            srcset="<%= srcset.call(:side, Event::SIDE_WIDTHS) %>"
+            sizes="50vw">
+    <%= image_tag image.variant(:"hero_#{wide.second}"),
+          srcset: srcset.call(:hero, wide),
+          sizes: "100vw",
+          width: wide.last, height: wide.last * 9 / 16,
+          alt: "#{event.title}, #{event.location}",
+          fetchpriority: "high", decoding: "async",
+          class: "event-hero__image" %>
+  </picture>
 </figure>

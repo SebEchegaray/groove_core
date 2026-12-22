@@ -36,6 +36,7 @@ class EventTest < ActiveSupport::TestCase
     assert_equal Event.hero_variant_names.sort, variants.keys.sort
     assert_equal [1920, 1080], variants[:hero_1920][:resize_to_fill].first(2)
     assert_equal :webp, variants[:hero_1920][:format]
+    assert_equal [1440, 1440], variants[:side_1440][:resize_to_fill].first(2)
     assert_equal :jpeg, variants[:social][:format]
   end
 end

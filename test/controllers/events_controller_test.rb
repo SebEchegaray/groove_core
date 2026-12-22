@@ -64,8 +64,37 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
       Event::HERO_WIDTHS.each { |width| assert_includes srcset, " #{width}w" }
       assert_match %r{/rails/active_storage/representations/proxy/}, srcset
     end
+    # Desktop swaps to square crops for the right-half layout.
+    assert_select "picture source[media='(min-width: 992px)'][sizes=?]", "50vw" do |sources|
+      Event::SIDE_WIDTHS.each { |width| assert_includes sources.first["srcset"], " #{width}w" }
+    end
     assert_select "meta[property='og:image'][content*='/representations/proxy/']"
     assert_select "meta[name='twitter:card'][content=summary_large_image]"
+  end
+
+  test "event pages have no rotating logo and span the full width" do
+    get event_path(events(:one))
+
+    assert_select ".site-logo", count: 0
+    assert_select "main.main--full-bleed"
+    assert_select "main.container", count: 0
+    assert_select ".event-page .event-page__content h1.page-title"
+  end
+
+  test "other pages keep the rotating logo" do
+    get events_path
+
+    assert_select ".site-logo.rotating"
+    assert_select "main.container"
+  end
+
+  test "image comes first in the markup so it sits on top on phones" do
+    event = events(:one)
+    event.hero_image.attach(io: file_fixture("hero.jpg").open, filename: "hero.jpg")
+
+    get event_path(event)
+
+    assert_select ".event-page > .event-hero + .event-page__content"
   end
 
   test "shows an event without a hero image" do
@@ -73,6 +102,7 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select ".event-hero", count: 0
+    assert_select ".event-page--no-image"
     assert_select "meta[name='twitter:card'][content=summary]"
   end
 
