@@ -1,21 +1,35 @@
-<%= form_with(model: @event) do |form| %>
-  <!-- Other event fields -->
-  <%= form.fields_for :media do |media_form| %>
-    <%= media_form.label :file_type %>
-    <%= media_form.text_field :file_type %>
+<h1>New Event</h1>
 
-    <%= media_form.label :file_path %>
-    <%= media_form.text_field :file_path %>
+<%= form_with model: @event do |form| %>
+  <div>
+    <%= form.label :title %>
+    <%= form.text_field :title %>
+  </div>
 
-    <%= media_form.label :title %>
-    <%= media_form.text_field :title %>
+  <div>
+    <%= form.label :description %>
+    <%= form.text_area :description %>
+  </div>
 
-    <%= media_form.label :description %>
-    <%= media_form.text_area :description %>
+  <div>
+    <%= form.label :dj_lineup, "DJ lineup" %>
+    <%= form.text_field :dj_lineup %>
+  </div>
 
-    <!-- Add other media fields -->
+  <div>
+    <%= form.label :event_date %>
+    <%= form.date_field :event_date %>
+  </div>
 
-  <% end %>
+  <div>
+    <%= form.label :location %>
+    <%= form.text_field :location %>
+  </div>
+
+  <div>
+    <%= form.label :ticket_price %>
+    <%= form.number_field :ticket_price, step: 0.01, min: 0 %>
+  </div>
 
   <%= form.submit %>
 <% end %>

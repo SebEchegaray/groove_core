@@ -5,17 +5,17 @@ class EventsController < ApplicationController
 
   def create
     @event = Event.new(event_params)
+
     if @event.save
-      # Handle media creation here if necessary
-      redirect_to @event, notice: 'Event was successfully created.'
+      redirect_to root_path, notice: "Event was successfully created."
     else
-      render :new
+      render :new, status: :unprocessable_entity
     end
   end
 
   private
 
   def event_params
-    params.require(:event).permit(:title, :description, :location, :media_attributes => [:file_type, :file_path, :title, :description, :location_link, :event_date, :event_ticket_price])
+    params.require(:event).permit(:title, :description, :dj_lineup, :event_date, :location, :ticket_price)
   end
 end

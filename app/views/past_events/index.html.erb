@@ -1,6 +1,11 @@
 <h1>Past Events</h1>
+
 <ul>
   <% @past_events.each do |past_event| %>
-    <%= past_event.photos.inspect %>
+    <li>
+      <% past_event.photos.each do |photo| %>
+        <%= image_tag photo, alt: past_event.event.title, class: "img-fluid" %>
+      <% end %>
+    </li>
   <% end %>
 </ul>

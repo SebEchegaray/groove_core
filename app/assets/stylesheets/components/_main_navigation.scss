@@ -1,0 +1,22 @@
+.main-nav {
+  height: $gc-nav-height;
+
+  &__list {
+    position: fixed;
+    z-index: 9999;
+    background-color: $gc-nav-background;
+  }
+
+  &__link {
+    width: $gc-nav-link-width;
+    font-size: 1.25rem;
+    color: $white;
+    text-decoration: none;
+    transition: all .1s ease-in-out;
+
+    &:hover {
+      background-color: $white;
+      color: $black;
+    }
+  }
+}

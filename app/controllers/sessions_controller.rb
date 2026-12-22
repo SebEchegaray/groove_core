@@ -1,20 +1,17 @@
 class SessionsController < ApplicationController
   def new
-    render 'new'
   end
 
-  def create_admin
-    user = User.find_by(email: params[:user][:email])
+  def create
+    user = User.find_by(username: params.dig(:user, :username))
 
-    debugger
-    if user && user.authenticate(params[:user][:password])
+    if user&.authenticate(params.dig(:user, :password))
+      reset_session
       session[:user_id] = user.id
-      puts "User admin status: #{user.admin}" # Debugging statement
       redirect_to admin_dashboard_path
     else
-      puts "User authentication failed" # Debugging statement
-      flash.now[:alert] = "Invalid email or password or not an admin"
-      render :new
+      flash.now[:alert] = "Invalid username or password"
+      render :new, status: :unprocessable_entity
     end
   end
 end

@@ -1,0 +1,30 @@
+<h1>New Showcase</h1>
+
+<%= form_with model: @showcase do |form| %>
+  <div>
+    <%= form.label :title %>
+    <%= form.text_field :title %>
+  </div>
+
+  <div>
+    <%= form.label :description %>
+    <%= form.text_area :description %>
+  </div>
+
+  <div>
+    <%= form.label :dj_lineup, "DJ lineup" %>
+    <%= form.text_field :dj_lineup %>
+  </div>
+
+  <div>
+    <%= form.label :location %>
+    <%= form.text_field :location %>
+  </div>
+
+  <div>
+    <%= form.label :location_link %>
+    <%= form.url_field :location_link %>
+  </div>
+
+  <%= form.submit %>
+<% end %>

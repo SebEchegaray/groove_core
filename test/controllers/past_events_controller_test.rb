@@ -1,7 +1,9 @@
 require "test_helper"
 
 class PastEventsControllerTest < ActionDispatch::IntegrationTest
-  # test "the truth" do
-  #   assert true
-  # end
+  test "lists past events" do
+    get past_events_path
+
+    assert_response :success
+  end
 end
