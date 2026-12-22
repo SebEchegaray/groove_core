@@ -1,0 +1,42 @@
+.homepage-section {
+  margin-bottom: 3rem;
+  padding: 1rem 1.5rem;
+  border-top: 2px solid $gc-text-muted;
+  cursor: pointer;
+
+  &__title {
+    color: $gc-text-muted;
+  }
+
+  &__icon {
+    top: 0;
+    right: 0;
+    color: $white;
+    transition: transform .2s ease-in-out;
+  }
+
+  &__content {
+    max-height: 0;
+    overflow: hidden;
+    color: $gc-text-soft;
+    transition: max-height .3s ease-in-out;
+  }
+
+  &:hover,
+  &--expanded {
+    border-top-color: $white;
+    box-shadow: $gc-glow;
+
+    .homepage-section__title {
+      color: $gc-text-soft;
+    }
+  }
+
+  &--expanded &__icon {
+    transform: rotate(180deg);
+  }
+
+  &--expanded &__content {
+    max-height: 500px;
+  }
+}
