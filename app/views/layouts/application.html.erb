@@ -12,8 +12,8 @@
     <meta property="og:title" content="<%= page_title %>">
     <meta property="og:description" content="<%= page_description %>">
     <meta property="og:url" content="<%= canonical_url %>">
-    <meta property="og:image" content="<%= image_url('logos/GrooveCore_Logo.png') %>">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="<%= og_image_url %>">
+    <meta name="twitter:card" content="<%= content_for?(:og_image) ? 'summary_large_image' : 'summary' %>">
 
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -26,14 +26,20 @@
 
   <body>
     <%= render 'shared/main_navigation' %>
-    <%= render 'shared/header' %>
+    <%# Pages that set `content_for :full_bleed` have no logo header and span the whole width. %>
+    <% full_bleed = content_for?(:full_bleed) %>
+    <%= render 'shared/header' unless full_bleed %>
 
-    <main class="container">
-      <% if notice %>
-        <p class="alert alert-success"><%= notice %></p>
-      <% end %>
-      <% if alert %>
-        <p class="alert alert-danger"><%= alert %></p>
+    <main class="<%= full_bleed ? 'main--full-bleed' : 'container' %>">
+      <% if notice || alert %>
+        <div class="<%= 'container' if full_bleed %>">
+          <% if notice %>
+            <p class="alert alert-success"><%= notice %></p>
+          <% end %>
+          <% if alert %>
+            <p class="alert alert-danger"><%= alert %></p>
+          <% end %>
+        </div>
       <% end %>
 
       <%= yield %>

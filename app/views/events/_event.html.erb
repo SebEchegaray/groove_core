@@ -1,5 +1,5 @@
 <li class="event-list__item">
-  <span class="event-list__title"><%= event.title %></span>
+  <%= link_to event.title, event, class: "event-list__title" %>
   <span class="event-list__meta">
     <% if event.event_date %>
       <time datetime="<%= event.event_date.iso8601 %>"><%= event.event_date.strftime("%-d %b %Y") %></time>

@@ -14,7 +14,23 @@ module ApplicationHelper
     content_for(:meta_description).presence || DEFAULT_DESCRIPTION
   end
 
+  # Value for a nav link's aria-current: "page" on the link's own page, "true"
+  # on other pages in the same section (e.g. an event page for Events).
+  def nav_current(path, section: false)
+    if current_page?(path)
+      "page"
+    elsif section
+      "true"
+    end
+  end
+
+  # Pages can override it with `content_for :canonical`.
   def canonical_url
-    request.base_url + request.path
+    content_for(:canonical).presence || request.base_url + request.path
+  end
+
+  # Pages with their own image (e.g. an event hero) set `content_for :og_image`.
+  def og_image_url
+    content_for(:og_image).presence || image_url("logos/GrooveCore_Logo.png")
   end
 end

@@ -15,4 +15,19 @@
     max-width: 100%;
     max-height: 100%;
   }
+
+  // Smaller, static version of the homepage logo (e.g. over an event image).
+  // It uses the same markup and image sizing, so the logo fills the circle the
+  // same way; only the circle, border and glow are scaled down.
+  &--compact {
+    width: $gc-logo-size-compact;
+    height: $gc-logo-size-compact;
+    border-width: 2px;
+    box-shadow: 0 0 12px rgba($white, .8);
+
+    @include media-breakpoint-up(lg) {
+      width: $gc-logo-size-compact * 1.4;
+      height: $gc-logo-size-compact * 1.4;
+    }
+  }
 }

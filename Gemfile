@@ -55,11 +55,17 @@ gem "sassc-rails"
 gem 'font-awesome-sass', '~> 6.4.0'
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-# gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 1.2"
+
+# Active Storage files live in the groove-core S3 bucket
+gem "aws-sdk-s3", require: false
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", platforms: %i[ mri mingw x64_mingw ]
+
+  # Load AWS keys and other local settings from .env
+  gem "dotenv-rails"
 end
 
 group :development do

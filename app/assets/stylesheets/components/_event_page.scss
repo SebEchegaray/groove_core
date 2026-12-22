@@ -1,0 +1,148 @@
+// Event page: image on top and text below on phones; from lg up the text sits
+// on the left and the image fills the right half of the screen, edge to edge.
+$gc-event-page-height: calc(100vh - #{$gc-nav-height});
+$gc-event-page-height-dynamic: calc(100svh - #{$gc-nav-height});
+
+.event-page {
+  @include media-breakpoint-up(lg) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: $gc-event-page-height;
+    min-height: $gc-event-page-height-dynamic;
+  }
+
+  &__content {
+    padding: 1.5rem 1.5rem 3rem;
+
+    @include media-breakpoint-up(lg) {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: center;
+      max-width: 40rem;
+      padding: 3rem 3rem 3rem 4rem;
+    }
+
+    .page-title {
+      overflow-wrap: anywhere;
+
+      @include media-breakpoint-up(lg) {
+        font-size: 2.5rem;
+      }
+    }
+  }
+
+  // Without an image the text stays in a single readable column.
+  &--no-image {
+    display: block;
+    min-height: 0;
+
+    .event-page__content {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+    }
+  }
+
+  &__meta {
+    margin-bottom: 2rem;
+    font-size: .875rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: $gc-text-muted;
+  }
+
+  &__back {
+    display: inline-block;
+    font-size: .875rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: $white;
+    text-decoration: none;
+
+    .fa-arrow-left-long {
+      margin-right: .25rem;
+      transition: transform .2s ease-in-out;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: $white;
+    }
+
+    @include gc-hover {
+      text-decoration: underline;
+      text-underline-offset: .35em;
+
+      .fa-arrow-left-long {
+        transform: translateX(-.25rem);
+      }
+    }
+
+    &:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: .35em;
+    }
+  }
+}
+
+.event-hero {
+  position: relative;
+  margin: 0;
+  background-color: $gc-divider;
+
+  // Phones: full width, 16:9, bottom fades into the page.
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, $black 70%, transparent);
+  mask-image: linear-gradient(to bottom, $black 70%, transparent);
+
+  picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  // Darkens the photo, a little more at the top so the logo stands out.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba($black, .6), rgba($black, .35) 45%, rgba($black, .35));
+    pointer-events: none;
+  }
+
+  // Top right of the image.
+  &__logo {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1;
+
+    @include media-breakpoint-up(lg) {
+      top: 2rem;
+      right: 2rem;
+    }
+  }
+
+  // Desktop: fills the right half, left edge fades into the page.
+  @include media-breakpoint-up(lg) {
+    position: relative;
+    grid-column: 2;
+    grid-row: 1;
+    aspect-ratio: auto;
+    -webkit-mask-image: linear-gradient(to right, transparent, $black 30%);
+    mask-image: linear-gradient(to right, transparent, $black 30%);
+
+    picture {
+      position: absolute;
+      inset: 0;
+    }
+  }
+}

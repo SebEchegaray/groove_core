@@ -1,0 +1,27 @@
+<%# Phones/tablets get a 16:9 crop; from lg up (image in the right half of the
+    screen) a square crop. It is the largest thing above the fold, so it loads
+    eagerly with high priority; width/height reserve its space. %>
+<% srcset = ->(prefix, widths) { widths.map { |width| "#{url_for(image.variant(:"#{prefix}_#{width}"))} #{width}w" }.join(", ") } %>
+<% wide = Event::HERO_WIDTHS %>
+<figure class="event-hero">
+  <picture>
+    <source media="(min-width: 992px)"
+            srcset="<%= srcset.call(:side, Event::SIDE_WIDTHS) %>"
+            sizes="50vw">
+    <%= image_tag image.variant(:"hero_#{wide.second}"),
+          srcset: srcset.call(:hero, wide),
+          sizes: "100vw",
+          width: wide.last, height: wide.last * 9 / 16,
+          alt: "#{event.title}, #{event.location}",
+          fetchpriority: "high", decoding: "async",
+          class: "event-hero__image" %>
+  </picture>
+
+  <%# Static (not rotating) logo at the top right of the image; links home. %>
+  <%# Same markup as the homepage logo (shared/_header), just smaller. %>
+  <div class="event-hero__logo | site-logo site-logo--compact | d-flex align-items-center justify-content-center">
+    <%= link_to root_path, aria: { label: "GrooveCore home" } do %>
+      <%= image_tag "logos/GrooveCore_Logo.webp", alt: "", class: "site-logo__image" %>
+    <% end %>
+  </div>
+</figure>

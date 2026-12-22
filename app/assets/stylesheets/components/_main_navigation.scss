@@ -20,8 +20,9 @@
       font-size: 1.25rem;
     }
 
-    // Underline marks the current page.
-    &[aria-current="page"] {
+    // Underline marks the current page or section.
+    &[aria-current="page"],
+    &[aria-current="true"] {
       box-shadow: inset 0 -2px 0 $white;
     }
 

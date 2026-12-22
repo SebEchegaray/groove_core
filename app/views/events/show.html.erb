@@ -1,0 +1,34 @@
+<% hero = @event.hero_image if @event.hero_image.attached? %>
+<% content_for :title, "#{@event.title} – #{@event.location} | GrooveCore" %>
+<% content_for :meta_description, "#{@event.title} in #{@event.location}: an underground electronic music night by GrooveCore." %>
+<% content_for :canonical, event_url(@event) %>
+<% content_for :full_bleed, true %>
+<% content_for :og_image, rails_storage_proxy_url(hero.variant(:social)) if hero %>
+<% content_for :head do %>
+  <script type="application/ld+json">
+    <%= json_escape({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Events", item: events_url },
+        { "@type": "ListItem", position: 2, name: @event.title, item: event_url(@event) }
+      ]
+    }.to_json.html_safe) %>
+  </script>
+<% end %>
+
+<%# Image on top and text below on phones; text left and image right from lg up. %>
+<article class="<%= class_names('event-page', 'event-page--no-image': hero.blank?) %>">
+  <% if hero %>
+    <%= render 'events/hero_image', event: @event, image: hero %>
+  <% end %>
+
+  <div class="event-page__content">
+    <h1 class="page-title"><%= @event.title %></h1>
+    <p class="event-page__meta"><%= @event.location %></p>
+
+    <%= link_to events_path, class: 'event-page__back' do %>
+      <i class="fa-solid fa-arrow-left-long" aria-hidden="true"></i> All events
+    <% end %>
+  </div>
+</article>
