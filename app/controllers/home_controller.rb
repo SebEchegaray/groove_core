@@ -1,4 +1,6 @@
 class HomeController < ApplicationController
+  after_action -> { SoundcloudSyncJob.enqueue_if_due }, only: :index
+
   def index
     @events = Event.listed.limit(Event::HOMEPAGE_LIMIT)
     @sessions = Session.playable.limit(Session::HOMEPAGE_LIMIT)
