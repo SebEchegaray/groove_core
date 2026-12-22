@@ -1,7 +1,9 @@
 require "test_helper"
 
 class Admin::DashboardControllerTest < ActionDispatch::IntegrationTest
-  # test "the truth" do
-  #   assert true
-  # end
+  test "renders the dashboard" do
+    get admin_dashboard_path
+
+    assert_response :success
+  end
 end

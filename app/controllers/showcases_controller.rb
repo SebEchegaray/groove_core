@@ -5,17 +5,17 @@ class ShowcasesController < ApplicationController
 
   def create
     @showcase = Showcase.new(showcase_params)
+
     if @showcase.save
-      # Handle media creation here if necessary
-      redirect_to @showcase, notice: 'Showcase was successfully created.'
+      redirect_to root_path, notice: "Showcase was successfully created."
     else
-      render :new
+      render :new, status: :unprocessable_entity
     end
   end
 
   private
 
   def showcase_params
-    params.require(:showcase).permit(:title, :description, :location, :media_attributes => [:file_type, :file_path, :title, :description, :location_link, :event_date, :event_ticket_price])
+    params.require(:showcase).permit(:title, :description, :dj_lineup, :location, :location_link)
   end
 end

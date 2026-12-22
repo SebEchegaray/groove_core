@@ -1,3 +1,3 @@
-<%= render partial: 'shared/homepage_section', locals: { title: 'Events' } %>
-<%= render partial: 'shared/homepage_section', locals: { title: 'Sessions' } %>
-<%= render partial: 'shared/homepage_section', locals: { title: 'Showcases' } %>
+<% %w[Events Sessions Showcases].each do |title| %>
+  <%= render 'shared/homepage_section', title: title %>
+<% end %>
