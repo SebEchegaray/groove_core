@@ -1,0 +1,98 @@
+// SoundCloud sessions in a scrollable container. The container only scrolls
+// itself when it has overflowed, and does not trap page scrolling, so it is
+// safe on touch screens.
+.session-scroll {
+  max-height: 26rem;
+  overflow-y: auto;
+  overscroll-behavior-y: auto;
+  scroll-snap-type: y proximity;
+  scrollbar-width: thin;
+  scrollbar-color: $gc-text-muted transparent;
+
+  // Fade at the bottom to show there is more to scroll to.
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2rem), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 2rem), transparent);
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $gc-text-muted;
+    border-radius: 3px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $white;
+    outline-offset: 4px;
+  }
+
+  &--tall {
+    max-height: 75vh;
+
+    // Do not stretch on very tall screens.
+    @media (min-height: 59rem) {
+      max-height: 44rem;
+    }
+  }
+}
+
+.session-list {
+  margin: 0;
+  padding: 0 .75rem 2rem 0;
+  list-style: none;
+
+  &__item {
+    padding: 1rem 0;
+    border-top: 1px solid $gc-divider;
+    scroll-snap-align: start;
+
+    &:first-child {
+      padding-top: .5rem;
+      border-top: 0;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 400;
+
+    a {
+      color: $gc-text-soft;
+      text-decoration: none;
+      transition: color .2s ease;
+
+      &:hover,
+      &:focus-visible {
+        color: $white;
+      }
+    }
+  }
+
+  &__meta {
+    margin: .125rem 0 .75rem;
+    font-size: .8125rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: $gc-text-muted;
+  }
+
+  // Reserved height so the page does not jump when the player loads.
+  &__player {
+    min-height: 166px;
+    background: $gc-divider;
+
+    iframe {
+      display: block;
+      width: 100%;
+      height: 166px;
+      border: 0;
+    }
+  }
+
+  &__empty {
+    margin: 0;
+    color: $gc-text-muted;
+  }
+}

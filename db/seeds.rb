@@ -55,12 +55,15 @@ else
   puts "Skipping past event media: #{PAST_EVENTS_MEDIA_DIR} not found"
 end
 
-Session.find_or_create_by!(title: "Session 1") do |session|
-  session.description = "Description for Session 1"
-  session.genre = "Electronic"
-  session.duration = "1:30:00"
-  session.artist = "Artist Name"
-  session.soundcloud_embed_code = '<iframe width="100%" height="20" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1609408206&color=%23ff5500&inverse=false&auto_play=false&show_user=true"></iframe><div style="font-size: 10px; color: #cccccc;line-break: anywhere;word-break: normal;overflow: hidden;white-space: nowrap;text-overflow: ellipsis; font-family: Interstate,Lucida Grande,Lucida Sans Unicode,Lucida Sans,Garuda,Verdana,Tahoma,sans-serif;font-weight: 100;"><a href="https://soundcloud.com/groove-core" title="GROOVE CORE" target="_blank" style="color: #cccccc; text-decoration: none;">GROOVE CORE</a> · <a href="https://soundcloud.com/groove-core/bunkersession2" title="Tomas B2B Just Seba at GROOVE CORE Bunker Session 2" target="_blank" style="color: #cccccc; text-decoration: none;">Tomas B2B Just Seba at GROOVE CORE Bunker Session 2</a></div>'
+# Sessions come from SoundCloud (https://soundcloud.com/groove_core). Remove the
+# old placeholder row, then import. Needs network access, so a failure is only
+# reported; run `bin/rails sessions:import` to retry.
+Session.where(soundcloud_url: nil, title: "Session 1").destroy_all
+begin
+  result = SoundcloudImporter.new.call
+  puts "Sessions imported from SoundCloud: #{result[:created]} added, #{result[:updated]} updated, #{result[:removed]} removed"
+rescue SoundcloudImporter::Error => e
+  puts "Skipped SoundCloud import (#{e.message}). Run `bin/rails sessions:import` later."
 end
 
 Showcase.find_or_create_by!(title: "Showcase 1") do |showcase|

@@ -5,7 +5,7 @@
     name: ApplicationHelper::SITE_NAME,
     url: root_url,
     logo: image_url("logos/GrooveCore_Logo.png"),
-    sameAs: ["https://soundcloud.com/groove-core"]
+    sameAs: [ApplicationHelper::SOUNDCLOUD_URL]
   }.to_json) %></script>
 <% end %>
 
@@ -14,14 +14,21 @@
 <%= render layout: 'shared/homepage_section', locals: { title: 'Events' } do %>
   <%= render 'events/list', events: @events %>
 
-  <%= link_to events_path, class: 'event-list__more' do %>
+  <%= link_to events_path, class: 'more-link' do %>
     See more Events
     <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
   <% end %>
 <% end %>
 
-<% %w[Sessions Showcases].each do |title| %>
-  <%= render layout: 'shared/homepage_section', locals: { title: title } do %>
-    <%= render 'shared/placeholder_copy' %>
+<%= render layout: 'shared/homepage_section', locals: { title: 'Sessions' } do %>
+  <%= render 'music_sessions/list', sessions: @sessions %>
+
+  <%= link_to sessions_path, class: 'more-link' do %>
+    See more Sessions
+    <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
   <% end %>
+<% end %>
+
+<%= render layout: 'shared/homepage_section', locals: { title: 'Showcases' } do %>
+  <%= render 'shared/placeholder_copy' %>
 <% end %>

@@ -1,0 +1,13 @@
+<%# Scrollable list of SoundCloud players. `tall: true` gives the Sessions page
+    more room; `heading` is the level of each session title. %>
+<% if sessions.any? %>
+  <div class="<%= class_names('session-scroll', 'session-scroll--tall': local_assigns.fetch(:tall, false)) %>"
+       tabindex="0" role="region" aria-label="Sessions, scrollable">
+    <ul class="session-list">
+      <%= render partial: "music_sessions/session", collection: sessions, as: :track,
+                 locals: { heading: local_assigns.fetch(:heading, "h3") } %>
+    </ul>
+  </div>
+<% else %>
+  <p class="session-list__empty">No sessions yet.</p>
+<% end %>
