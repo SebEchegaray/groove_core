@@ -34,13 +34,6 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select "#events-content"
   end
 
-  test "loads Lenis smooth scrolling" do
-    get root_path
-
-    assert_select "body[data-controller~=smooth-scroll]"
-    assert_select "script[type=importmap]", text: /"lenis":/
-  end
-
   test "sets SEO tags" do
     get root_path
 
