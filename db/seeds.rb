@@ -55,15 +55,17 @@ else
   puts "Skipping past event media: #{PAST_EVENTS_MEDIA_DIR} not found"
 end
 
-# Sessions come from SoundCloud (https://soundcloud.com/groove_core). Remove the
-# old placeholder row, then import. Needs network access, so a failure is only
-# reported; run `bin/rails sessions:import` to retry.
+# Sessions come from SoundCloud: the GrooveCore profile (soundcloud.com/groove_core)
+# for the Sessions pages, and each founder's profile for their own page. Remove
+# the old placeholder row, then import. Needs network access, so a failure is
+# only reported; run `bin/rails sessions:import` to retry.
 Session.where(soundcloud_url: nil, title: "Session 1").destroy_all
-begin
-  result = SoundcloudImporter.new.call
-  puts "Sessions imported from SoundCloud: #{result[:created]} added, #{result[:updated]} updated, #{result[:removed]} removed"
-rescue SoundcloudImporter::Error => e
-  puts "Skipped SoundCloud import (#{e.message}). Run `bin/rails sessions:import` later."
+SoundcloudImporter.sync_all.each do |label, result|
+  if result.is_a?(Hash)
+    puts "Sessions imported from SoundCloud (#{label}): #{result[:created]} added, #{result[:updated]} updated, #{result[:removed]} removed"
+  else
+    puts "Skipped SoundCloud import for #{label} (#{result}). Run `bin/rails sessions:import` later."
+  end
 end
 
 Showcase.find_or_create_by!(title: "Showcase 1") do |showcase|

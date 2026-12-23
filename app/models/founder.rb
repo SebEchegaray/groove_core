@@ -41,8 +41,9 @@ class Founder
     "#{name}, from #{origin}, co-founded GrooveCore, a strictly underground electronic music label started in Melbourne."
   end
 
-  # Their own and reposted SoundCloud sessions that are credited to them.
+  # Everything playable on their page: their own SoundCloud tracks, plus the
+  # GrooveCore sessions credited to them.
   def sessions
-    Session.playable.where("LOWER(artist) = ?", name.downcase)
+    Session.for_founder(self)
   end
 end

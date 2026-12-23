@@ -58,7 +58,7 @@
   <% if sessions.any? %>
     <section class="founder__sessions" aria-labelledby="founder-sessions">
       <h2 class="about__heading" id="founder-sessions">Sessions</h2>
-      <%= render "music_sessions/list", sessions: sessions, heading: "h3" %>
+      <%= render "music_sessions/list", sessions: sessions, heading: "h3", repost_label: false %>
     </section>
   <% end %>
 

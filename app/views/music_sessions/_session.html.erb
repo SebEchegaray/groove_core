@@ -1,13 +1,14 @@
 <%# One session: title and details, then the SoundCloud player. `heading` is the
     heading level of the title (h2 on the Sessions page, h3 inside the homepage
-    section). The player only loads once it scrolls into view (lazy-embed). %>
+    section); `repost_label: false` hides "Reposted from ...". The player only
+    loads once it scrolls into view (lazy-embed). %>
 <% heading = local_assigns.fetch(:heading, "h3") %>
 <li class="session-list__item">
   <%= content_tag heading, class: "session-list__title" do %>
     <%= link_to track.title, track.soundcloud_url, target: "_blank", rel: "noopener" %>
   <% end %>
 
-  <% details = session_details(track) %>
+  <% details = session_details(track, repost_label: local_assigns.fetch(:repost_label, true)) %>
   <% if details.any? %>
     <p class="session-list__meta">
       <% details.each_with_index do |detail, index| %>

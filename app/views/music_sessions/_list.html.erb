@@ -5,7 +5,8 @@
        tabindex="0" role="region" aria-label="Sessions, scrollable">
     <ul class="session-list">
       <%= render partial: "music_sessions/session", collection: sessions, as: :track,
-                 locals: { heading: local_assigns.fetch(:heading, "h3") } %>
+                 locals: { heading: local_assigns.fetch(:heading, "h3"),
+                          repost_label: local_assigns.fetch(:repost_label, true) } %>
     </ul>
   </div>
 <% else %>

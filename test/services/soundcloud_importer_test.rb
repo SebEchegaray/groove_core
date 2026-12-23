@@ -1,4 +1,5 @@
 require "test_helper"
+require "minitest/mock"
 
 class SoundcloudImporterTest < ActiveSupport::TestCase
   PROFILE = "https://soundcloud.com/groove_core".freeze
@@ -155,5 +156,80 @@ class SoundcloudImporterTest < ActiveSupport::TestCase
     end
 
     assert_match(/profile data/, error.message)
+  end
+
+  test "a founder's profile is imported for their page only, without reposts" do
+    callable, requested = fetcher({ "collection" => [track(1)] }, stream: [repost(2)])
+
+    result = SoundcloudImporter.new(profile_url: PROFILE, owner_slug: "tomas", fetcher: callable).call
+
+    assert_equal({ created: 1, updated: 0, removed: 0 }, result)
+    session = Session.find_by!(soundcloud_id: 1)
+    assert_equal "tomas", session.owner_slug
+    assert_not session.reposted?
+    assert_not Session.exists?(soundcloud_id: 2)
+    assert requested.none? { |url| url.include?("/stream/users/") }
+    assert_empty Session.playable
+  end
+
+  test "a founder's import only prunes that founder's tracks" do
+    Session.create!(title: "Gone", soundcloud_id: 90, owner_slug: "tomas", soundcloud_url: "https://soundcloud.com/tomasrdc/gone")
+    Session.create!(title: "Other founder", soundcloud_id: 91, owner_slug: "just-seba", soundcloud_url: "https://soundcloud.com/justseba/x")
+    Session.create!(title: "GrooveCore", soundcloud_id: 92, soundcloud_url: "https://soundcloud.com/groove_core/x")
+    callable, = fetcher({ "collection" => [track(1)] })
+
+    result = SoundcloudImporter.new(profile_url: PROFILE, owner_slug: "tomas", fetcher: callable).call
+
+    assert_equal 1, result[:removed]
+    assert_equal [91, 92], Session.where(soundcloud_id: [90, 91, 92]).pluck(:soundcloud_id).sort
+  end
+
+  test "a founder's import leaves a track GrooveCore already lists alone" do
+    existing = Session.create!(title: "Shared", soundcloud_id: 1, reposted: true, soundcloud_url: "https://soundcloud.com/tomasrdc/track-1")
+    callable, = fetcher({ "collection" => [track(1)] })
+
+    result = SoundcloudImporter.new(profile_url: PROFILE, owner_slug: "tomas", fetcher: callable).call
+
+    assert_equal 0, result[:created] + result[:updated]
+    assert_nil existing.reload.owner_slug
+    assert existing.reposted?
+  end
+
+  test "the GrooveCore import takes back a track a founder had" do
+    Session.create!(title: "Mine", soundcloud_id: 1, owner_slug: "tomas", soundcloud_url: "https://soundcloud.com/tomasrdc/track-1")
+    callable, = fetcher({ "collection" => [] }, stream: [repost(1)])
+
+    SoundcloudImporter.new(fetcher: callable).call
+
+    assert_nil Session.find_by!(soundcloud_id: 1).owner_slug
+    assert Session.find_by!(soundcloud_id: 1).reposted?
+  end
+
+  test "skips tracks that cannot be embedded" do
+    callable, = fetcher({ "collection" => [track(1, "embeddable_by" => "nobody"), track(2)] })
+
+    SoundcloudImporter.new(fetcher: callable).call
+
+    assert_equal [2], Session.pluck(:soundcloud_id)
+  end
+
+  test "sync_all imports GrooveCore and each founder, and reports a failing profile" do
+    calls = []
+    importer = Class.new do
+      def initialize(calls, **options) = (@calls, @options = calls, options)
+      def call
+        @calls << @options[:owner_slug]
+        raise SoundcloudImporter::Error, "down" if @options[:owner_slug] == "just-seba"
+
+        { created: 0, updated: 0, removed: 0 }
+      end
+    end
+
+    results = SoundcloudImporter.stub(:new, ->(**options) { importer.new(calls, **options) }) { SoundcloudImporter.sync_all }
+
+    assert_equal [nil, "just-seba", "tomas"], calls
+    assert_equal ["GrooveCore", "Just Seba", "Tomas"], results.map(&:first)
+    assert_equal "down", results[1].last
+    assert_kind_of Hash, results[2].last
   end
 end

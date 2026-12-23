@@ -114,6 +114,29 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select ".session-list__title", text: "Tomas Set", count: 0
   end
 
+  test "founder pages play their own SoundCloud tracks too, without repost labels" do
+    Session.delete_all
+    Session.create!(title: "Own Track", owner_slug: "tomas", soundcloud_url: "https://soundcloud.com/tomasrdc/own")
+    Session.create!(title: "Credited", artist: "Tomas", reposted: true, soundcloud_url: "https://soundcloud.com/tomasrdc/c")
+
+    get "/about/tomas"
+
+    assert_select ".founder__sessions .session-list__item", count: 2
+    assert_select "iframe[data-src*='tomasrdc']", count: 2
+    assert_select ".session-list__meta", text: /Reposted/, count: 0
+  end
+
+  test "a founder's own tracks stay out of the GrooveCore sessions lists" do
+    Session.delete_all
+    Session.create!(title: "Tomas Own", owner_slug: "tomas", soundcloud_url: "https://soundcloud.com/tomasrdc/own")
+
+    get sessions_path
+    assert_select ".session-list__item", count: 0
+
+    get root_path
+    assert_select ".session-list__item", count: 0
+  end
+
   test "founder pages without sessions or a bio stay clean" do
     Session.delete_all
 
