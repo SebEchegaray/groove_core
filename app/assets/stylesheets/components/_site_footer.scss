@@ -1,0 +1,104 @@
+// Footer: one quiet line. "Crafted by Vita" on the left, the social links on
+// the right. The mark is the Vita trademark used on Elite and Wolf (Caveat
+// "Crafted by" + Barlow 500 link), a little smaller here. On small screens the
+// two groups wrap and centre.
+.site-footer {
+  margin-top: 3rem;
+  background-color: $gc-surface;
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem 2rem;
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+
+    @include media-breakpoint-up(md) {
+      justify-content: space-between;
+    }
+  }
+
+  &__credit {
+    margin: 0;
+    text-align: center;
+    color: $white;
+  }
+
+  &__crafted {
+    margin-right: .25rem;
+    font-family: "Caveat", serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+  }
+
+  &__vita {
+    display: inline-block;
+    font-family: "Barlow", sans-serif;
+    font-size: .825rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: $white;
+    text-decoration: none;
+    text-underline-offset: .3em;
+
+    &:hover,
+    &:focus-visible {
+      color: $white;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $white;
+      outline-offset: 4px;
+      text-decoration: underline;
+    }
+
+    @include gc-hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .25rem 1.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__link {
+    display: inline-block;
+    padding: .25rem 0;
+    font-size: .8125rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: $white;
+    text-decoration: none;
+    text-underline-offset: .35em;
+
+    .fa-brands {
+      margin-right: .375rem;
+      font-size: 1rem;
+      vertical-align: -.1em;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: $white;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $white;
+      outline-offset: 4px;
+      text-decoration: underline;
+    }
+
+    @include gc-hover {
+      text-decoration: underline;
+    }
+  }
+}

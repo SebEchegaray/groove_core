@@ -10,11 +10,13 @@ $enable-smooth-scroll: false;
 @import "mixins";
 
 // Base
+@import "base/fonts";
 @import "base/base";
 @import "base/animations";
 
 // Components
 @import "components/main_navigation";
+@import "components/site_footer";
 @import "components/site_logo";
 @import "components/surface";
 @import "components/homepage_section";

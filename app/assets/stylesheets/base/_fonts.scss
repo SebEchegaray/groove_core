@@ -1,0 +1,19 @@
+// The "Crafted by Vita" mark uses the same two fonts on every Vita site:
+// Caveat for "Crafted by" and Barlow for "Vita Software Development".
+// Both are SIL Open Font License and served from the site, so there is no
+// request to Google Fonts. Caveat is basic Latin only; Barlow is the Latin subset.
+@font-face {
+  font-family: "Caveat";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: font-url("caveat-ascii-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: font-url("barlow-latin-500.woff2") format("woff2");
+}

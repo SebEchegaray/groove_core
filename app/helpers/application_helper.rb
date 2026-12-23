@@ -5,6 +5,8 @@ module ApplicationHelper
                         "Find our events, sessions and showcases across Melbourne, Albury and Sydney.".freeze
 
   SOUNDCLOUD_URL = "https://soundcloud.com/groove_core".freeze
+  INSTAGRAM_URL = "https://www.instagram.com/groove_core/".freeze
+  VITA_URL = "https://www.vitasoftwaredevelopment.com".freeze
 
   # SoundCloud player for a session. Loaded lazily (see lazy_embed_controller),
   # so the address goes in data-src instead of src.

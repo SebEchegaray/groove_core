@@ -1,5 +1,14 @@
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
   background-color: $black;
+}
+
+// Short pages push the footer to the bottom of the screen.
+main {
+  flex: 1 0 auto;
 }
 
 // Animated texture behind the whole site. It is a fixed layer instead of
