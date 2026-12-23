@@ -11,6 +11,8 @@ $gc-surface: rgba($black, .75);
 $gc-ease-in-out: cubic-bezier(.65, 0, .35, 1);
 
 $gc-nav-height: 78px;
+// Below lg the links fold into a menu and the bar shrinks to a slim strip.
+$gc-nav-height-compact: 56px;
 $gc-nav-edge: rgba(#808080, .6);
 $gc-nav-center: rgba($black, .8);
 $gc-nav-background: linear-gradient(
@@ -21,7 +23,7 @@ $gc-nav-background: linear-gradient(
   $gc-nav-edge 100%
 );
 $gc-nav-blur: 12px;
-$gc-nav-link-width: 194px;
+$gc-nav-link-width: 170px;
 
 $gc-logo-size: 200px;
 $gc-logo-size-compact: 52px;
