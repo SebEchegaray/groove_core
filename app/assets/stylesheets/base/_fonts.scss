@@ -1,0 +1,10 @@
+// Caveat (SIL Open Font License), basic Latin only. Used for the handwritten
+// "Crafted by" in the footer. Served from the site, so there is no request to
+// Google Fonts.
+@font-face {
+  font-family: "Caveat";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: font-url("caveat-ascii-400.woff2") format("woff2");
+}

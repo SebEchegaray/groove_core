@@ -1,0 +1,28 @@
+<footer class="site-footer">
+  <div class="container">
+    <nav class="site-footer__social" aria-label="GrooveCore on social media">
+      <ul class="site-footer__list">
+        <li>
+          <%= link_to ApplicationHelper::INSTAGRAM_URL, class: "site-footer__link", target: "_blank", rel: "noopener",
+                      aria: { label: "GrooveCore on Instagram (opens in a new tab)" } do %>
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            Instagram
+          <% end %>
+        </li>
+        <li>
+          <%= link_to ApplicationHelper::SOUNDCLOUD_URL, class: "site-footer__link", target: "_blank", rel: "noopener",
+                      aria: { label: "GrooveCore on SoundCloud (opens in a new tab)" } do %>
+            <i class="fa-brands fa-soundcloud" aria-hidden="true"></i>
+            SoundCloud
+          <% end %>
+        </li>
+      </ul>
+    </nav>
+
+    <%# Same mark as on the Elite Demolition site: handwritten "Crafted by" and a link to Vita. %>
+    <p class="site-footer__credit">
+      <span class="site-footer__crafted">Crafted by</span>
+      <%= link_to "Vita Software Development", ApplicationHelper::VITA_URL, class: "site-footer__vita", target: "_blank", rel: "noopener" %>
+    </p>
+  </div>
+</footer>

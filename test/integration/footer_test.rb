@@ -1,0 +1,54 @@
+require "test_helper"
+
+class FooterTest < ActionDispatch::IntegrationTest
+  def pages
+    [root_path, events_path, sessions_path, about_path, founder_path(Founder.all.first)]
+  end
+
+  test "every page has a footer after the main content, with the Instagram and SoundCloud links" do
+    pages.each do |path|
+      get path
+
+      assert_select "main ~ footer.site-footer", count: 1
+      assert_select "footer a[href='https://www.instagram.com/groove_core/'][target=_blank][rel=noopener][aria-label*=Instagram]", text: /Instagram/
+      assert_select "footer a[href='https://soundcloud.com/groove_core'][target=_blank][rel=noopener][aria-label*=SoundCloud]", text: /SoundCloud/
+      assert_select "footer nav[aria-label]", count: 1
+    end
+  end
+
+  test "the footer carries the Crafted by Vita mark" do
+    get root_path
+
+    assert_select "footer .site-footer__crafted", "Crafted by"
+    assert_select "footer a.site-footer__vita[href='https://www.vitasoftwaredevelopment.com'][target=_blank][rel=noopener]", "Vita Software Development"
+  end
+
+  test "the footer has only the two social links" do
+    get root_path
+
+    assert_select "footer a.site-footer__link", count: 2
+  end
+
+  test "the Organization structured data lists Instagram and SoundCloud" do
+    get root_path
+
+    assert_select "script[type='application/ld+json']", text: /instagram\.com\\?\/groove_core/
+    assert_select "script[type='application/ld+json']", text: /soundcloud\.com\\?\/groove_core/
+  end
+
+  test "Caveat is self-hosted for the handwritten mark" do
+    css = Rails.application.assets["application.css"].to_s
+
+    assert_match(/@font-face\s*\{[^}]*font-family:\s*"?Caveat"?[^}]*caveat-ascii-400-[0-9a-f]+\.woff2/m, css)
+    assert_match(/font-display:\s*swap/, css)
+    assert_no_match(/fonts\.googleapis\.com/, css)
+    assert Rails.root.join("app/assets/fonts/caveat-ascii-400.woff2").exist?
+  end
+
+  test "the footer sits at the bottom of short pages" do
+    css = Rails.application.assets["application.css"].to_s
+
+    assert_match(/body\s*\{[^}]*display:\s*flex[^}]*flex-direction:\s*column/m, css)
+    assert_match(/main\s*\{[^}]*flex:\s*1 0 auto/m, css)
+  end
+end
