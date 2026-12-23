@@ -1,0 +1,76 @@
+<% content_for :title, @founder.title %>
+<% content_for :meta_description, @founder.description %>
+<% content_for :og_image, image_url("about/founders.jpg") %>
+<% sessions = @founder.sessions %>
+
+<% content_for :head do %>
+  <script type="application/ld+json"><%= raw json_escape([
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      url: founder_url(@founder),
+      name: @founder.title,
+      mainEntity: {
+        "@type": "Person",
+        name: @founder.name,
+        jobTitle: "Co-founder",
+        description: @founder.description,
+        homeLocation: { "@type": "Place", name: @founder.origin },
+        worksFor: { "@type": "Organization", name: ApplicationHelper::SITE_NAME, url: root_url },
+        sameAs: [@founder.soundcloud_url]
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "About Us", item: about_url },
+        { "@type": "ListItem", position: 2, name: @founder.name, item: founder_url(@founder) }
+      ]
+    }
+  ].to_json) %></script>
+<% end %>
+
+<article class="founder about">
+  <nav class="founder__crumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><%= link_to "About Us", about_path %></li>
+      <li aria-current="page"><%= @founder.name %></li>
+    </ol>
+  </nav>
+
+  <h1 class="page-title"><%= @founder.name %></h1>
+
+  <p class="founder__meta">
+    Co-founder of GrooveCore
+    <span aria-hidden="true">·</span>
+    <%= @founder.origin %>
+  </p>
+
+  <% if @founder.bio.any? %>
+    <div class="about__story founder__bio">
+      <% @founder.bio.each do |paragraph| %>
+        <p><%= paragraph %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% if sessions.any? %>
+    <section class="founder__sessions" aria-labelledby="founder-sessions">
+      <h2 class="about__heading" id="founder-sessions">Sessions</h2>
+      <%= render "music_sessions/list", sessions: sessions, heading: "h3" %>
+    </section>
+  <% end %>
+
+  <div class="founder__links">
+    <%= link_to @founder.soundcloud_url, class: "more-link", target: "_blank", rel: "noopener",
+                aria: { label: "#{@founder.name} on SoundCloud (opens in a new tab)" } do %>
+      SoundCloud
+      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+    <% end %>
+    <%= link_to about_path, class: "more-link" do %>
+      <i class="fa-solid fa-arrow-left-long" aria-hidden="true"></i>
+      About Us
+    <% end %>
+  </div>
+</article>

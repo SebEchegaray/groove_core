@@ -31,11 +31,11 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "figcaption", /Just Seba and Tomas/
   end
 
-  test "names in the story link to the founders' SoundCloud profiles" do
+  test "names in the story open the founders' own pages" do
     get about_path
 
-    assert_select "a.about__link[href='https://soundcloud.com/justseba'][target=_blank][rel=noopener][aria-label*='Just Seba']", text: "Just Seba"
-    assert_select "a.about__link[href='https://soundcloud.com/tomasrdc'][aria-label*=Tomas]", text: "Tomas"
+    assert_select "a.about__link[href=?]", "/about/just-seba", text: "Just Seba"
+    assert_select "a.about__link[href=?]", "/about/tomas", text: "Tomas"
   end
 
   test "links on to events and sessions" do
@@ -63,5 +63,68 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
 
     assert_select "nav a[href=?][aria-current=page]", about_path, text: "About Us"
     assert_select "nav a[aria-current]", count: 1
+  end
+
+  test "each founder has a page with an h1, where they are from and a link to SoundCloud" do
+    Founder.all.each do |founder|
+      get founder_path(founder)
+
+      assert_response :success
+      assert_select "h1.page-title", founder.name
+      assert_select ".founder__meta", /Co-founder of GrooveCore/
+      assert_select ".founder__meta", /#{founder.origin}/
+      assert_select "a.more-link[href=?][target=_blank][rel=noopener]", founder.soundcloud_url
+      assert_select ".founder__crumbs a[href=?]", about_path, text: "About Us"
+    end
+  end
+
+  test "founder pages live at clean URLs" do
+    assert_equal "/about/just-seba", founder_path(Founder.find_by_slug!("just-seba"))
+    assert_equal "/about/tomas", founder_path(Founder.find_by_slug!("tomas"))
+  end
+
+  test "founder pages set their own SEO tags and structured data" do
+    get "/about/just-seba"
+
+    assert_select "title", "Just Seba, Co-founder of GrooveCore | Underground Electronic Music"
+    assert_select "meta[name=description][content*='San Juan, Argentina']"
+    assert_select "link[rel=canonical][href=?]", "http://www.example.com/about/just-seba"
+    assert_select "meta[property='og:url'][content=?]", "http://www.example.com/about/just-seba"
+    assert_select "script[type='application/ld+json']", text: /"@type":"ProfilePage"/
+    assert_select "script[type='application/ld+json']", text: /"@type":"BreadcrumbList"/
+    assert_select "script[type='application/ld+json']", text: /"@type":"Person"/
+  end
+
+  test "the About Us nav link marks founder pages as part of that section" do
+    get "/about/tomas"
+
+    assert_select "nav a[href=?][aria-current=true]", about_path
+    assert_select "nav a[aria-current]", count: 1
+  end
+
+  test "founder pages show the sessions credited to that founder" do
+    Session.delete_all
+    Session.create!(title: "Seba Set", artist: "JUST SEBA", reposted: true, soundcloud_url: "https://soundcloud.com/justseba/set")
+    Session.create!(title: "Tomas Set", artist: "Tomas", soundcloud_url: "https://soundcloud.com/tomasrdc/set")
+
+    get "/about/just-seba"
+
+    assert_select ".founder__sessions .session-list__title", count: 1
+    assert_select ".session-list__title", text: "Seba Set"
+    assert_select ".session-list__title", text: "Tomas Set", count: 0
+  end
+
+  test "founder pages without sessions or a bio stay clean" do
+    Session.delete_all
+
+    get "/about/tomas"
+
+    assert_response :success
+    assert_select ".founder__sessions", count: 0
+    assert_select ".founder__bio", count: 0
+  end
+
+  test "an unknown founder is a 404" do
+    assert_raises(ActiveRecord::RecordNotFound) { get "/about/nobody" }
   end
 end

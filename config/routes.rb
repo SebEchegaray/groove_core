@@ -1,6 +1,7 @@
 Rails.application.routes.draw do
   root "home#index"
   get "about", to: "pages#about", as: :about
+  get "about/:slug", to: "pages#founder", as: :founder
 
   get "login", to: "sessions#new"
   post "login", to: "sessions#create"
