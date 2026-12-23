@@ -2,7 +2,7 @@ module ApplicationHelper
   SITE_NAME = "GrooveCore".freeze
   DEFAULT_TITLE = "GrooveCore – Underground Electronic Music Events".freeze
   DEFAULT_DESCRIPTION = "GrooveCore is an underground electronic music label. " \
-                        "Find our events, sessions and showcases across Melbourne, Albury and Sydney.".freeze
+                        "Find our events, sessions and guest DJs across Melbourne, Albury and Sydney.".freeze
 
   SOUNDCLOUD_URL = "https://soundcloud.com/groove_core".freeze
   INSTAGRAM_URL = "https://www.instagram.com/groove_core/".freeze

@@ -1,0 +1,44 @@
+<%= tag.li class: "guest-list__item", id: (guest.slug if full) do %>
+  <div class="guest-list__header">
+    <%= content_tag heading, guest.name, class: "guest-list__name" %>
+    <% if guest.origin %>
+      <span class="guest-list__origin"><%= guest.origin %></span>
+    <% end %>
+  </div>
+
+  <% if guest.instagram_url %>
+    <%= link_to guest.instagram_url, class: "guest-list__instagram", target: "_blank", rel: "noopener",
+                aria: { label: "#{guest.name} on Instagram (opens in a new tab)" } do %>
+      <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+      <span class="guest-list__handle">@<%= guest.instagram_handle %></span>
+    <% end %>
+  <% end %>
+
+  <% if full %>
+    <% if guest.note %>
+      <p class="guest-list__note"><%= guest.note %></p>
+    <% end %>
+
+    <ul class="guest-list__nights" aria-label="<%= guest.name %> at GrooveCore">
+      <% guest.nights_by_place.each do |night, dates| %>
+        <li class="guest-list__night">
+          <% if (event = events_by_slug[night.event_slug]) %>
+            <%= link_to night.place, event, class: "guest-list__place guest-list__place--link" %>
+          <% else %>
+            <span class="guest-list__place"><%= night.place %></span>
+          <% end %>
+          <span class="guest-list__dates">
+            <%= safe_join(dates.map { |date| tag.time(date.strftime("%-d %b %Y"), datetime: date.iso8601) },
+                          tag.span(" · ", aria: { hidden: true })) %>
+          </span>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="guest-list__meta">
+      <time datetime="<%= guest.last_night.date.iso8601 %>"><%= guest.last_night.date.strftime("%-d %b %Y") %></time>
+      <span aria-hidden="true">·</span>
+      <%= guest.last_night.venue %>, <%= guest.last_night.city %>
+    </p>
+  <% end %>
+<% end %>

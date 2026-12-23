@@ -1,0 +1,57 @@
+require "test_helper"
+
+class GuestTest < ActiveSupport::TestCase
+  test "every DJ in a line-up is a guest, once, with all their nights" do
+    names = Guest.all.map(&:name)
+
+    assert_equal names.uniq, names
+    assert_equal Guest::NIGHTS.flat_map(&:lineup).uniq.sort, names.sort
+
+    chic_daddy = Guest.all.find { |guest| guest.name == "Chic Daddy" }
+    assert_equal 4, chic_daddy.nights.size
+    assert_equal chic_daddy.nights.map(&:date).sort.reverse, chic_daddy.nights.map(&:date)
+  end
+
+  test "guests are ordered by their most recent night" do
+    dates = Guest.all.map { |guest| guest.last_night.date }
+
+    assert_equal dates.sort.reverse, dates
+    assert_equal "DonFe", Guest.all.first.name
+  end
+
+  test "founders are not guests" do
+    names = Guest.all.map { |guest| guest.name.downcase }
+
+    Founder.all.each { |founder| assert_not_includes names, founder.name.downcase }
+  end
+
+  test "every profile belongs to a guest who played" do
+    assert_empty Guest::PROFILES.keys - Guest.all.map(&:name)
+  end
+
+  test "Instagram links and slugs" do
+    kevin = Guest.all.find { |guest| guest.name == "Kevin Di Serna" }
+    donfe = Guest.all.find { |guest| guest.name == "DonFe" }
+
+    assert_equal "https://www.instagram.com/kevindiserna/", kevin.instagram_url
+    assert_equal "kevin-di-serna", kevin.slug
+    assert_equal "Argentina", kevin.origin
+    assert_nil donfe.instagram_url
+    assert_equal "Chile", donfe.origin
+    assert_equal Guest.all.map(&:slug).uniq, Guest.all.map(&:slug)
+  end
+
+  test "a night reads as series, venue and city" do
+    night = Guest::NIGHTS.last
+
+    assert_equal "GrooveCore Sundays @ Lucky Cat, Darlinghurst", night.place
+  end
+
+  test "nights are grouped by place" do
+    ger = Guest.all.find { |guest| guest.name == "Ger Atelman" }
+    kevin = Guest.all.find { |guest| guest.name == "Kevin Di Serna" }
+
+    assert_equal [[Date.new(2024, 8, 30), Date.new(2024, 8, 17)]], ger.nights_by_place.map(&:last)
+    assert_equal ["Grooves del Sol @ BeerDeLuxe, Albury"], kevin.nights_by_place.map { |night, _| night.place }
+  end
+end

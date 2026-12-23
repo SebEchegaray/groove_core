@@ -29,6 +29,11 @@
   <% end %>
 <% end %>
 
-<%= render layout: 'shared/homepage_section', locals: { title: 'Showcases' } do %>
-  <%= render 'shared/placeholder_copy' %>
+<%= render layout: 'shared/homepage_section', locals: { title: 'Guests' } do %>
+  <%= render 'guests/list', guests: @guests %>
+
+  <%= link_to guests_path, class: 'more-link' do %>
+    See all Guests
+    <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
+  <% end %>
 <% end %>

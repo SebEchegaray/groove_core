@@ -1,0 +1,14 @@
+<%# Guest DJs, most recent first. The homepage shows each guest's last night;
+    the Guests page passes `full: true` for the note and every night, plus
+    `events_by_slug` to link nights to their event page. `heading` is the
+    level of each name. %>
+<% if guests.any? %>
+  <ul class="guest-list">
+    <%= render partial: "guests/guest", collection: guests,
+               locals: { full: local_assigns.fetch(:full, false),
+                         heading: local_assigns.fetch(:heading, "h3"),
+                         events_by_slug: local_assigns.fetch(:events_by_slug, {}) } %>
+  </ul>
+<% else %>
+  <p class="guest-list__empty">No guests yet.</p>
+<% end %>
