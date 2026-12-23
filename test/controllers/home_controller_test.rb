@@ -17,7 +17,7 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
         assert_select "header.home-block__head a.more-link"
       end
     end
-    assert_select "button[aria-expanded]", count: 0
+    assert_select "section.home-block button[aria-expanded]", count: 0
   end
 
   test "opens with a statement and a short lead, and nothing else" do

@@ -1,18 +1,27 @@
-<% link_class = 'main-nav__link | d-block px-2 px-md-5 py-3 py-md-2 text-uppercase text-center' %>
+<% link_class = 'main-nav__link' %>
 
-<nav class="main-nav" aria-label="Main">
-  <ul class="main-nav__list | list-unstyled w-100 d-flex align-items-center justify-content-center py-md-3 px-0 m-0">
-    <li>
+<nav class="main-nav" aria-label="Main" data-controller="main-nav" data-action="keydown.esc->main-nav#escape click@window->main-nav#clickOutside">
+  <%# Only shown below lg. Without JavaScript the toggle stays hidden and the links stay open. %>
+  <button type="button" class="main-nav__toggle" id="main-nav-toggle" aria-expanded="false" aria-controls="main-nav-list" data-main-nav-target="toggle" data-action="main-nav#toggle">
+    <span class="main-nav__toggle-label" data-main-nav-target="label">Menu</span>
+    <span class="main-nav__toggle-icon" aria-hidden="true"></span>
+  </button>
+
+  <ul class="main-nav__list" id="main-nav-list" data-main-nav-target="list">
+    <li class="main-nav__item">
       <%= link_to 'Home', root_path, class: link_class, aria: { current: nav_current(root_path) } %>
     </li>
-    <li>
+    <li class="main-nav__item">
       <%# Also highlighted on an event's own page, which belongs to the Events section. %>
       <%= link_to 'Events', events_path, class: link_class, aria: { current: nav_current(events_path, section: controller_name == 'events') } %>
     </li>
-    <li>
+    <li class="main-nav__item">
       <%= link_to 'Sessions', sessions_path, class: link_class, aria: { current: nav_current(sessions_path) } %>
     </li>
-    <li>
+    <li class="main-nav__item">
+      <%= link_to 'Guests', guests_path, class: link_class, aria: { current: nav_current(guests_path) } %>
+    </li>
+    <li class="main-nav__item">
       <%= link_to 'About Us', about_path, class: link_class, aria: { current: nav_current(about_path, section: controller_name == 'pages' && action_name == 'founder') } %>
     </li>
   </ul>

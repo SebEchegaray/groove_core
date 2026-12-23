@@ -1,22 +1,54 @@
+// Main navigation. From lg up it is one fixed row of links. Below that the
+// links fold into a menu: a slim bar with a single "Menu" button that opens a
+// plain list of links. The folding only applies once the Stimulus controller
+// has added `main-nav--js`, so without JavaScript the links stay visible.
 .main-nav {
-  height: $gc-nav-height;
+  height: $gc-nav-height-compact;
+
+  @include media-breakpoint-up(lg) {
+    height: $gc-nav-height;
+  }
 
   &__list {
     position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
     z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 0;
+    padding: .5rem 0;
+    list-style: none;
     background-image: $gc-nav-background;
     -webkit-backdrop-filter: blur($gc-nav-blur);
     backdrop-filter: blur($gc-nav-blur);
+
+    @include media-breakpoint-up(lg) {
+      padding: 1rem 0;
+    }
   }
 
   &__link {
+    display: block;
+    padding: .75rem .5rem;
     font-size: 1rem;
     color: $white;
+    text-align: center;
+    text-transform: uppercase;
     text-decoration: none;
     transition: background-color .15s ease-in-out, color .15s ease-in-out;
 
-    @include media-breakpoint-up(md) {
+    @include media-breakpoint-up(sm) {
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+
+    @include media-breakpoint-up(lg) {
       width: $gc-nav-link-width;
+      padding: .5rem 0;
       font-size: 1.25rem;
     }
 
@@ -29,6 +61,125 @@
     @include gc-hover {
       background-color: $white;
       color: $black;
+    }
+
+    &:focus-visible {
+      outline: 1px solid $white;
+      outline-offset: -4px;
+    }
+  }
+
+  // The "Menu" button: hidden on large screens and without JavaScript.
+  &__toggle {
+    display: none;
+  }
+
+  // Small screens (with JavaScript): slim bar plus a dropdown list.
+  &--js &__toggle {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .75rem;
+    width: 100%;
+    height: $gc-nav-height-compact;
+    padding: 0;
+    font: inherit;
+    font-size: .875rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: $white;
+    background-image: $gc-nav-background;
+    -webkit-backdrop-filter: blur($gc-nav-blur);
+    backdrop-filter: blur($gc-nav-blur);
+    border: 0;
+    border-bottom: 1px solid $gc-divider;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 1px solid $white;
+      outline-offset: -6px;
+    }
+
+    @include media-breakpoint-up(lg) {
+      display: none;
+    }
+  }
+
+  // Two thin lines that cross into an "x" while the menu is open.
+  &__toggle-icon {
+    position: relative;
+    width: 1.25rem;
+    height: 1rem;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background-color: $white;
+      transition: transform .25s $gc-ease-in-out, top .25s $gc-ease-in-out;
+    }
+
+    &::before { top: .3125rem; }
+    &::after { top: .6875rem; }
+  }
+
+  &--open &__toggle-icon {
+    &::before {
+      top: .5rem;
+      transform: rotate(45deg);
+    }
+
+    &::after {
+      top: .5rem;
+      transform: rotate(-45deg);
+    }
+  }
+
+  @include media-breakpoint-down(md) {
+    &--js &__list {
+      top: $gc-nav-height-compact;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 0;
+      background: rgba($black, .95);
+      border-bottom: 1px solid $gc-divider;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-.5rem);
+      transition: opacity .25s $gc-ease-in-out, transform .25s $gc-ease-in-out, visibility 0s linear .25s;
+    }
+
+    &--js &__item + &__item {
+      border-top: 1px solid $gc-divider;
+    }
+
+    &--js &__link {
+      padding: 1.125rem 1rem;
+      font-size: 1.125rem;
+      font-weight: 300;
+      letter-spacing: .12em;
+      color: $gc-text-soft;
+
+      &[aria-current="page"],
+      &[aria-current="true"] {
+        color: $white;
+        box-shadow: none;
+      }
+    }
+
+    &--js.main-nav--open &__list {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition-delay: 0s;
     }
   }
 }
