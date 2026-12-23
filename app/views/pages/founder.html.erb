@@ -18,7 +18,7 @@
         image: image_url(@founder.photo),
         homeLocation: { "@type": "Place", name: @founder.origin },
         worksFor: { "@type": "Organization", name: ApplicationHelper::SITE_NAME, url: root_url },
-        sameAs: [@founder.soundcloud_url]
+        sameAs: @founder.profile_urls
       }
     },
     {
@@ -81,6 +81,13 @@
                 aria: { label: "#{@founder.name} on SoundCloud (opens in a new tab)" } do %>
       SoundCloud
       <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+    <% end %>
+    <% if @founder.instagram_url %>
+      <%= link_to @founder.instagram_url, class: "more-link", target: "_blank", rel: "noopener",
+                  aria: { label: "#{@founder.name} on Instagram (opens in a new tab)" } do %>
+        Instagram
+        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+      <% end %>
     <% end %>
     <%= link_to about_path, class: "more-link" do %>
       <i class="fa-solid fa-arrow-left-long" aria-hidden="true"></i>

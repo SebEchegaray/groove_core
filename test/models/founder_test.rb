@@ -31,4 +31,15 @@ class FounderTest < ActiveSupport::TestCase
       end
     end
   end
+
+  test "profile_urls lists SoundCloud and Instagram" do
+    assert_equal ["https://soundcloud.com/tomasrdc", "https://www.instagram.com/tomasrdc/"], Founder.find_by_slug!("tomas").profile_urls
+    assert_equal ["https://soundcloud.com/justseba", "https://www.instagram.com/justseba_groovecore/"], Founder.find_by_slug!("just-seba").profile_urls
+  end
+
+  test "Instagram is optional" do
+    founder = Founder.new(slug: "x", name: "X", origin: "Y", soundcloud_url: "https://soundcloud.com/x")
+
+    assert_equal ["https://soundcloud.com/x"], founder.profile_urls
+  end
 end

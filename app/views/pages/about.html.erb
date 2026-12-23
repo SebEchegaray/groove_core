@@ -35,7 +35,7 @@ end %>
           name: founder.name,
           url: founder_url(founder),
           homeLocation: { "@type": "Place", name: founder.origin },
-          sameAs: [founder.soundcloud_url]
+          sameAs: founder.profile_urls
         }
       },
       areaServed: cities.map { |city| { "@type": "City", name: city } },

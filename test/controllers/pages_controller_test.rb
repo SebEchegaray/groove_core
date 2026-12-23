@@ -79,6 +79,19 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "founder pages link to Instagram next to SoundCloud" do
+    {
+      "/about/just-seba" => ["https://soundcloud.com/justseba", "https://www.instagram.com/justseba_groovecore/"],
+      "/about/tomas" => ["https://soundcloud.com/tomasrdc", "https://www.instagram.com/tomasrdc/"]
+    }.each do |path, (soundcloud, instagram)|
+      get path
+
+      assert_select ".founder__links a.more-link[href=?][target=_blank][rel=noopener]", soundcloud, text: /SoundCloud/
+      assert_select ".founder__links a.more-link[href=?][target=_blank][rel=noopener][aria-label*=Instagram]", instagram, text: /Instagram/
+      assert_select "script[type='application/ld+json']", text: /#{Regexp.escape(instagram.gsub("/", "\\/"))}|#{Regexp.escape(instagram)}/
+    end
+  end
+
   test "each founder page shows their SoundCloud portrait with alt text, size and WebP sources" do
     Founder.all.each do |founder|
       get founder_path(founder)
@@ -188,6 +201,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select ".founder__sessions", count: 0
     assert_select ".founder__bio", count: 0
+    assert_select ".founder__links a[href*='instagram']", count: 0
   end
 
   test "an unknown founder is a 404" do
