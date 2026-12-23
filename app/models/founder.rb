@@ -18,16 +18,21 @@ class Founder
   ALL = [
     new(slug: "just-seba", name: "Just Seba", origin: "San Juan, Argentina",
         soundcloud_url: "https://soundcloud.com/justseba",
-        description: "Just Seba, Argentinian house DJ from San Juan, co-founded GrooveCore, " \
+        description: "Just Seba, Argentinian techno and vinyl DJ from San Juan, co-founded GrooveCore, " \
                      "a strictly underground electronic music label started in Melbourne.",
         bio: [
-          "Just Seba is an Argentinian DJ from San Juan. In Melbourne, together with his friend Tomas, " \
-          "he co-founded GrooveCore.",
-          "His sound is rooted in house, with tech house and a touch of disco along the way. He has been " \
-          "sharing his sets on SoundCloud since 2021, among them the BIO (Bring It On) sessions, a series " \
-          "of house mixes that ran for several editions.",
-          "Time is part of the sound. The long set is what GrooveCore is known for, and he plays it " \
-          "himself: a session with Tomas runs for almost two hours."
+          "Just Seba is an Argentinian DJ from San Juan who first stood behind the decks at the age of 13. " \
+          "He grew up surrounded by many different genres of music, and each of them left something in the way " \
+          "he plays. Since 2017 he has been building his DJ career in Melbourne, where, together with his " \
+          "friend Tomas, he co-founded GrooveCore.",
+          "His sound is rooted in techno, moving through house beats and picking up some disco touches along " \
+          "the way. It is serious music, but never rigid: every set is built up with care and patience, with " \
+          "a clear sense of where the night is heading.",
+          "He is a vinyl DJ, and it shows in how he plays. Records chosen with care, mixed with intention, " \
+          "and nothing rushed.",
+          "He has been sharing his sets on SoundCloud since 2015, from the BIO (Bring It On) sessions to long " \
+          "sessions for GrooveCore. That long-set approach is what GrooveCore is known for, and Just Seba " \
+          "plays it himself: a session with Tomas runs for almost two hours."
         ]),
     new(slug: "tomas", name: "Tomas", origin: "Córdoba, Argentina",
         soundcloud_url: "https://soundcloud.com/tomasrdc",

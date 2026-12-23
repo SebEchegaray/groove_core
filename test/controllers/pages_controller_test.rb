@@ -163,11 +163,17 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
   test "Just Seba's page has his bio, in the third person" do
     get "/about/just-seba"
 
-    assert_select ".founder__bio p", count: 3
+    assert_select ".founder__bio p", count: 4
     assert_select ".founder__bio", text: /San Juan/
+    assert_select ".founder__bio", text: /age of 13/
+    assert_select ".founder__bio", text: /rooted in techno/
+    assert_select ".founder__bio", text: /vinyl DJ/
+    assert_select ".founder__bio", text: /disco touches/
+    assert_select ".founder__bio", text: /Since 2017/
+    assert_select ".founder__bio", text: /since 2015/
     assert_select ".founder__bio", text: /co-founded GrooveCore/
     assert_select ".founder__bio", text: /\b(we|our|us)\b/i, count: 0
-    assert_select "meta[name=description][content*='house DJ']"
+    assert_select "meta[name=description][content*='techno and vinyl DJ']"
   end
 
   test "a founder without sessions or a bio gets a clean page" do
