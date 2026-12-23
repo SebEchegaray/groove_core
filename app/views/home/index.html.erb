@@ -5,35 +5,56 @@
     name: ApplicationHelper::SITE_NAME,
     url: root_url,
     logo: image_url("logos/GrooveCore_Logo.png"),
+    description: "Strictly underground electronic music label and brand, started in Melbourne.",
     sameAs: [ApplicationHelper::SOUNDCLOUD_URL, ApplicationHelper::INSTAGRAM_URL]
   }.to_json) %></script>
 <% end %>
 
-<h1 class="visually-hidden">GrooveCore: underground electronic music events in Melbourne, Albury and Sydney</h1>
+<section class="home-intro" aria-labelledby="home-title">
+  <h1 class="home-intro__title" id="home-title">
+    Strictly underground.
+  </h1>
 
-<%= render layout: 'shared/homepage_section', locals: { title: 'Events' } do %>
+  <p class="home-intro__lead">
+    GrooveCore is underground music for people who come to listen.
+  </p>
+</section>
+
+<%= render layout: 'home/block', locals: {
+  id: 'events', title: 'Events',
+  more_label: 'All events', more_path: events_path
+} do %>
   <%= render 'events/list', events: @events %>
-
-  <%= link_to events_path, class: 'more-link' do %>
-    See more Events
-    <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
-  <% end %>
 <% end %>
 
-<%= render layout: 'shared/homepage_section', locals: { title: 'Sessions' } do %>
+<%= render layout: 'home/block', locals: {
+  id: 'sessions', title: 'Sessions',
+  more_label: 'All sessions', more_path: sessions_path
+} do %>
   <%= render 'music_sessions/list', sessions: @sessions %>
-
-  <%= link_to sessions_path, class: 'more-link' do %>
-    See more Sessions
-    <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
-  <% end %>
 <% end %>
 
-<%= render layout: 'shared/homepage_section', locals: { title: 'Guests' } do %>
-  <%= render 'guests/list', guests: @guests %>
+<%= render layout: 'home/block', locals: {
+  id: 'guests', title: 'Guests', meta: "#{@guest_count} selectors",
+  more_label: 'All guests', more_path: guests_path
+} do %>
+  <ul class="lineup" aria-label="Recent guests">
+    <% @guests.each do |guest| %>
+      <li class="lineup__item">
+        <%= link_to guest.name, guests_path(anchor: guest.slug), class: "lineup__name" %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
 
-  <%= link_to guests_path, class: 'more-link' do %>
-    See all Guests
-    <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
-  <% end %>
+<%= render layout: 'home/block', locals: {
+  id: 'about', title: 'About',
+  more_label: 'Our story', more_path: about_path
+} do %>
+  <p class="home-about">
+    GrooveCore began in Melbourne, started by
+    <%= safe_join(@founders.map { |founder| link_to(founder.name, founder_path(founder), class: "home-about__link") + " from #{founder.origin.split(',').first}" }, " and ") %>.
+    A brand and a label that stays strictly underground, open to every form of
+    electronic music and known for the long set.
+  </p>
 <% end %>

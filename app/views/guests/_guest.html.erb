@@ -20,7 +20,7 @@
     <% end %>
 
     <ul class="guest-list__nights" aria-label="<%= guest.name %> at GrooveCore">
-      <% guest.nights_by_place.each do |night, dates| %>
+      <% guest.nights_by_place.each do |night, place_nights| %>
         <li class="guest-list__night">
           <% if (event = events_by_slug[night.event_slug]) %>
             <%= link_to night.place, event, class: "guest-list__place guest-list__place--link" %>
@@ -28,7 +28,7 @@
             <span class="guest-list__place"><%= night.place %></span>
           <% end %>
           <span class="guest-list__dates">
-            <%= safe_join(dates.map { |date| tag.time(date.strftime("%-d %b %Y"), datetime: date.iso8601) },
+            <%= safe_join(place_nights.map { |n| tag.time(n.label, datetime: n.datetime) },
                           tag.span(" · ", aria: { hidden: true })) %>
           </span>
         </li>
@@ -36,7 +36,7 @@
     </ul>
   <% else %>
     <p class="guest-list__meta">
-      <time datetime="<%= guest.last_night.date.iso8601 %>"><%= guest.last_night.date.strftime("%-d %b %Y") %></time>
+      <time datetime="<%= guest.last_night.datetime %>"><%= guest.last_night.label %></time>
       <span aria-hidden="true">·</span>
       <%= guest.last_night.venue %>, <%= guest.last_night.city %>
     </p>

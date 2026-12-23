@@ -1,0 +1,157 @@
+// Homepage: a short statement, then Events, Sessions, Guests and About, all
+// open, one under the other. Each block is a title, its content and a link,
+// on a dark surface with a hairline on top.
+
+.home-intro {
+  max-width: 48rem;
+  margin: 0 auto 3rem;
+  text-align: center;
+
+  &__title {
+    margin: 0 0 1.25rem;
+    font-size: 2.25rem;
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -.02em;
+    color: $white;
+
+    @include media-breakpoint-up(md) {
+      font-size: 3.5rem;
+    }
+  }
+
+  &__lead {
+    max-width: 34rem;
+    margin: 0 auto;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: $gc-text-soft;
+  }
+}
+
+.home-block {
+  margin-bottom: 2rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+  background-color: $gc-surface;
+  border-top: 1px solid $gc-text-muted;
+  scroll-margin-top: $gc-nav-height + 16px;
+
+  &__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  &__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .25rem .875rem;
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 300;
+    line-height: 1.1;
+    color: $white;
+  }
+
+  // Small uppercase label next to a title, e.g. the number of guests.
+  &__meta {
+    font-size: .75rem;
+    font-weight: 400;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: $gc-text-muted;
+  }
+
+  &__more {
+    flex-shrink: 0;
+    margin-top: 0;
+    white-space: nowrap;
+  }
+
+  &__body {
+    min-width: 0;
+    color: $gc-text-soft;
+  }
+}
+
+// Guest names set like a flyer line-up, split by slashes.
+.lineup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    font-size: 1.375rem;
+    font-weight: 300;
+    line-height: 1.35;
+
+    @include media-breakpoint-up(md) {
+      font-size: 1.75rem;
+    }
+
+    &:not(:last-child)::after {
+      content: "/";
+      margin: 0 .625rem;
+      color: $gc-text-muted;
+    }
+  }
+
+  &__name {
+    color: $gc-text-soft;
+    text-decoration: none;
+    text-underline-offset: .2em;
+    text-decoration-thickness: 1px;
+    transition: color .2s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: $white;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $white;
+      outline-offset: 2px;
+    }
+
+    @include gc-hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.home-about {
+  max-width: 40rem;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: $gc-text-soft;
+
+  &__link {
+    color: $white;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .25em;
+    transition: text-decoration-color .2s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: $white;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $white;
+      outline-offset: 2px;
+    }
+
+    @include gc-hover {
+      text-decoration-color: transparent;
+    }
+  }
+}

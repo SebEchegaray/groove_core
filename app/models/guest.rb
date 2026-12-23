@@ -5,9 +5,21 @@
 # To add a night, add it to NIGHTS with its line-up (founders are left out).
 # A guest only needs a PROFILES entry for an origin, a note or an Instagram link.
 class Guest
-  HOMEPAGE_LIMIT = 6
+  HOMEPAGE_LIMIT = 12
 
-  Night = Struct.new(:date, :series, :venue, :city, :event_slug, :lineup, keyword_init: true) do
+  # `month_only: true` when the flyer's exact date is not known: it is then
+  # shown as "Sep 2026" and `date` is the first of that month.
+  Night = Struct.new(:date, :series, :venue, :city, :event_slug, :lineup, :month_only, keyword_init: true) do
+    # "Sep 2026" or "3 Aug 2025"
+    def label
+      date.strftime(month_only ? "%b %Y" : "%-d %b %Y")
+    end
+
+    # Machine-readable value for <time datetime>.
+    def datetime
+      date.strftime(month_only ? "%Y-%m" : "%F")
+    end
+
     # "GrooveCore Sundays @ Lucky Cat, Darlinghurst"
     def place
       "#{series} @ #{venue}, #{city}"
@@ -16,6 +28,9 @@ class Guest
 
   LUCKY_CAT = { series: "GrooveCore Sundays", venue: "Lucky Cat", city: "Darlinghurst",
                 event_slug: "groovecore-sundays-the-lucky-cat" }.freeze
+  # The 2026 Friday nights at Lucky Cat, from Just Seba's Instagram. There is
+  # no event page for them yet.
+  FRIDAYS = { series: "GrooveCore", venue: "Lucky Cat", city: "Darlinghurst" }.freeze
   KALYX = { series: "Break The Monotony", venue: "Kalyx Culture", city: "Randwick",
             event_slug: "groovecore-presents-break-the-monotony-kalyx-culture" }.freeze
 
@@ -26,7 +41,7 @@ class Guest
               event_slug: "groovecore-grooves-del-sol-kevin-di-serna",
               lineup: ["Kevin Di Serna", "Bodai", "Matias Recalde", "Agus Aranibaar"]),
     Night.new(date: Date.new(2025, 2, 1), series: "GrooveCore Showcase", venue: "The Globe", city: "Albury",
-              event_slug: "groovecore-showcase-the-globe", lineup: ["Monamour", "Pascu"]),
+              event_slug: "groovecore-showcase-the-globe", lineup: ["Monamour", "Tomas (La Solar)", "Juan", "Pascu"]),
     Night.new(date: Date.new(2025, 4, 13), **LUCKY_CAT, lineup: ["Chic Daddy", "jed.eye"]),
     Night.new(date: Date.new(2025, 5, 4), **LUCKY_CAT, lineup: ["Deeper Rhythms"]),
     Night.new(date: Date.new(2025, 5, 11), **LUCKY_CAT, lineup: ["Jimmy Brus"]),
@@ -40,9 +55,15 @@ class Guest
     Night.new(date: Date.new(2025, 7, 20), **LUCKY_CAT, lineup: ["Ben Neat", "Megan X", "Sol Michael"]),
     Night.new(date: Date.new(2025, 7, 27), **LUCKY_CAT, lineup: ["Raverey", "Scorpio"]),
     Night.new(date: Date.new(2025, 8, 3), **LUCKY_CAT, lineup: ["Chic Daddy"]),
-    Night.new(date: Date.new(2025, 8, 31), **LUCKY_CAT, lineup: ["DonFe"])
+    Night.new(date: Date.new(2025, 8, 31), **LUCKY_CAT, lineup: ["DonFe"]),
+    # Flyers bill Chic Daddy as "Damien Aloysius" on the 2026 nights.
+    Night.new(date: Date.new(2026, 8, 14), **FRIDAYS, lineup: ["Miguel Fuentes", "Chic Daddy", "Scorpio"]),
+    Night.new(date: Date.new(2026, 8, 21), **FRIDAYS,
+              lineup: ["DonFe", "Miguel Fuentes", "Bbq Baz", "Chic Daddy", "Scorpio"]),
+    Night.new(date: Date.new(2026, 9, 1), month_only: true, **FRIDAYS, lineup: ["Damo Perry", "Bbq Baz", "Belena"])
   ].freeze
 
+  LA_SOLAR = { origin: "Albury", note: "From the La Solar crew." }.freeze
   OLD_SCHOOL = "An old school Sydney selector.".freeze
 
   PROFILES = {
@@ -60,11 +81,18 @@ class Guest
     "Sonny Fielding" => { instagram: "sonny.fielding" },
     "jed.eye" => { instagram: "jed.eye" },
     "DonFe" => { origin: "Chile" },
+    "Chic Daddy" => { note: "Also billed as Damien Aloysius." },
+    "Miguel Fuentes" => {},
+    "Bbq Baz" => { instagram: "adriandebari" },
+    "Damo Perry" => { instagram: "perrydamo" },
+    "Belena" => { instagram: "belenaroveri" },
     "Ger Atelman" => { origin: "Argentina", note: "Part of the Argentinian progressive house scene in Sydney." },
     "Emanuel Benegas" => { origin: "Argentina", note: "Part of the Argentinian progressive house scene in Sydney." },
     "LEOW" => { origin: "Brazil" },
-    "Monamour" => { origin: "Albury", note: "From the La Solar crew." },
-    "Pascu" => { origin: "Albury", note: "From the La Solar crew." },
+    "Monamour" => LA_SOLAR,
+    "Tomas (La Solar)" => LA_SOLAR.merge(note: "From the La Solar crew, not to be confused with our own Tomas. Played back to back with Juan."),
+    "Juan" => LA_SOLAR.merge(note: "From the La Solar crew. Played back to back with Tomas."),
+    "Pascu" => LA_SOLAR,
     "Ben Neat" => { note: OLD_SCHOOL },
     "Megan X" => { note: OLD_SCHOOL },
     "Sol Michael" => { note: OLD_SCHOOL }
@@ -90,7 +118,7 @@ class Guest
   end
 
   def self.event_slugs
-    NIGHTS.map(&:event_slug).uniq
+    NIGHTS.map(&:event_slug).compact.uniq
   end
 
   # Anchor on the Guests page (/guests#chic-daddy).
@@ -103,9 +131,9 @@ class Guest
   end
 
   # Nights grouped by where they were, most recent first:
-  # [[night, [dates]], ...] with `night` the latest one at that place.
+  # [[night, [nights]], ...] with `night` the latest one at that place.
   def nights_by_place
-    nights.group_by(&:place).map { |_place, list| [list.first, list.map(&:date)] }
+    nights.group_by(&:place).map { |_place, list| [list.first, list] }
   end
 
   def instagram_handle

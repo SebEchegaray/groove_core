@@ -8,7 +8,7 @@ class GuestTest < ActiveSupport::TestCase
     assert_equal Guest::NIGHTS.flat_map(&:lineup).uniq.sort, names.sort
 
     chic_daddy = Guest.all.find { |guest| guest.name == "Chic Daddy" }
-    assert_equal 4, chic_daddy.nights.size
+    assert_equal 6, chic_daddy.nights.size
     assert_equal chic_daddy.nights.map(&:date).sort.reverse, chic_daddy.nights.map(&:date)
   end
 
@@ -16,7 +16,7 @@ class GuestTest < ActiveSupport::TestCase
     dates = Guest.all.map { |guest| guest.last_night.date }
 
     assert_equal dates.sort.reverse, dates
-    assert_equal "DonFe", Guest.all.first.name
+    assert_equal ["Bbq Baz", "Belena", "Damo Perry"], Guest.all.first(3).map(&:name).sort
   end
 
   test "founders are not guests" do
@@ -51,16 +51,40 @@ class GuestTest < ActiveSupport::TestCase
   end
 
   test "a night reads as series, venue and city" do
-    night = Guest::NIGHTS.last
+    night = Guest::NIGHTS.find { |n| n.date == Date.new(2025, 8, 31) }
 
     assert_equal "GrooveCore Sundays @ Lucky Cat, Darlinghurst", night.place
+  end
+
+  test "the 2026 Friday nights from Just Seba's Instagram" do
+    names = %w[Miguel\ Fuentes Bbq\ Baz Damo\ Perry Belena]
+    names.each { |name| assert Guest.all.find { |guest| guest.name == name }, "#{name} should be a guest" }
+
+    baz = Guest.all.find { |guest| guest.name == "Bbq Baz" }
+    assert_equal "https://www.instagram.com/adriandebari/", baz.instagram_url
+    assert_equal ["Sep 2026", "21 Aug 2026"], baz.nights.map(&:label)
+    assert_equal ["2026-09", "2026-08-21"], baz.nights.map(&:datetime)
+
+    chic = Guest.all.find { |guest| guest.name == "Chic Daddy" }
+    assert_nil Guest.all.find { |guest| guest.name == "Damien Aloysius" }
+    assert_match(/Damien Aloysius/, chic.note)
+    assert_equal ["GrooveCore @ Lucky Cat, Darlinghurst", "GrooveCore Sundays @ Lucky Cat, Darlinghurst"],
+                 chic.nights_by_place.map { |night, _| night.place }
+  end
+
+  test "the Albury Showcase lists all of the La Solar locals" do
+    globe = Guest::NIGHTS.find { |night| night.date == Date.new(2025, 2, 1) }
+
+    assert_equal ["Monamour", "Tomas (La Solar)", "Juan", "Pascu"], globe.lineup
+    assert_not_includes Guest.all.map { |guest| guest.name.downcase }, "tomas"
+    assert_equal "Albury", Guest.all.find { |guest| guest.name == "Juan" }.origin
   end
 
   test "nights are grouped by place" do
     ger = Guest.all.find { |guest| guest.name == "Ger Atelman" }
     kevin = Guest.all.find { |guest| guest.name == "Kevin Di Serna" }
 
-    assert_equal [[Date.new(2024, 8, 30), Date.new(2024, 8, 17)]], ger.nights_by_place.map(&:last)
+    assert_equal [[Date.new(2024, 8, 30), Date.new(2024, 8, 17)]], ger.nights_by_place.map { |_, list| list.map(&:date) }
     assert_equal ["Grooves del Sol @ BeerDeLuxe, Albury"], kevin.nights_by_place.map { |night, _| night.place }
   end
 end
