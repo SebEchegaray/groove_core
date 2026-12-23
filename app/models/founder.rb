@@ -17,7 +17,18 @@ class Founder
 
   ALL = [
     new(slug: "just-seba", name: "Just Seba", origin: "San Juan, Argentina",
-        soundcloud_url: "https://soundcloud.com/justseba"),
+        soundcloud_url: "https://soundcloud.com/justseba",
+        description: "Just Seba, Argentinian house DJ from San Juan, co-founded GrooveCore, " \
+                     "a strictly underground electronic music label started in Melbourne.",
+        bio: [
+          "Just Seba is an Argentinian DJ from San Juan. In Melbourne, together with his friend Tomas, " \
+          "he co-founded GrooveCore.",
+          "His sound is rooted in house, with tech house and a touch of disco along the way. He has been " \
+          "sharing his sets on SoundCloud since 2021, among them the BIO (Bring It On) sessions, a series " \
+          "of house mixes that ran for several editions.",
+          "Time is part of the sound. The long set is what GrooveCore is known for, and he plays it " \
+          "himself: a session with Tomas runs for almost two hours."
+        ]),
     new(slug: "tomas", name: "Tomas", origin: "Córdoba, Argentina",
         soundcloud_url: "https://soundcloud.com/tomasrdc",
         description: "Tomas, Argentinian melodic house and techno DJ from Córdoba, co-founded GrooveCore, " \

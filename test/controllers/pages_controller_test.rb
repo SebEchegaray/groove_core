@@ -1,4 +1,5 @@
 require "test_helper"
+require "minitest/mock"
 
 class PagesControllerTest < ActionDispatch::IntegrationTest
   test "about page tells the GrooveCore story" do
@@ -98,7 +99,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     get "/about/just-seba"
 
     assert_select "title", "Just Seba, Co-founder of GrooveCore | Underground Electronic Music"
-    assert_select "meta[name=description][content*='San Juan, Argentina']"
+    assert_select "meta[name=description][content*='from San Juan']"
     assert_select "link[rel=canonical][href=?]", "http://www.example.com/about/just-seba"
     assert_select "meta[property='og:url'][content=?]", "http://www.example.com/about/just-seba"
     assert_select "script[type='application/ld+json']", text: /"@type":"ProfilePage"/
@@ -159,10 +160,21 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "meta[name=description][content*='melodic house and techno']"
   end
 
-  test "founder pages without sessions or a bio stay clean" do
-    Session.delete_all
-
+  test "Just Seba's page has his bio, in the third person" do
     get "/about/just-seba"
+
+    assert_select ".founder__bio p", count: 3
+    assert_select ".founder__bio", text: /San Juan/
+    assert_select ".founder__bio", text: /co-founded GrooveCore/
+    assert_select ".founder__bio", text: /\b(we|our|us)\b/i, count: 0
+    assert_select "meta[name=description][content*='house DJ']"
+  end
+
+  test "a founder without sessions or a bio gets a clean page" do
+    Session.delete_all
+    bare = Founder.new(slug: "tomas", name: "Tomas", origin: "Córdoba, Argentina", soundcloud_url: "https://soundcloud.com/tomasrdc")
+
+    Founder.stub(:find_by_slug!, bare) { get "/about/tomas" }
 
     assert_response :success
     assert_select ".founder__sessions", count: 0
