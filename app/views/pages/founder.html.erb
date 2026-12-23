@@ -15,6 +15,7 @@
         name: @founder.name,
         jobTitle: "Co-founder",
         description: @founder.description,
+        image: image_url(@founder.photo),
         homeLocation: { "@type": "Place", name: @founder.origin },
         worksFor: { "@type": "Organization", name: ApplicationHelper::SITE_NAME, url: root_url },
         sameAs: [@founder.soundcloud_url]
@@ -41,19 +42,32 @@
 
   <h1 class="page-title"><%= @founder.name %></h1>
 
-  <p class="founder__meta">
-    Co-founder of GrooveCore
-    <span aria-hidden="true">·</span>
-    <%= @founder.origin %>
-  </p>
+  <div class="founder__intro">
+    <figure class="founder__figure">
+      <picture>
+        <source type="image/webp" sizes="(min-width: 768px) 224px, 256px"
+                srcset="<%= asset_path(@founder.photo_webp(320)) %> 320w, <%= asset_path(@founder.photo_webp(500)) %> 500w">
+        <%= image_tag @founder.photo, alt: @founder.photo_alt, width: 500, height: 500,
+                      class: "founder__photo", fetchpriority: "high", decoding: "async" %>
+      </picture>
+    </figure>
 
-  <% if @founder.bio.any? %>
-    <div class="about__story founder__bio">
-      <% @founder.bio.each do |paragraph| %>
-        <p><%= paragraph %></p>
+    <div class="founder__text">
+      <p class="founder__meta">
+        Co-founder of GrooveCore
+        <span aria-hidden="true">·</span>
+        <%= @founder.origin %>
+      </p>
+
+      <% if @founder.bio.any? %>
+        <div class="about__story founder__bio">
+          <% @founder.bio.each do |paragraph| %>
+            <p><%= paragraph %></p>
+          <% end %>
+        </div>
       <% end %>
     </div>
-  <% end %>
+  </div>
 
   <% if sessions.any? %>
     <section class="founder__sessions" aria-labelledby="founder-sessions">

@@ -52,8 +52,42 @@
     }
   }
 
+  // Portrait beside the text from md up, stacked above it on phones.
+  &__intro {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+
+    @include media-breakpoint-up(md) {
+      grid-template-columns: 14rem 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+  }
+
+  &__figure {
+    width: 100%;
+    max-width: 16rem;
+    margin: 0;
+
+    @include media-breakpoint-up(md) {
+      max-width: none;
+    }
+  }
+
+  // Square crop. The portraits are black and white, which keeps them quiet on
+  // the dark page; a thin edge stops the dark ones bleeding into the background.
+  &__photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 1px solid $gc-divider;
+  }
+
   &__meta {
-    margin: -.75rem 0 2.5rem;
+    margin: 0 0 1.5rem;
     font-size: .8125rem;
     letter-spacing: .12em;
     text-transform: uppercase;
@@ -61,7 +95,7 @@
   }
 
   &__bio {
-    margin-bottom: 3rem;
+    margin-bottom: 0;
 
     p {
       margin: 0 0 1.25rem;

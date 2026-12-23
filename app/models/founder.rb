@@ -33,6 +33,20 @@ class Founder
     slug
   end
 
+  # Portrait from their SoundCloud profile, saved in app/assets/images/founders
+  # as <slug>.jpg plus <slug>-320.webp and <slug>-500.webp (500x500 square).
+  def photo
+    "founders/#{slug}.jpg"
+  end
+
+  def photo_webp(width)
+    "founders/#{slug}-#{width}.webp"
+  end
+
+  def photo_alt
+    "Black and white portrait of #{name}"
+  end
+
   def title
     "#{name}, Co-founder of GrooveCore | Underground Electronic Music"
   end

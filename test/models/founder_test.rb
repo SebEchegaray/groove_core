@@ -23,4 +23,12 @@ class FounderTest < ActiveSupport::TestCase
 
     assert_equal [mine], Founder.find_by_slug!("just-seba").sessions.to_a
   end
+
+  test "every founder has a portrait in the asset pipeline" do
+    Founder.all.each do |founder|
+      [founder.photo, founder.photo_webp(320), founder.photo_webp(500)].each do |path|
+        assert Rails.root.join("app/assets/images", path).exist?, "missing #{path}"
+      end
+    end
+  end
 end

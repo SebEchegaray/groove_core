@@ -78,6 +78,17 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "each founder page shows their SoundCloud portrait with alt text, size and WebP sources" do
+    Founder.all.each do |founder|
+      get founder_path(founder)
+
+      assert_select "figure.founder__figure picture source[type='image/webp'][srcset*='320w'][srcset*='500w'][sizes]"
+      assert_select "img.founder__photo[alt=?][width='500'][height='500'][fetchpriority=high]", "Black and white portrait of #{founder.name}", count: 1
+      assert_select "img.founder__photo[src*='#{founder.slug}']"
+      assert_select "script[type='application/ld+json']", text: /"image":"[^"]*#{founder.slug}[^"]*\.jpg/
+    end
+  end
+
   test "founder pages live at clean URLs" do
     assert_equal "/about/just-seba", founder_path(Founder.find_by_slug!("just-seba"))
     assert_equal "/about/tomas", founder_path(Founder.find_by_slug!("tomas"))
