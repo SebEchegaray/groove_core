@@ -2,6 +2,27 @@ body {
   background-color: $black;
 }
 
+// Animated texture behind the whole site. It is a fixed layer instead of
+// `background-attachment: fixed`, which iOS Safari ignores: the texture stays
+// put while the page scrolls over it, on every device, and covers the full
+// screen. It sits behind everything and never takes clicks.
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: $gc-background-opacity;
+  background: $black image-url("backgrounds/groove-core-bg.webp") center / cover no-repeat;
+}
+
+// People who ask for less motion get a still frame instead.
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    background-image: image-url("backgrounds/groove-core-bg-still.webp");
+  }
+}
+
 // Pages that span the full width (no centred container).
 .main--full-bleed {
   width: 100%;
