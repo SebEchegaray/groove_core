@@ -1,0 +1,6 @@
+// A block of content on a dark surface, so it reads cleanly over the site
+// background. Same padding as the homepage sections.
+.surface {
+  padding: 1rem 1.5rem;
+  background-color: $gc-surface;
+}

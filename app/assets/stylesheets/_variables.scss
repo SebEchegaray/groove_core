@@ -4,7 +4,10 @@ $gc-glow: 0 0 20px rgba($white, .8);
 $gc-divider: rgba($white, .15);
 // How strong the site background texture is (1 = as supplied). Kept low so the
 // bright specks never fight with the text in front of them.
-$gc-background-opacity: .4;
+$gc-background-opacity: .3;
+// Dark surface behind content blocks (homepage sections, the Events list), so
+// text never sits directly on the background texture.
+$gc-surface: rgba($black, .75);
 $gc-ease-in-out: cubic-bezier(.65, 0, .35, 1);
 
 $gc-nav-height: 78px;

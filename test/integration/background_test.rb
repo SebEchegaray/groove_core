@@ -13,7 +13,7 @@ class BackgroundTest < ActionDispatch::IntegrationTest
     assert_match(/inset:\s*0/, rule)
     assert_match(/z-index:\s*-1/, rule)
     assert_match(/pointer-events:\s*none/, rule)
-    assert_match(/opacity:\s*0?\.4/, rule)
+    assert_match(/opacity:\s*0?\.3/, rule)
     assert_match(/cover/, rule)
     assert_match(%r{backgrounds/groove-core-bg-[0-9a-f]+\.webp}, rule)
   end
@@ -33,5 +33,16 @@ class BackgroundTest < ActionDispatch::IntegrationTest
     assert still.exist?
     assert_equal "RIFF", animated.binread(4)
     assert_equal "WEBP", animated.binread(4, 8)
+  end
+
+  test "homepage sections and the Events list sit on a dark surface" do
+    assert_match(/\.homepage-section\s*\{[^}]*background-color:\s*rgba\(0,\s*0,\s*0,\s*0?\.75\)/m, css)
+    assert_match(/\.surface\s*\{[^}]*background-color:\s*rgba\(0,\s*0,\s*0,\s*0?\.75\)/m, css)
+
+    get events_path
+    assert_select "main .surface .event-list, main .surface .event-list__empty"
+
+    get root_path
+    assert_select ".surface", count: 0
   end
 end
