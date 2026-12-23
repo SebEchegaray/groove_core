@@ -21,13 +21,15 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select "button[aria-expanded]", count: 0
   end
 
-  test "opens with a statement and the weekly residency" do
+  test "opens with a statement and a short lead, with no tagline or residency" do
     get root_path
 
-    assert_select "section.home-intro h1.home-intro__title", /Strictly underground\./
-    assert_select "h1 .home-intro__subtitle", "Electronic music from Melbourne, Sydney & Albury"
-    assert_select "dl.home-intro__residency .home-intro__fact", count: 4
-    assert_select ".home-intro__fact dd", "Lucky Cat, 77 Oxford St, Darlinghurst"
+    assert_select "section.home-intro h1.home-intro__title", text: /\AStrictly underground\.\s*\z/
+    assert_select ".home-intro__lead", /GrooveCore is underground music for people who come to listen/
+    assert_select ".home-intro__subtitle", count: 0
+    assert_select ".home-intro__residency", count: 0
+    assert_no_match(/Electronic music from Melbourne, Sydney/, response.body)
+    assert_no_match(/residency/i, response.body)
     assert_select ".home-marquee[aria-hidden=true]"
   end
 

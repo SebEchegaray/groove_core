@@ -1,7 +1,7 @@
-// Homepage: an editorial index. A short statement and the weekly residency,
-// a slow strip of words, then numbered blocks (Events, Sessions, Guests,
-// About) that are always open. Number, title and summary sit on the left,
-// the content on the right; phones stack them.
+// Homepage: an editorial index. A short statement, a slow strip of words,
+// then numbered blocks (Events, Sessions, Guests, About) that are always open.
+// Number, title and summary sit on the left, the content on the right; phones
+// stack them.
 
 .home-intro {
   max-width: 56rem;
@@ -26,74 +26,12 @@
     }
   }
 
-  &__subtitle {
-    display: block;
-    margin-top: .875rem;
-    font-size: .8125rem;
-    font-weight: 400;
-    line-height: 1.5;
-    letter-spacing: .2em;
-    text-transform: uppercase;
-    color: $gc-text-muted;
-
-    @include media-breakpoint-up(md) {
-      font-size: .875rem;
-    }
-  }
-
   &__lead {
     max-width: 36rem;
-    margin: 0 auto 2rem;
+    margin: 0 auto;
     font-size: 1.0625rem;
     line-height: 1.6;
     color: $gc-text-soft;
-  }
-
-  // Flyer-style info: four cells split by hairlines.
-  &__residency {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin: 0;
-    background-color: $gc-surface;
-    border-top: 1px solid $gc-text-muted;
-    text-align: left;
-
-    @include media-breakpoint-up(lg) {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-
-  &__fact {
-    padding: .875rem 1rem;
-    border-bottom: 1px solid $gc-divider;
-
-    &:nth-child(odd) {
-      border-right: 1px solid $gc-divider;
-    }
-
-    @include media-breakpoint-up(lg) {
-      border-bottom: 0;
-
-      &:not(:last-child) {
-        border-right: 1px solid $gc-divider;
-      }
-    }
-
-    dt {
-      margin-bottom: .25rem;
-      font-size: .6875rem;
-      font-weight: 400;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: $gc-text-muted;
-    }
-
-    dd {
-      margin: 0;
-      font-size: .9375rem;
-      line-height: 1.4;
-      color: $white;
-    }
   }
 }
 

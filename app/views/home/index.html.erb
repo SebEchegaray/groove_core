@@ -13,40 +13,19 @@
 <section class="home-intro" aria-labelledby="home-title">
   <h1 class="home-intro__title" id="home-title">
     Strictly underground.
-    <span class="home-intro__subtitle">Electronic music from Melbourne, Sydney &amp; Albury</span>
   </h1>
 
   <p class="home-intro__lead">
-    Long sets, deep grooves and records chosen with intention. No hype, no requests:
-    a dark room and the music, played properly.
+    GrooveCore is underground music for people who come to listen. Long sets,
+    records chosen with care, and a dark room where nothing competes with the sound.
   </p>
-
-  <%# The weekly residency, as announced on the GrooveCore Instagram. %>
-  <dl class="home-intro__residency" aria-label="Weekly residency">
-    <div class="home-intro__fact">
-      <dt>Residency</dt>
-      <dd>GrooveCore Sundays</dd>
-    </div>
-    <div class="home-intro__fact">
-      <dt>Where</dt>
-      <dd>Lucky Cat, 77 Oxford St, Darlinghurst</dd>
-    </div>
-    <div class="home-intro__fact">
-      <dt>When</dt>
-      <dd>Every Sunday, 7PM till late</dd>
-    </div>
-    <div class="home-intro__fact">
-      <dt>Door</dt>
-      <dd>Free entry, vinyl only</dd>
-    </div>
-  </dl>
 </section>
 
 <%# Decorative strip; the words are already said on the page. %>
 <div class="home-marquee" aria-hidden="true">
   <div class="home-marquee__track">
     <% 2.times do %>
-      <% ["Strictly underground", "Deep", "Groovy", "Vinyl only", "Long sets", "Stay underground"].each do |word| %>
+      <% ["Strictly underground", "Deep", "Groovy", "Vinyl", "Long sets", "Stay underground"].each do |word| %>
         <span class="home-marquee__word"><%= word %></span>
       <% end %>
     <% end %>
