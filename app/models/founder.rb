@@ -32,8 +32,7 @@ class Founder
           "A Tomas set is more than a sequence of tracks. It is a journey built with care, where each " \
           "transition tells part of a larger story. House and techno, shaped by melodic elements and deep " \
           "progressions, in an atmosphere that is groovy, immersive and hypnotic.",
-          "He is also studying audio engineering and music production, growing as an artist both on and " \
-          "off the decks."
+          "He is also an audio engineer, growing as an artist both on and off the decks."
         ])
   ].freeze
 
