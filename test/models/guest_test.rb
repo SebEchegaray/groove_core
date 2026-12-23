@@ -41,6 +41,15 @@ class GuestTest < ActiveSupport::TestCase
     assert_equal Guest.all.map(&:slug).uniq, Guest.all.map(&:slug)
   end
 
+  test "jed.eye is named as on the flyers and his Instagram" do
+    jed = Guest.all.find { |guest| guest.name == "jed.eye" }
+
+    assert jed
+    assert_equal "https://www.instagram.com/jed.eye/", jed.instagram_url
+    assert_equal "jed-eye", jed.slug
+    assert_nil Guest.all.find { |guest| guest.name == "jed." }
+  end
+
   test "a night reads as series, venue and city" do
     night = Guest::NIGHTS.last
 
