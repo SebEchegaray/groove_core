@@ -6,31 +6,29 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     Event.delete_all
   end
 
-  test "renders a numbered, always open block for each part of the site" do
+  test "renders an always open block for each part of the site" do
     get root_path
 
     assert_response :success
     assert_select "section.home-block", count: 4
-    assert_select "section.home-block h2.home-block__title", count: 4
-    %w[events sessions guests about].each_with_index do |id, index|
+    %w[events sessions guests about].each do |id|
       assert_select "section.home-block##{id}[aria-labelledby=#{id}-title]" do
-        assert_select ".home-block__number", format("%02d", index + 1)
-        assert_select "h2##{id}-title"
+        assert_select "h2.home-block__title##{id}-title"
+        assert_select "a.more-link"
       end
     end
     assert_select "button[aria-expanded]", count: 0
   end
 
-  test "opens with a statement and a short lead, with no tagline or residency" do
+  test "opens with a statement and a short lead, and nothing else" do
     get root_path
 
     assert_select "section.home-intro h1.home-intro__title", text: /\AStrictly underground\.\s*\z/
     assert_select ".home-intro__lead", /GrooveCore is underground music for people who come to listen/
-    assert_select ".home-intro__subtitle", count: 0
-    assert_select ".home-intro__residency", count: 0
-    assert_no_match(/Electronic music from Melbourne, Sydney/, response.body)
+    assert_select ".home-marquee", count: 0
+    assert_select ".home-block__number, .home-block__summary", count: 0
     assert_no_match(/residency/i, response.body)
-    assert_select ".home-marquee[aria-hidden=true]"
+    assert_no_match(/small rooms|Electronic music from Melbourne/, response.body)
   end
 
   test "lists the five newest listed events and links to all of them" do
@@ -68,7 +66,6 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
   test "shows the most recent guests as a line-up and links to all of them" do
     get root_path
 
-    assert_select "#guests .home-block__summary", "#{Guest.all.size} selectors have stepped behind the decks with us."
     assert_select "#guests ul.lineup li.lineup__item", count: Guest::HOMEPAGE_LIMIT
     first = Guest.all.first
     assert_select "#guests .lineup__item:first-child a.lineup__name[href=?]", guests_path(anchor: first.slug), text: first.name

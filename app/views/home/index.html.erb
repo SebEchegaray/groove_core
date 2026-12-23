@@ -5,7 +5,7 @@
     name: ApplicationHelper::SITE_NAME,
     url: root_url,
     logo: image_url("logos/GrooveCore_Logo.png"),
-    description: "Strictly underground electronic music label and brand from Melbourne, with nights in Sydney and Albury.",
+    description: "Strictly underground electronic music label and brand, started in Melbourne.",
     sameAs: [ApplicationHelper::SOUNDCLOUD_URL, ApplicationHelper::INSTAGRAM_URL]
   }.to_json) %></script>
 <% end %>
@@ -21,36 +21,22 @@
   </p>
 </section>
 
-<%# Decorative strip; the words are already said on the page. %>
-<div class="home-marquee" aria-hidden="true">
-  <div class="home-marquee__track">
-    <% 2.times do %>
-      <% ["Strictly underground", "Deep", "Groovy", "Vinyl", "Long sets", "Stay underground"].each do |word| %>
-        <span class="home-marquee__word"><%= word %></span>
-      <% end %>
-    <% end %>
-  </div>
-</div>
-
 <%= render layout: 'home/block', locals: {
-  number: '01', id: 'events', title: 'Events',
-  summary: 'Nights in bars and small rooms across Melbourne, Sydney and Albury.',
+  id: 'events', title: 'Events',
   more_label: 'All events', more_path: events_path
 } do %>
   <%= render 'events/list', events: @events %>
 <% end %>
 
 <%= render layout: 'home/block', locals: {
-  number: '02', id: 'sessions', title: 'Sessions',
-  summary: 'Long sets recorded live, streaming on SoundCloud.',
+  id: 'sessions', title: 'Sessions',
   more_label: 'All sessions', more_path: sessions_path
 } do %>
   <%= render 'music_sessions/list', sessions: @sessions %>
 <% end %>
 
 <%= render layout: 'home/block', locals: {
-  number: '03', id: 'guests', title: 'Guests',
-  summary: "#{@guest_count} selectors have stepped behind the decks with us.",
+  id: 'guests', title: 'Guests',
   more_label: 'All guests', more_path: guests_path
 } do %>
   <ul class="lineup" aria-label="Recent guests">
@@ -63,8 +49,7 @@
 <% end %>
 
 <%= render layout: 'home/block', locals: {
-  number: '04', id: 'about', title: 'About',
-  summary: 'Two friends from Argentina, one city on the other side of the world.',
+  id: 'about', title: 'About',
   more_label: 'Our story', more_path: about_path
 } do %>
   <p class="home-about">

@@ -1,19 +1,14 @@
-<%# Numbered homepage block: number, title and summary on the left, content on
-    the right (stacked on phones), and a link to the full page.
-    render layout: 'home/block', locals: { number: '01', id: 'events', title: 'Events',
-      summary: '...', more_label: 'All events', more_path: events_path } do ... end %>
+<%# Homepage block: a title, its content and a link to the full page.
+    render layout: 'home/block', locals: { id: 'events', title: 'Events',
+      more_label: 'All events', more_path: events_path } do ... end %>
 <%= tag.section class: "home-block", id: id, aria: { labelledby: "#{id}-title" } do %>
-  <header class="home-block__head">
-    <span class="home-block__number" aria-hidden="true"><%= number %></span>
-    <h2 class="home-block__title" id="<%= id %>-title"><%= title %></h2>
-    <p class="home-block__summary"><%= summary %></p>
-  </header>
+  <h2 class="home-block__title" id="<%= id %>-title"><%= title %></h2>
 
   <div class="home-block__body">
     <%= yield %>
   </div>
 
-  <%= link_to more_path, class: "more-link home-block__more" do %>
+  <%= link_to more_path, class: "more-link" do %>
     <%= more_label %>
     <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
   <% end %>
