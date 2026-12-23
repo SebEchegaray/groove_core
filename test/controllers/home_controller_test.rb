@@ -6,11 +6,29 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     Event.delete_all
   end
 
-  test "renders a section for each content type" do
+  test "renders a numbered, always open block for each part of the site" do
     get root_path
 
     assert_response :success
-    assert_select ".homepage-section__title", count: 3
+    assert_select "section.home-block", count: 4
+    assert_select "section.home-block h2.home-block__title", count: 4
+    %w[events sessions guests about].each_with_index do |id, index|
+      assert_select "section.home-block##{id}[aria-labelledby=#{id}-title]" do
+        assert_select ".home-block__number", format("%02d", index + 1)
+        assert_select "h2##{id}-title"
+      end
+    end
+    assert_select "button[aria-expanded]", count: 0
+  end
+
+  test "opens with a statement and the weekly residency" do
+    get root_path
+
+    assert_select "section.home-intro h1.home-intro__title", /Strictly underground\./
+    assert_select "h1 .home-intro__subtitle", "Electronic music from Melbourne, Sydney & Albury"
+    assert_select "dl.home-intro__residency .home-intro__fact", count: 4
+    assert_select ".home-intro__fact dd", "Lucky Cat, 77 Oxford St, Darlinghurst"
+    assert_select ".home-marquee[aria-hidden=true]"
   end
 
   test "lists the five newest listed events and links to all of them" do
@@ -24,7 +42,7 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select ".event-list__title", text: "Event 3"
     assert_select ".event-list__title", text: "Event 2", count: 0
     assert_select ".event-list__title", text: "Unlisted Event", count: 0
-    assert_select "a.more-link[href=?]", events_path, text: /See more Events/
+    assert_select "#events a.more-link[href=?]", events_path, text: /All events/
   end
 
   test "lists the three newest sessions and links to all of them" do
@@ -42,26 +60,26 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select ".session-list__title", text: "Session 1", count: 0
     assert_select ".session-list__title", text: "No link", count: 0
     assert_select ".session-scroll[tabindex='0'][role=region]"
-    assert_select "a.more-link[href=?]", sessions_path, text: /See more Sessions/
+    assert_select "#sessions a.more-link[href=?]", sessions_path, text: /All sessions/
   end
 
-  test "shows the six most recent guests and links to all of them" do
+  test "shows the most recent guests as a line-up and links to all of them" do
     get root_path
 
-    assert_select ".homepage-section__title", text: "Guests"
-    assert_select ".homepage-section__title", text: "Showcases", count: 0
-    assert_select "#guests-content .guest-list__item", count: Guest::HOMEPAGE_LIMIT
-    assert_select "#guests-content .guest-list__item:first-child h3.guest-list__name", Guest.all.first.name
-    assert_select "#guests-content .guest-list__meta", count: Guest::HOMEPAGE_LIMIT
-    assert_select "#guests-content .guest-list__nights", count: 0
-    assert_select "#guests-content a.more-link[href=?]", guests_path, text: /See all Guests/
+    assert_select "#guests .home-block__summary", "#{Guest.all.size} selectors have stepped behind the decks with us."
+    assert_select "#guests ul.lineup li.lineup__item", count: Guest::HOMEPAGE_LIMIT
+    first = Guest.all.first
+    assert_select "#guests .lineup__item:first-child a.lineup__name[href=?]", guests_path(anchor: first.slug), text: first.name
+    assert_select "#guests a.more-link[href=?]", guests_path, text: /All guests/
   end
 
-  test "section toggles are accessible buttons" do
+  test "the About block links to both founders and the story" do
     get root_path
 
-    assert_select "button.homepage-section__toggle[aria-expanded=false][aria-controls=events-content]"
-    assert_select "#events-content"
+    Founder.all.each do |founder|
+      assert_select "#about a.home-about__link[href=?]", founder_path(founder), text: founder.name
+    end
+    assert_select "#about a.more-link[href=?]", about_path, text: /Our story/
   end
 
   test "sets SEO tags" do
@@ -72,7 +90,8 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select "meta[name=description][content=?]", ApplicationHelper::DEFAULT_DESCRIPTION
     assert_select "link[rel=canonical][href=?]", "http://www.example.com/"
     assert_select "meta[property='og:title']"
-    assert_select "h1.visually-hidden", count: 1
+    assert_select "h1", count: 1
+    assert_select "h1.visually-hidden", count: 0
     assert_select "script[type='application/ld+json']", text: /"@type":"Organization"/
   end
 end

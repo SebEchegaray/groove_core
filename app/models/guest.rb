@@ -5,7 +5,7 @@
 # To add a night, add it to NIGHTS with its line-up (founders are left out).
 # A guest only needs a PROFILES entry for an origin, a note or an Instagram link.
 class Guest
-  HOMEPAGE_LIMIT = 6
+  HOMEPAGE_LIMIT = 12
 
   Night = Struct.new(:date, :series, :venue, :city, :event_slug, :lineup, keyword_init: true) do
     # "GrooveCore Sundays @ Lucky Cat, Darlinghurst"

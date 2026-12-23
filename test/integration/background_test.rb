@@ -36,7 +36,7 @@ class BackgroundTest < ActionDispatch::IntegrationTest
   end
 
   test "homepage sections and the Events list sit on a dark surface" do
-    assert_match(/\.homepage-section\s*\{[^}]*background-color:\s*rgba\(0,\s*0,\s*0,\s*0?\.75\)/m, css)
+    assert_match(/\.home-block\s*\{[^}]*background-color:\s*rgba\(0,\s*0,\s*0,\s*0?\.75\)/m, css)
     assert_match(/\.surface\s*\{[^}]*background-color:\s*rgba\(0,\s*0,\s*0,\s*0?\.75\)/m, css)
 
     get events_path

@@ -5,35 +5,93 @@
     name: ApplicationHelper::SITE_NAME,
     url: root_url,
     logo: image_url("logos/GrooveCore_Logo.png"),
+    description: "Strictly underground electronic music label and brand from Melbourne, with nights in Sydney and Albury.",
     sameAs: [ApplicationHelper::SOUNDCLOUD_URL, ApplicationHelper::INSTAGRAM_URL]
   }.to_json) %></script>
 <% end %>
 
-<h1 class="visually-hidden">GrooveCore: underground electronic music events in Melbourne, Albury and Sydney</h1>
+<section class="home-intro" aria-labelledby="home-title">
+  <h1 class="home-intro__title" id="home-title">
+    Strictly underground.
+    <span class="home-intro__subtitle">Electronic music from Melbourne, Sydney &amp; Albury</span>
+  </h1>
 
-<%= render layout: 'shared/homepage_section', locals: { title: 'Events' } do %>
+  <p class="home-intro__lead">
+    Long sets, deep grooves and records chosen with intention. No hype, no requests:
+    a dark room and the music, played properly.
+  </p>
+
+  <%# The weekly residency, as announced on the GrooveCore Instagram. %>
+  <dl class="home-intro__residency" aria-label="Weekly residency">
+    <div class="home-intro__fact">
+      <dt>Residency</dt>
+      <dd>GrooveCore Sundays</dd>
+    </div>
+    <div class="home-intro__fact">
+      <dt>Where</dt>
+      <dd>Lucky Cat, 77 Oxford St, Darlinghurst</dd>
+    </div>
+    <div class="home-intro__fact">
+      <dt>When</dt>
+      <dd>Every Sunday, 7PM till late</dd>
+    </div>
+    <div class="home-intro__fact">
+      <dt>Door</dt>
+      <dd>Free entry, vinyl only</dd>
+    </div>
+  </dl>
+</section>
+
+<%# Decorative strip; the words are already said on the page. %>
+<div class="home-marquee" aria-hidden="true">
+  <div class="home-marquee__track">
+    <% 2.times do %>
+      <% ["Strictly underground", "Deep", "Groovy", "Vinyl only", "Long sets", "Stay underground"].each do |word| %>
+        <span class="home-marquee__word"><%= word %></span>
+      <% end %>
+    <% end %>
+  </div>
+</div>
+
+<%= render layout: 'home/block', locals: {
+  number: '01', id: 'events', title: 'Events',
+  summary: 'Nights in bars and small rooms across Melbourne, Sydney and Albury.',
+  more_label: 'All events', more_path: events_path
+} do %>
   <%= render 'events/list', events: @events %>
-
-  <%= link_to events_path, class: 'more-link' do %>
-    See more Events
-    <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
-  <% end %>
 <% end %>
 
-<%= render layout: 'shared/homepage_section', locals: { title: 'Sessions' } do %>
+<%= render layout: 'home/block', locals: {
+  number: '02', id: 'sessions', title: 'Sessions',
+  summary: 'Long sets recorded live, streaming on SoundCloud.',
+  more_label: 'All sessions', more_path: sessions_path
+} do %>
   <%= render 'music_sessions/list', sessions: @sessions %>
-
-  <%= link_to sessions_path, class: 'more-link' do %>
-    See more Sessions
-    <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
-  <% end %>
 <% end %>
 
-<%= render layout: 'shared/homepage_section', locals: { title: 'Guests' } do %>
-  <%= render 'guests/list', guests: @guests %>
+<%= render layout: 'home/block', locals: {
+  number: '03', id: 'guests', title: 'Guests',
+  summary: "#{@guest_count} selectors have stepped behind the decks with us.",
+  more_label: 'All guests', more_path: guests_path
+} do %>
+  <ul class="lineup" aria-label="Recent guests">
+    <% @guests.each do |guest| %>
+      <li class="lineup__item">
+        <%= link_to guest.name, guests_path(anchor: guest.slug), class: "lineup__name" %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
 
-  <%= link_to guests_path, class: 'more-link' do %>
-    See all Guests
-    <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
-  <% end %>
+<%= render layout: 'home/block', locals: {
+  number: '04', id: 'about', title: 'About',
+  summary: 'Two friends from Argentina, one city on the other side of the world.',
+  more_label: 'Our story', more_path: about_path
+} do %>
+  <p class="home-about">
+    GrooveCore began in Melbourne, started by
+    <%= safe_join(@founders.map { |founder| link_to(founder.name, founder_path(founder), class: "home-about__link") + " from #{founder.origin.split(',').first}" }, " and ") %>.
+    A brand and a label that stays strictly underground, open to every form of
+    electronic music and known for the long set.
+  </p>
 <% end %>
