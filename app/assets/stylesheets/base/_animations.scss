@@ -12,6 +12,11 @@
   50% { transform: translateY(.25rem); }
 }
 
+@keyframes gc-fade-up {
+  from { opacity: 0; transform: translateY(.5rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -1,0 +1,111 @@
+// About Us, told as a story: one big opening line, the founders' photo, then
+// a narrow column of prose in four short chapters. The narrow measure keeps
+// the lines comfortable to read on every screen.
+.about {
+  max-width: 56rem;
+  padding-bottom: 4rem;
+
+  &__lead {
+    max-width: 30ch;
+    margin: 0 0 2rem;
+    font-size: 1.5rem;
+    font-weight: 300;
+    line-height: 1.3;
+    color: $white;
+
+    @include media-breakpoint-up(md) {
+      margin-bottom: 2.5rem;
+      font-size: 2.25rem;
+    }
+  }
+
+  &__figure {
+    margin: 0 0 3rem;
+
+    @include media-breakpoint-up(md) {
+      margin-bottom: 4rem;
+    }
+  }
+
+  // Dark photo on a dark page: a thin edge keeps it from bleeding into the
+  // background.
+  &__photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid $gc-divider;
+  }
+
+  &__caption {
+    margin-top: .75rem;
+    font-size: .8125rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: $gc-text-muted;
+  }
+
+  &__story {
+    max-width: 38rem;
+  }
+
+  &__chapter {
+    margin-bottom: 3rem;
+
+    p {
+      margin: 0 0 1.25rem;
+      font-size: 1.125rem;
+      line-height: 1.8;
+      color: $gc-text-soft;
+    }
+  }
+
+  &__heading {
+    margin: 0 0 1rem;
+    font-size: .8125rem;
+    font-weight: 400;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: $gc-text-muted;
+  }
+
+  &__link {
+    color: $white;
+    text-decoration: underline;
+    text-decoration-color: $gc-text-muted;
+    text-underline-offset: .25em;
+    transition: text-decoration-color .2s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: $white;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $white;
+      outline-offset: 3px;
+    }
+
+    @include gc-hover {
+      text-decoration-color: $white;
+    }
+  }
+
+  // Everything fades in one after another on load.
+  @media (prefers-reduced-motion: no-preference) {
+    &__lead,
+    &__figure,
+    &__chapter {
+      animation: gc-fade-up .6s $gc-ease-in-out both;
+    }
+
+    &__figure {
+      animation-delay: .1s;
+    }
+
+    @for $i from 1 through 4 {
+      &__chapter:nth-of-type(#{$i}) {
+        animation-delay: #{.15s + .08s * $i};
+      }
+    }
+  }
+}

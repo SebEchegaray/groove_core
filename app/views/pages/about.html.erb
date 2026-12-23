@@ -1,0 +1,123 @@
+<% content_for :title, "About GrooveCore: Underground Electronic Music from Melbourne" %>
+<% content_for :meta_description, "The GrooveCore story: two friends from Argentina built a strictly underground electronic label in Melbourne, known for long sets in Melbourne, Sydney and Albury." %>
+<% content_for :og_image, image_url("about/founders.jpg") %>
+
+<% founders = [
+  { name: "Just Seba", origin: "San Juan, Argentina", soundcloud: "https://soundcloud.com/justseba" },
+  { name: "Tomas", origin: "Córdoba, Argentina", soundcloud: "https://soundcloud.com/tomasrdc" }
+] %>
+<% cities = ["Melbourne", "Sydney", "Albury"] %>
+<% founder_link = lambda do |founder, text|
+  link_to text, founder[:soundcloud], class: "about__link", target: "_blank", rel: "noopener",
+          aria: { label: "#{founder[:name]} on SoundCloud (opens in a new tab)" }
+end %>
+
+<% content_for :head do %>
+  <script type="application/ld+json"><%= raw json_escape({
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: "About GrooveCore",
+    url: about_url,
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      contentUrl: image_url("about/founders.jpg"),
+      caption: "Just Seba and Tomas, the founders of GrooveCore, behind the decks",
+      width: 1024,
+      height: 679
+    },
+    mainEntity: {
+      "@type": "Organization",
+      name: ApplicationHelper::SITE_NAME,
+      url: root_url,
+      logo: image_url("logos/GrooveCore_Logo.png"),
+      description: "Strictly underground electronic music label and brand, open to every genre and known for long DJ sets.",
+      foundingLocation: { "@type": "Place", name: "Melbourne, VIC, Australia" },
+      founder: founders.map { |founder|
+        {
+          "@type": "Person",
+          name: founder[:name],
+          homeLocation: { "@type": "Place", name: founder[:origin] },
+          sameAs: [founder[:soundcloud]]
+        }
+      },
+      areaServed: cities.map { |city| { "@type": "City", name: city } },
+      sameAs: [ApplicationHelper::SOUNDCLOUD_URL]
+    }
+  }.to_json) %></script>
+<% end %>
+
+<article class="about">
+  <h1 class="page-title">About Us</h1>
+
+  <p class="about__lead">
+    Two friends from Argentina. A city on the other side of the world.
+    A sound that belongs underground.
+  </p>
+
+  <figure class="about__figure">
+    <picture>
+      <source type="image/webp" sizes="(min-width: 992px) 896px, 100vw"
+              srcset="<%= asset_path('about/founders-640.webp') %> 640w, <%= asset_path('about/founders-1024.webp') %> 1024w">
+      <%= image_tag "about/founders.jpg", alt: "Just Seba and Tomas, the two founders of GrooveCore, pointing at the camera behind the decks",
+                    width: 1024, height: 679, class: "about__photo", fetchpriority: "high", decoding: "async" %>
+    </picture>
+    <figcaption class="about__caption">Just Seba and Tomas, behind the decks.</figcaption>
+  </figure>
+
+  <div class="about__story">
+    <section class="about__chapter" aria-labelledby="about-origins">
+      <h2 class="about__heading" id="about-origins">Origins</h2>
+      <p>
+        GrooveCore began in Melbourne, started by two friends a long way from
+        home. <%= founder_link.call(founders[0], "Just Seba") %> is from San Juan,
+        <%= founder_link.call(founders[1], "Tomas") %> from Córdoba. Two cities
+        in Argentina, and one city in Australia where they built something of
+        their own.
+      </p>
+      <p>
+        It was never meant to be loud or polished. It was meant to be real.
+      </p>
+    </section>
+
+    <section class="about__chapter" aria-labelledby="about-underground">
+      <h2 class="about__heading" id="about-underground">Underground</h2>
+      <p>
+        GrooveCore is a brand and a label, and it stays strictly underground.
+        It does not belong to a single sound. House, techno or any other form
+        of electronic music has a place here, as long as it belongs in a dark
+        room, played loud and listened to properly.
+      </p>
+      <p>
+        Around it a community has grown: underground heads who come for the
+        music and not for the spotlight, who stay until the end of the night
+        and return for the next one.
+      </p>
+    </section>
+
+    <section class="about__chapter" aria-labelledby="about-long-sets">
+      <h2 class="about__heading" id="about-long-sets">The long set</h2>
+      <p>
+        GrooveCore is known for the long set. Every DJ who plays, resident or
+        guest, is given time: to begin slowly, to build, to let a room settle
+        into the music and then take it somewhere else.
+      </p>
+      <p>
+        A short set shows what a DJ can do. A long set shows who they are.
+      </p>
+    </section>
+
+    <section class="about__chapter" aria-labelledby="about-cities">
+      <h2 class="about__heading" id="about-cities">Beyond Melbourne</h2>
+      <p>
+        The project started in Melbourne and has since moved beyond it. It
+        reached Sydney, and it has taken nights to Albury, VIC. The rooms
+        change and the crowd grows, but the idea stays the same.
+      </p>
+      <p>
+        The <%= link_to "events", events_path, class: "about__link" %> are
+        listed here. The <%= link_to "sessions", sessions_path, class: "about__link" %>
+        are on SoundCloud, for anyone who wants to hear what a long set sounds like.
+      </p>
+    </section>
+  </div>
+</article>
