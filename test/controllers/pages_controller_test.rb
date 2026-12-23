@@ -163,7 +163,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
   test "Just Seba's page has his bio, told as a story in the third person" do
     get "/about/just-seba"
 
-    assert_select ".founder__bio p", count: 4
+    assert_select ".founder__bio p", count: 5
     assert_select ".founder__bio", text: /San Juan/
     assert_select ".founder__bio", text: /age of 13/
     assert_select ".founder__bio", text: /In 2015/
@@ -171,6 +171,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select ".founder__bio", text: /co-founded GrooveCore/
     assert_select ".founder__bio", text: /rooted in techno/
     assert_select ".founder__bio", text: /disco touches/
+    assert_select ".founder__bio", text: /A Just Seba set is built up/
     assert_select ".founder__bio", text: /vinyl/
     assert_select ".founder__bio", text: /vinyl DJ/, count: 0
     assert_select ".founder__bio", text: /two hours/, count: 0

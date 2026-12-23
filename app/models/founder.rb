@@ -27,10 +27,13 @@ class Founder
           "In 2015 he began sharing his sets on SoundCloud, and since 2017 he has been building his DJ career " \
           "in Melbourne. There, together with his friend Tomas, he co-founded GrooveCore.",
           "His sound is rooted in techno, moving through house beats and picking up some disco touches along " \
-          "the way. Played on vinyl, it is serious music but never rigid: every set is built up with care and " \
-          "patience, with a clear sense of where the night is heading.",
-          "The long set is what GrooveCore is known for, and it suits that approach. His BIO (Bring It On) " \
-          "sessions and his sessions for GrooveCore can be heard on SoundCloud."
+          "the way. Played on vinyl, it is serious music but never rigid, shaped by records chosen with " \
+          "intention and a clear sense of where the night is heading.",
+          "A Just Seba set is built up slowly and with purpose. The techno gives it weight, the house beats " \
+          "give it movement and the disco touches give it warmth, each transition earning its place in a " \
+          "longer story. It is a sound that is never in a hurry, which is why the long set, the one GrooveCore " \
+          "is known for, suits him so well.",
+          "His BIO (Bring It On) sessions and his sessions for GrooveCore can be heard on SoundCloud."
         ]),
     new(slug: "tomas", name: "Tomas", origin: "Córdoba, Argentina",
         soundcloud_url: "https://soundcloud.com/tomasrdc",
