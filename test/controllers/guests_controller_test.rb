@@ -8,9 +8,11 @@ class GuestsControllerTest < ActionDispatch::IntegrationTest
     assert_select "h1", "Guests"
     assert_select ".surface .guest-list .guest-list__item", count: Guest.all.size
     assert_select ".guest-list__item:first-child h2.guest-list__name", Guest.all.first.name
-    assert_select "#chic-daddy .guest-list__night", count: 1
-    assert_select "#chic-daddy .guest-list__dates time", count: 4
-    assert_select "#chic-daddy .guest-list__dates time:first-child[datetime='2025-08-03']", "3 Aug 2025"
+    assert_select "#chic-daddy .guest-list__night", count: 2
+    assert_select "#chic-daddy .guest-list__dates time", count: 6
+    assert_select "#chic-daddy .guest-list__night:first-child time:first-child[datetime='2026-08-21']", "21 Aug 2026"
+    assert_select "#chic-daddy .guest-list__night:last-child time:first-child[datetime='2025-08-03']", "3 Aug 2025"
+    assert_select "#bbq-baz time[datetime='2026-09']", "Sep 2026"
     assert_select "#kevin-di-serna .guest-list__note", /Tomorrowland/
     assert_select "#kevin-di-serna .guest-list__origin", "Argentina"
   end
@@ -32,6 +34,7 @@ class GuestsControllerTest < ActionDispatch::IntegrationTest
 
     assert_equal "groovecore-sundays-the-lucky-cat", event.slug
     assert_select "#donfe a.guest-list__place--link[href=?]", event_path(event), text: "GrooveCore Sundays @ Lucky Cat, Darlinghurst"
+    assert_select "#donfe span.guest-list__place", "GrooveCore @ Lucky Cat, Darlinghurst"
   end
 
   test "shows nights as plain text when there is no event page" do
@@ -40,7 +43,7 @@ class GuestsControllerTest < ActionDispatch::IntegrationTest
     get guests_path
 
     assert_select "a.guest-list__place--link", count: 0
-    assert_select "#donfe span.guest-list__place", "GrooveCore Sundays @ Lucky Cat, Darlinghurst"
+    assert_select "#donfe span.guest-list__place", text: "GrooveCore Sundays @ Lucky Cat, Darlinghurst"
   end
 
   test "sets SEO tags and structured data" do
