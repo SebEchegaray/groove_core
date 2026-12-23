@@ -1,15 +1,21 @@
-<%# Homepage block: a title, its content and a link to the full page.
+<%# Homepage block: a title with a link to the full page on the right, then
+    the content. `meta` is an optional small label next to the title.
     render layout: 'home/block', locals: { id: 'events', title: 'Events',
       more_label: 'All events', more_path: events_path } do ... end %>
 <%= tag.section class: "home-block", id: id, aria: { labelledby: "#{id}-title" } do %>
-  <h2 class="home-block__title" id="<%= id %>-title"><%= title %></h2>
+  <header class="home-block__head">
+    <h2 class="home-block__title" id="<%= id %>-title">
+      <%= title %>
+      <% if local_assigns[:meta] %><span class="home-block__meta"><%= meta %></span><% end %>
+    </h2>
+
+    <%= link_to more_path, class: "more-link home-block__more" do %>
+      <%= more_label %>
+      <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
+    <% end %>
+  </header>
 
   <div class="home-block__body">
     <%= yield %>
   </div>
-
-  <%= link_to more_path, class: "more-link" do %>
-    <%= more_label %>
-    <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
-  <% end %>
 <% end %>

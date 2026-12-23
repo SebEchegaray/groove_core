@@ -36,7 +36,7 @@
 <% end %>
 
 <%= render layout: 'home/block', locals: {
-  id: 'guests', title: 'Guests',
+  id: 'guests', title: 'Guests', meta: "#{@guest_count} selectors",
   more_label: 'All guests', more_path: guests_path
 } do %>
   <ul class="lineup" aria-label="Recent guests">

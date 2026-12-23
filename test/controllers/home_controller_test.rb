@@ -13,8 +13,8 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select "section.home-block", count: 4
     %w[events sessions guests about].each do |id|
       assert_select "section.home-block##{id}[aria-labelledby=#{id}-title]" do
-        assert_select "h2.home-block__title##{id}-title"
-        assert_select "a.more-link"
+        assert_select "header.home-block__head h2.home-block__title##{id}-title"
+        assert_select "header.home-block__head a.more-link"
       end
     end
     assert_select "button[aria-expanded]", count: 0
@@ -66,6 +66,7 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
   test "shows the most recent guests as a line-up and links to all of them" do
     get root_path
 
+    assert_select "#guests .home-block__meta", "#{Guest.all.size} selectors"
     assert_select "#guests ul.lineup li.lineup__item", count: Guest::HOMEPAGE_LIMIT
     first = Guest.all.first
     assert_select "#guests .lineup__item:first-child a.lineup__name[href=?]", guests_path(anchor: first.slug), text: first.name
