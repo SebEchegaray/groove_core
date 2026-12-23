@@ -18,7 +18,7 @@ class Founder
   ALL = [
     new(slug: "just-seba", name: "Just Seba", origin: "San Juan, Argentina",
         soundcloud_url: "https://soundcloud.com/justseba",
-        description: "Just Seba, Argentinian techno DJ from San Juan, co-founded GrooveCore, " \
+        description: "Just Seba, Argentinian techno and vinyl DJ from San Juan, co-founded GrooveCore, " \
                      "a strictly underground electronic music label started in Melbourne.",
         bio: [
           "Just Seba is an Argentinian DJ from San Juan who first stood behind the decks at the age of 13. " \

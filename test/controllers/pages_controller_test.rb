@@ -175,7 +175,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select ".founder__bio", text: /vinyl DJ/, count: 0
     assert_select ".founder__bio", text: /two hours/, count: 0
     assert_select ".founder__bio", text: /\b(we|our|us)\b/i, count: 0
-    assert_select "meta[name=description][content*='techno DJ']"
+    assert_select "meta[name=description][content*='techno and vinyl DJ']"
   end
 
   test "a founder without sessions or a bio gets a clean page" do
