@@ -1,5 +1,11 @@
 <footer class="site-footer">
-  <div class="container">
+  <div class="container site-footer__inner">
+    <%# Same mark as on the Elite Demolition site: handwritten "Crafted by" and a link to Vita. %>
+    <p class="site-footer__credit">
+      <span class="site-footer__crafted">Crafted by</span>
+      <%= link_to "Vita Software Development", ApplicationHelper::VITA_URL, class: "site-footer__vita", target: "_blank", rel: "noopener" %>
+    </p>
+
     <nav class="site-footer__social" aria-label="GrooveCore on social media">
       <ul class="site-footer__list">
         <li>
@@ -18,11 +24,5 @@
         </li>
       </ul>
     </nav>
-
-    <%# Same mark as on the Elite Demolition site: handwritten "Crafted by" and a link to Vita. %>
-    <p class="site-footer__credit">
-      <span class="site-footer__crafted">Crafted by</span>
-      <%= link_to "Vita Software Development", ApplicationHelper::VITA_URL, class: "site-footer__vita", target: "_blank", rel: "noopener" %>
-    </p>
   </div>
 </footer>

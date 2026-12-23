@@ -1,14 +1,58 @@
-// Footer: a thin line, the social links, and the "Crafted by Vita" mark under
-// a second hairline. Same mark as the Elite Demolition site, in this site's
-// black and white.
+// Footer: one quiet line. "Crafted by Vita" on the left, the social links on
+// the right. Both parts of the mark use the same handwritten font, a little
+// smaller than on the Elite Demolition site. On small screens the two groups
+// wrap and centre.
 .site-footer {
   margin-top: 3rem;
   background-color: $gc-surface;
-  border-top: 1px solid $gc-text-muted;
-  text-align: center;
 
-  &__social {
-    padding: 1.5rem 0;
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem 2rem;
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+
+    @include media-breakpoint-up(md) {
+      justify-content: space-between;
+    }
+  }
+
+  &__credit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0 .375rem;
+    margin: 0;
+    font-family: "Caveat", cursive;
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.2;
+    color: $white;
+  }
+
+  &__vita {
+    color: $white;
+    text-decoration: none;
+    text-underline-offset: .25em;
+
+    &:hover,
+    &:focus-visible {
+      color: $white;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $white;
+      outline-offset: 4px;
+      text-decoration: underline;
+    }
+
+    @include gc-hover {
+      text-decoration: underline;
+    }
   }
 
   &__list {
@@ -16,7 +60,7 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: .75rem 2.5rem;
+    gap: .25rem 1.75rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -25,7 +69,7 @@
   &__link {
     display: inline-block;
     padding: .25rem 0;
-    font-size: .875rem;
+    font-size: .8125rem;
     letter-spacing: .12em;
     text-transform: uppercase;
     color: $white;
@@ -34,7 +78,7 @@
 
     .fa-brands {
       margin-right: .375rem;
-      font-size: 1.125rem;
+      font-size: 1rem;
       vertical-align: -.1em;
     }
 
@@ -51,48 +95,6 @@
 
     @include gc-hover {
       text-decoration: underline;
-    }
-  }
-
-  &__credit {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: center;
-    gap: 0 .375rem;
-    margin: 0;
-    padding: 1rem 0 1.5rem;
-    border-top: 1px solid rgba($white, .08);
-  }
-
-  &__crafted {
-    font-family: "Caveat", cursive;
-    font-size: 1.5rem;
-    font-weight: 400;
-    color: $white;
-  }
-
-  &__vita {
-    font-size: .95rem;
-    font-weight: 500;
-    line-height: 1.35;
-    color: $gc-text-soft;
-    text-decoration: none;
-    transition: color .2s ease;
-
-    &:hover,
-    &:focus-visible {
-      color: $white;
-    }
-
-    &:focus-visible {
-      outline: 2px solid $white;
-      outline-offset: 4px;
-    }
-
-    @include gc-hover {
-      text-decoration: underline;
-      text-underline-offset: .35em;
     }
   }
 }

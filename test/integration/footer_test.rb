@@ -19,8 +19,28 @@ class FooterTest < ActionDispatch::IntegrationTest
   test "the footer carries the Crafted by Vita mark" do
     get root_path
 
-    assert_select "footer .site-footer__crafted", "Crafted by"
+    assert_select "footer p.site-footer__credit", text: /Crafted by\s+Vita Software Development/
     assert_select "footer a.site-footer__vita[href='https://www.vitasoftwaredevelopment.com'][target=_blank][rel=noopener]", "Vita Software Development"
+  end
+
+  test "the credit sits on the left and the social links on the right, on one line, without a top border" do
+    get root_path
+
+    assert_select "footer .site-footer__inner > .site-footer__credit:first-child"
+    assert_select "footer .site-footer__inner > .site-footer__social:last-child"
+
+    css = Rails.application.assets["application.css"].to_s
+    assert_match(/\.site-footer__inner\s*\{[^}]*justify-content:\s*center/m, css)
+    assert_match(/\.site-footer__inner\s*\{[^}]*space-between/m, css)
+    assert_match(/\.site-footer\s*\{[^}]*\}/m, css)
+    assert_no_match(/\.site-footer\s*\{[^}]*border-top/m, css)
+  end
+
+  test "both parts of the credit share the handwritten font" do
+    css = Rails.application.assets["application.css"].to_s
+
+    assert_match(/\.site-footer__credit\s*\{[^}]*font-family:\s*"Caveat"/m, css)
+    assert_no_match(/\.site-footer__vita\s*\{[^}]*font-family/m, css)
   end
 
   test "the footer has only the two social links" do
