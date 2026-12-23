@@ -1,8 +1,9 @@
-# Keeps sessions in step with SoundCloud. SoundCloud has no webhooks for new
-# uploads or reposts, so pages that list sessions call `enqueue_if_due`: when
-# the last check is older than INTERVAL, the import runs in the background and
-# the next page load shows anything new. That is at most a few SoundCloud
-# requests every INTERVAL, however busy the site is.
+# Keeps sessions in step with SoundCloud (GrooveCore and both founders).
+# SoundCloud has no webhooks for new uploads or reposts, so pages that list
+# sessions call `enqueue_if_due`: when the last check is older than INTERVAL,
+# the import runs in the background and the next page load shows anything new.
+# That is a handful of SoundCloud requests every INTERVAL, however busy the
+# site is.
 class SoundcloudSyncJob < ApplicationJob
   INTERVAL = 15.minutes
   CACHE_KEY = "soundcloud_sync/last_started_at".freeze
@@ -20,9 +21,12 @@ class SoundcloudSyncJob < ApplicationJob
   end
 
   def perform
-    result = SoundcloudImporter.new.call
-    Rails.logger.info("[SoundcloudSyncJob] #{result[:created]} added, #{result[:updated]} updated, #{result[:removed]} removed")
-  rescue SoundcloudImporter::Error => e
-    Rails.logger.warn("[SoundcloudSyncJob] skipped: #{e.message}")
+    SoundcloudImporter.sync_all.each do |label, result|
+      if result.is_a?(Hash)
+        Rails.logger.info("[SoundcloudSyncJob] #{label}: #{result[:created]} added, #{result[:updated]} updated, #{result[:removed]} removed")
+      else
+        Rails.logger.warn("[SoundcloudSyncJob] #{label} skipped: #{result}")
+      end
+    end
   end
 end

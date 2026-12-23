@@ -1,0 +1,123 @@
+// A founder's page (/about/just-seba, /about/tomas). Shares the About page's
+// reading column and chapter headings; this adds the breadcrumb, the name
+// line and the closing links.
+.founder {
+  &__crumbs {
+    margin-bottom: 1.5rem;
+    font-size: .8125rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+
+    ol {
+      display: flex;
+      flex-wrap: wrap;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: $gc-text-muted;
+    }
+
+    li + li::before {
+      content: "/";
+      margin: 0 .625rem;
+    }
+
+    a {
+      color: $gc-text-muted;
+      text-decoration: none;
+      transition: color .2s ease;
+
+      &:hover,
+      &:focus-visible {
+        color: $white;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $white;
+        outline-offset: 3px;
+      }
+    }
+  }
+
+  // The name is the h1, so it is the largest thing on the page.
+  .page-title {
+    font-size: 2.25rem;
+    font-weight: 300;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: $white;
+
+    @include media-breakpoint-up(md) {
+      font-size: 3.5rem;
+    }
+  }
+
+  // Portrait beside the text from md up, stacked above it on phones.
+  &__intro {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+
+    @include media-breakpoint-up(md) {
+      grid-template-columns: 14rem 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+  }
+
+  &__figure {
+    width: 100%;
+    max-width: 16rem;
+    margin: 0;
+
+    @include media-breakpoint-up(md) {
+      max-width: none;
+    }
+  }
+
+  // Square crop. The portraits are black and white, which keeps them quiet on
+  // the dark page; a thin edge stops the dark ones bleeding into the background.
+  &__photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 1px solid $gc-divider;
+  }
+
+  &__meta {
+    margin: 0 0 1.5rem;
+    font-size: .8125rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: $gc-text-muted;
+  }
+
+  &__bio {
+    margin-bottom: 0;
+
+    p {
+      margin: 0 0 1.25rem;
+      font-size: 1.125rem;
+      line-height: 1.8;
+      color: $gc-text-soft;
+    }
+  }
+
+  &__sessions {
+    margin-bottom: 2rem;
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid $gc-divider;
+
+    .fa-arrow-left-long {
+      margin: 0 .25rem 0 0;
+    }
+  }
+}

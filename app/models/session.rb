@@ -5,8 +5,20 @@ class Session < ApplicationRecord
   validates :soundcloud_id, uniqueness: true, allow_nil: true
   validate :soundcloud_url_is_https_soundcloud, if: -> { soundcloud_url.present? }
 
-  # Sessions that can be played, newest first.
-  scope :playable, -> { where.not(soundcloud_url: nil).order(Arel.sql("published_at DESC NULLS LAST"), id: :desc) }
+  NEWEST_FIRST = [Arel.sql("published_at DESC NULLS LAST"), { id: :desc }].freeze
+
+  # GrooveCore's sessions that can be played, newest first (the homepage and
+  # the Sessions page). Tracks from a founder's own profile are not included.
+  scope :playable, -> { where.not(soundcloud_url: nil).where(owner_slug: nil).order(*NEWEST_FIRST) }
+
+  # What a founder's page plays: the tracks from their own SoundCloud profile
+  # plus the GrooveCore sessions credited to them, newest first.
+  scope :for_founder, lambda { |founder|
+    playable_links = where.not(soundcloud_url: nil)
+    playable_links.where(owner_slug: founder.slug)
+                  .or(playable_links.where(owner_slug: nil).where("LOWER(artist) = ?", founder.name.downcase))
+                  .order(*NEWEST_FIRST)
+  }
 
   # "1:28:22" or "4:05" for the details line.
   def self.format_duration(milliseconds)

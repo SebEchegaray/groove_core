@@ -1,12 +1,19 @@
 require "net/http"
 require "json"
 
-# Copies the public tracks of the GrooveCore SoundCloud profile, and the tracks
-# it reposted, into Session records (title, genre, duration, date, link). The
-# player itself is embedded from the track link, so nothing else needs to be
-# stored.
+# Copies the public tracks of a SoundCloud profile into Session records (title,
+# genre, duration, date, link). The player itself is embedded from the track
+# link, so nothing else needs to be stored.
 #
 #   SoundcloudImporter.new.call  # => { created: 1, updated: 0, removed: 0 }
+#
+# By default it imports the GrooveCore profile, including the tracks it
+# reposted, for the Sessions pages. With `owner_slug` it imports a founder's
+# own profile (own uploads only), which is only shown on that founder's page:
+#
+#   SoundcloudImporter.new(profile_url: founder.soundcloud_url, owner_slug: founder.slug).call
+#
+# `SoundcloudImporter.sync_all` runs the GrooveCore profile and both founders.
 #
 # SoundCloud has no public feed of all tracks (the RSS feed only lists tracks
 # flagged for podcasts), so this uses the same anonymous API the SoundCloud
@@ -20,30 +27,49 @@ class SoundcloudImporter
 
   class Error < StandardError; end
 
+  # Imports GrooveCore and each founder. One failing profile does not stop the
+  # others. Returns [[label, result_hash_or_error_message], ...].
+  def self.sync_all
+    profiles = [["GrooveCore", {}]] +
+               Founder.all.map { |f| [f.name, { profile_url: f.soundcloud_url, owner_slug: f.slug }] }
+
+    profiles.map do |label, options|
+      [label, new(**options).call]
+    rescue Error => e
+      [label, e.message]
+    end
+  end
+
   # fetcher: ->(url) { response body String }, replaced in tests.
-  def initialize(profile_url: PROFILE_URL, fetcher: nil)
+  def initialize(profile_url: PROFILE_URL, owner_slug: nil, fetcher: nil)
     @profile_url = profile_url
+    @owner_slug = owner_slug
     @fetcher = fetcher || method(:http_get)
   end
 
   def call
     client_id, user_id = discover_credentials
     own = fetch_tracks(user_id, client_id)
-    reposts = fetch_reposts(user_id, client_id).reject { |track| own.any? { |mine| mine["id"] == track["id"] } }
+    reposts = @owner_slug ? [] : fetch_reposts(user_id, client_id).reject { |track| own.any? { |mine| mine["id"] == track["id"] } }
     tracks = own + reposts
 
     result = { created: 0, updated: 0, removed: 0 }
     Session.transaction do
       tracks.each do |track|
         session = Session.find_or_initialize_by(soundcloud_id: track.fetch("id"))
+        # A founder's import never takes a track over from GrooveCore's list
+        # (it still shows on the founder's page, credited by artist name).
+        next if @owner_slug && session.persisted? && session.owner_slug != @owner_slug
+
         session.new_record? ? result[:created] += 1 : result[:updated] += 1
-        session.update!(attributes_for(track).merge(reposted: reposts.include?(track)))
+        session.update!(attributes_for(track).merge(reposted: reposts.include?(track), owner_slug: @owner_slug))
       end
 
       # Tracks deleted or made private on SoundCloud disappear here too. An
       # empty result is never trusted, in case SoundCloud answered badly.
       if tracks.any?
-        stale = Session.where.not(soundcloud_id: nil).where.not(soundcloud_id: tracks.map { |t| t["id"] })
+        stale = Session.where(owner_slug: @owner_slug).where.not(soundcloud_id: nil)
+                       .where.not(soundcloud_id: tracks.map { |t| t["id"] })
         result[:removed] = stale.destroy_all.size
       end
     end
@@ -112,14 +138,14 @@ class SoundcloudImporter
       break if url.blank? || page["collection"].empty?
     end
 
-    tracks.select { |track| playable?(track) && track["embeddable_by"] != "nobody" }.uniq { |track| track["id"] }
+    tracks.select { |track| playable?(track) }.uniq { |track| track["id"] }
   rescue JSON::ParserError, KeyError => e
     raise Error, "Unexpected answer from SoundCloud: #{e.message}"
   end
 
   def playable?(track)
     track["kind"] == "track" && track["sharing"] == "public" &&
-      track["streamable"] && track["state"] == "finished"
+      track["streamable"] && track["state"] == "finished" && track["embeddable_by"] != "nobody"
   end
 
   def with_client_id(url, client_id)

@@ -28,21 +28,19 @@ class SoundcloudSyncJobTest < ActiveJob::TestCase
     end
   end
 
-  test "runs the importer" do
-    importer = Minitest::Mock.new
-    importer.expect(:call, { created: 1, updated: 0, removed: 0 })
+  test "imports GrooveCore and both founders" do
+    results = [["GrooveCore", { created: 1, updated: 0, removed: 0 }], ["Just Seba", "down"]]
 
-    SoundcloudImporter.stub(:new, ->(*) { importer }) { SoundcloudSyncJob.perform_now }
-
-    importer.verify
-  end
-
-  test "a SoundCloud failure is logged, not raised" do
-    failing = Object.new
-    def failing.call = raise(SoundcloudImporter::Error, "down")
-
-    SoundcloudImporter.stub(:new, ->(*) { failing }) do
+    SoundcloudImporter.stub(:sync_all, results) do
       assert_nothing_raised { SoundcloudSyncJob.perform_now }
     end
+  end
+
+  test "syncs one importer per profile" do
+    profiles = []
+    fake = Struct.new(:profiles) { def call = { created: 0, updated: 0, removed: 0 } }
+    SoundcloudImporter.stub(:new, ->(**options) { profiles << options; fake.new }) { SoundcloudSyncJob.perform_now }
+
+    assert_equal [nil, "just-seba", "tomas"], profiles.map { |options| options[:owner_slug] }
   end
 end

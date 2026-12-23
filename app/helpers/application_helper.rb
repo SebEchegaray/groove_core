@@ -25,9 +25,10 @@ module ApplicationHelper
 
   # "17 Sep 2023 · House · 1:28:22" for the line under a session title. Tracks
   # GrooveCore reposted from other artists end with "Reposted from Tomas".
-  def session_details(session)
+  # `repost_label: false` leaves that out (on a founder's own page).
+  def session_details(session, repost_label: true)
     date = session.published_at&.strftime("%-d %b %Y")
-    repost = ["Reposted", session.artist.presence && "from #{session.artist}"].compact.join(" ") if session.reposted?
+    repost = ["Reposted", session.artist.presence && "from #{session.artist}"].compact.join(" ") if repost_label && session.reposted?
     [date, session.genre.presence, session.duration.presence, repost].compact
   end
 

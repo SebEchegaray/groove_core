@@ -2,14 +2,11 @@
 <% content_for :meta_description, "The GrooveCore story: two friends from Argentina built a strictly underground electronic label in Melbourne, known for long sets in Melbourne, Sydney and Albury." %>
 <% content_for :og_image, image_url("about/founders.jpg") %>
 
-<% founders = [
-  { name: "Just Seba", origin: "San Juan, Argentina", soundcloud: "https://soundcloud.com/justseba" },
-  { name: "Tomas", origin: "Córdoba, Argentina", soundcloud: "https://soundcloud.com/tomasrdc" }
-] %>
+<% founders = @founders %>
 <% cities = ["Melbourne", "Sydney", "Albury"] %>
-<% founder_link = lambda do |founder, text|
-  link_to text, founder[:soundcloud], class: "about__link", target: "_blank", rel: "noopener",
-          aria: { label: "#{founder[:name]} on SoundCloud (opens in a new tab)" }
+<%# The names in the story open each founder's own page. %>
+<% founder_link = lambda do |founder|
+  link_to founder.name, founder_path(founder), class: "about__link"
 end %>
 
 <% content_for :head do %>
@@ -35,9 +32,10 @@ end %>
       founder: founders.map { |founder|
         {
           "@type": "Person",
-          name: founder[:name],
-          homeLocation: { "@type": "Place", name: founder[:origin] },
-          sameAs: [founder[:soundcloud]]
+          name: founder.name,
+          url: founder_url(founder),
+          homeLocation: { "@type": "Place", name: founder.origin },
+          sameAs: [founder.soundcloud_url]
         }
       },
       areaServed: cities.map { |city| { "@type": "City", name: city } },
@@ -69,8 +67,8 @@ end %>
       <h2 class="about__heading" id="about-origins">Origins</h2>
       <p>
         GrooveCore began in Melbourne, started by two friends a long way from
-        home. <%= founder_link.call(founders[0], "Just Seba") %> is from San Juan,
-        <%= founder_link.call(founders[1], "Tomas") %> from Córdoba. Two cities
+        home. <%= founder_link.call(founders[0]) %> is from San Juan,
+        <%= founder_link.call(founders[1]) %> from Córdoba. Two cities
         in Argentina, and one city in Australia where they built something of
         their own.
       </p>
