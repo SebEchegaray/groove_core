@@ -45,6 +45,18 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select "a.more-link[href=?]", sessions_path, text: /See more Sessions/
   end
 
+  test "shows the six most recent guests and links to all of them" do
+    get root_path
+
+    assert_select ".homepage-section__title", text: "Guests"
+    assert_select ".homepage-section__title", text: "Showcases", count: 0
+    assert_select "#guests-content .guest-list__item", count: Guest::HOMEPAGE_LIMIT
+    assert_select "#guests-content .guest-list__item:first-child h3.guest-list__name", Guest.all.first.name
+    assert_select "#guests-content .guest-list__meta", count: Guest::HOMEPAGE_LIMIT
+    assert_select "#guests-content .guest-list__nights", count: 0
+    assert_select "#guests-content a.more-link[href=?]", guests_path, text: /See all Guests/
+  end
+
   test "section toggles are accessible buttons" do
     get root_path
 

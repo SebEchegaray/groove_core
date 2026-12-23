@@ -1,0 +1,37 @@
+<% content_for :title, "Guest DJs at Our Nights in Sydney & Albury | GrooveCore" %>
+<% content_for :meta_description, "The guest DJs who have played for GrooveCore: local and international selectors at GrooveCore Sundays and Break The Monotony in Sydney, and Grooves del Sol in Albury." %>
+<% content_for :head do %>
+  <script type="application/ld+json"><%= raw json_escape({
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "GrooveCore guest DJs",
+    itemListElement: @guests.each_with_index.map do |guest, index|
+      {
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "Person",
+          name: guest.name,
+          url: guests_url(anchor: guest.slug),
+          jobTitle: "DJ",
+          sameAs: [guest.instagram_url].compact.presence
+        }.compact
+      }
+    end
+  }.to_json) %></script>
+<% end %>
+
+<h1 class="page-title">Guests</h1>
+
+<div class="surface">
+  <p class="guest-intro">
+    The selectors who have stepped behind the decks with us, from Sydney locals to artists on tour.
+  </p>
+
+  <%= render 'guests/list', guests: @guests, full: true, heading: "h2", events_by_slug: @events_by_slug %>
+</div>
+
+<%= link_to ApplicationHelper::INSTAGRAM_URL, class: "more-link", target: "_blank", rel: "noopener" do %>
+  Line-ups on Instagram
+  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+<% end %>

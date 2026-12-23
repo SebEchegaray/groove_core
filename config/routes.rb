@@ -14,5 +14,6 @@ Rails.application.routes.draw do
   resources :events, only: [:index, :show, :new, :create]
   # /sessions lists the SoundCloud sessions (SessionsController handles login).
   resources :sessions, only: :index, controller: "music_sessions"
+  resources :guests, only: :index
   resources :showcases, only: [:new, :create]
 end
