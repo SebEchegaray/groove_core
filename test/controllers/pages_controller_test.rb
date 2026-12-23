@@ -148,10 +148,21 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select ".session-list__item", count: 0
   end
 
+  test "Tomas's page has his bio, in the third person" do
+    get "/about/tomas"
+
+    assert_select ".founder__bio p", count: 4
+    assert_select ".founder__bio", text: /Tomas Rodriguez Cayo/
+    assert_select ".founder__bio", text: /Bedrock Records/
+    assert_select ".founder__bio", text: /GrooveCore/
+    assert_select ".founder__bio", text: /\b(we|our|us)\b/i, count: 0
+    assert_select "meta[name=description][content*='melodic house and techno']"
+  end
+
   test "founder pages without sessions or a bio stay clean" do
     Session.delete_all
 
-    get "/about/tomas"
+    get "/about/just-seba"
 
     assert_response :success
     assert_select ".founder__sessions", count: 0

@@ -5,19 +5,36 @@
 class Founder
   attr_reader :slug, :name, :origin, :soundcloud_url, :bio
 
-  def initialize(slug:, name:, origin:, soundcloud_url:, bio: [])
+  # description: optional meta description, otherwise a generic one is used.
+  def initialize(slug:, name:, origin:, soundcloud_url:, bio: [], description: nil)
     @slug = slug
     @name = name
     @origin = origin
     @soundcloud_url = soundcloud_url
     @bio = bio
+    @description = description
   end
 
   ALL = [
     new(slug: "just-seba", name: "Just Seba", origin: "San Juan, Argentina",
         soundcloud_url: "https://soundcloud.com/justseba"),
     new(slug: "tomas", name: "Tomas", origin: "Córdoba, Argentina",
-        soundcloud_url: "https://soundcloud.com/tomasrdc")
+        soundcloud_url: "https://soundcloud.com/tomasrdc",
+        description: "Tomas, Argentinian melodic house and techno DJ from Córdoba, co-founded GrooveCore, " \
+                     "a strictly underground electronic music label started in Melbourne.",
+        bio: [
+          "Tomas Rodriguez Cayo, known simply as Tomas, is an Argentinian DJ from Córdoba who has been " \
+          "immersed in underground electronic music from an early age. Since 2019 he has been making his mark " \
+          "on Australia's underground scene, and in Melbourne he co-founded GrooveCore.",
+          "His sound is a refined blend of progressive energy and melodic depth, shaped by a wide range of " \
+          "influences: the craft of Bedrock Records, the hypnotic minimalism of Minus, the deep landscapes of " \
+          "Life & Death, the forward thinking of Innervisions and the melodic power of Systematic Recordings.",
+          "A Tomas set is more than a sequence of tracks. It is a journey built with care, where each " \
+          "transition tells part of a larger story. House and techno, shaped by melodic elements and deep " \
+          "progressions, in an atmosphere that is groovy, immersive and hypnotic.",
+          "He is also studying audio engineering and music production, growing as an artist both on and " \
+          "off the decks."
+        ])
   ].freeze
 
   def self.all
@@ -52,7 +69,7 @@ class Founder
   end
 
   def description
-    "#{name}, from #{origin}, co-founded GrooveCore, a strictly underground electronic music label started in Melbourne."
+    @description || "#{name}, from #{origin}, co-founded GrooveCore, a strictly underground electronic music label started in Melbourne."
   end
 
   # Everything playable on their page: their own SoundCloud tracks, plus the
