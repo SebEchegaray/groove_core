@@ -3,14 +3,15 @@
 # and the content is edited in code. To add more to a profile, fill in `bio`
 # (one string per paragraph) here.
 class Founder
-  attr_reader :slug, :name, :origin, :soundcloud_url, :bio
+  attr_reader :slug, :name, :origin, :soundcloud_url, :instagram_url, :bio
 
   # description: optional meta description, otherwise a generic one is used.
-  def initialize(slug:, name:, origin:, soundcloud_url:, bio: [], description: nil)
+  def initialize(slug:, name:, origin:, soundcloud_url:, instagram_url: nil, bio: [], description: nil)
     @slug = slug
     @name = name
     @origin = origin
     @soundcloud_url = soundcloud_url
+    @instagram_url = instagram_url
     @bio = bio
     @description = description
   end
@@ -18,6 +19,7 @@ class Founder
   ALL = [
     new(slug: "just-seba", name: "Just Seba", origin: "San Juan, Argentina",
         soundcloud_url: "https://soundcloud.com/justseba",
+        instagram_url: "https://www.instagram.com/justseba_groovecore/",
         description: "Just Seba, Argentinian techno and vinyl DJ from San Juan, co-founded GrooveCore, " \
                      "a strictly underground electronic music label started in Melbourne.",
         bio: [
@@ -37,6 +39,7 @@ class Founder
         ]),
     new(slug: "tomas", name: "Tomas", origin: "Córdoba, Argentina",
         soundcloud_url: "https://soundcloud.com/tomasrdc",
+        instagram_url: "https://www.instagram.com/tomasrdc/",
         description: "Tomas, Argentinian melodic house and techno DJ from Córdoba, co-founded GrooveCore, " \
                      "a strictly underground electronic music label started in Melbourne.",
         bio: [
@@ -59,6 +62,11 @@ class Founder
 
   def self.find_by_slug!(slug)
     all.find { |founder| founder.slug == slug } || raise(ActiveRecord::RecordNotFound, "No founder #{slug.inspect}")
+  end
+
+  # Their profiles elsewhere, for structured data (sameAs).
+  def profile_urls
+    [soundcloud_url, instagram_url].compact
   end
 
   # Makes `founder_path(founder)` use the slug.
