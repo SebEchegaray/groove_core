@@ -19,7 +19,7 @@ class FooterTest < ActionDispatch::IntegrationTest
   test "the footer carries the Crafted by Vita mark" do
     get root_path
 
-    assert_select "footer p.site-footer__credit", text: /Crafted by\s+Vita Software Development/
+    assert_select "footer p.site-footer__credit span.site-footer__crafted", "Crafted by"
     assert_select "footer a.site-footer__vita[href='https://www.vitasoftwaredevelopment.com'][target=_blank][rel=noopener]", "Vita Software Development"
   end
 
@@ -36,11 +36,11 @@ class FooterTest < ActionDispatch::IntegrationTest
     assert_no_match(/\.site-footer\s*\{[^}]*border-top/m, css)
   end
 
-  test "both parts of the credit share the handwritten font" do
+  test "the credit uses the Vita trademark fonts: Caveat for Crafted by, Barlow 500 for the link" do
     css = Rails.application.assets["application.css"].to_s
 
-    assert_match(/\.site-footer__credit\s*\{[^}]*font-family:\s*"Caveat"/m, css)
-    assert_no_match(/\.site-footer__vita\s*\{[^}]*font-family/m, css)
+    assert_match(/\.site-footer__crafted\s*\{[^}]*font-family:\s*"Caveat"[^}]*font-weight:\s*400/m, css)
+    assert_match(/\.site-footer__vita\s*\{[^}]*font-family:\s*"Barlow"[^}]*font-weight:\s*500/m, css)
   end
 
   test "the footer has only the two social links" do
@@ -56,13 +56,15 @@ class FooterTest < ActionDispatch::IntegrationTest
     assert_select "script[type='application/ld+json']", text: /soundcloud\.com\\?\/groove_core/
   end
 
-  test "Caveat is self-hosted for the handwritten mark" do
+  test "Caveat and Barlow are self-hosted for the Vita mark" do
     css = Rails.application.assets["application.css"].to_s
 
     assert_match(/@font-face\s*\{[^}]*font-family:\s*"?Caveat"?[^}]*caveat-ascii-400-[0-9a-f]+\.woff2/m, css)
+    assert_match(/@font-face\s*\{[^}]*font-family:\s*"?Barlow"?[^}]*font-weight:\s*500[^}]*barlow-latin-500-[0-9a-f]+\.woff2/m, css)
     assert_match(/font-display:\s*swap/, css)
     assert_no_match(/fonts\.googleapis\.com/, css)
     assert Rails.root.join("app/assets/fonts/caveat-ascii-400.woff2").exist?
+    assert Rails.root.join("app/assets/fonts/barlow-latin-500.woff2").exist?
   end
 
   test "the footer sits at the bottom of short pages" do

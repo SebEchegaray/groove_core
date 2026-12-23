@@ -1,7 +1,7 @@
 // Footer: one quiet line. "Crafted by Vita" on the left, the social links on
-// the right. Both parts of the mark use the same handwritten font, a little
-// smaller than on the Elite Demolition site. On small screens the two groups
-// wrap and centre.
+// the right. The mark is the Vita trademark used on Elite and Wolf (Caveat
+// "Crafted by" + Barlow 500 link), a little smaller here. On small screens the
+// two groups wrap and centre.
 .site-footer {
   margin-top: 3rem;
   background-color: $gc-surface;
@@ -21,23 +21,27 @@
   }
 
   &__credit {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: center;
-    gap: 0 .375rem;
     margin: 0;
-    font-family: "Caveat", cursive;
-    font-size: 1.25rem;
-    font-weight: 400;
-    line-height: 1.2;
+    text-align: center;
     color: $white;
   }
 
+  &__crafted {
+    margin-right: .25rem;
+    font-family: "Caveat", serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+  }
+
   &__vita {
+    display: inline-block;
+    font-family: "Barlow", sans-serif;
+    font-size: .825rem;
+    font-weight: 500;
+    line-height: 1.35;
     color: $white;
     text-decoration: none;
-    text-underline-offset: .25em;
+    text-underline-offset: .3em;
 
     &:hover,
     &:focus-visible {
